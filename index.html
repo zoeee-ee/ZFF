@@ -1393,10 +1393,13 @@
       mistakes: {},
       unitProgress: {},
       syncConfig: {
-        apiUrl: ``,
+        apiUrl: `/api/progress`,
         userId: ``
       },
-      lastSyncedAt: null
+      lastSyncedAt: null,
+      dirty: false,      // 本机有还没上传的改动
+      baseVersion: ``,   // 本机见过的云端版本
+      syncedUserId: ``
     };
 
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1526,16 +1529,21 @@
         };
       }
       if (incoming.lastSyncedAt) merged.lastSyncedAt = incoming.lastSyncedAt;
+      merged.dirty = Boolean(incoming.dirty);
+      merged.baseVersion = String(incoming.baseVersion || ``);
+      merged.syncedUserId = String(incoming.syncedUserId || ``);
       appState = merged;
     }
 
+    const STORAGE_KEY = `history_vocab_state`;
+    let changeCount = 0;
+    let syncChain = Promise.resolve();
+
     async function saveLocalState() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          await window.notebookAppApi.setAppState(appState);
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (err) {
-        // Fallback keeps in-memory state active
+        setSyncStatus(`浏览器禁止本地存储`, `err`);
       }
     }
 
@@ -1543,7 +1551,7 @@
       const cleanBase = String(baseUrl || ``).trim();
       if (!cleanBase) return ``;
       try {
-        const u = new URL(cleanBase);
+        const u = new URL(cleanBase, window.location.href);
         if (userId) u.searchParams.set(`userId`, userId);
         return u.toString();
       } catch (err) {
@@ -1551,98 +1559,94 @@
       }
     }
 
-    async function pullProgressFromServer(isManual) {
-      const apiUrl = (appState.syncConfig && appState.syncConfig.apiUrl || ``).trim();
-      const userId = (appState.syncConfig && appState.syncConfig.userId || ``).trim();
-      if (!apiUrl) {
+    // 同步：先看云端有没有别的设备的新进度，再决定是否上传
+    function syncProgress(isManual) {
+      syncChain = syncChain.then(function () { return doSync(isManual); });
+      return syncChain;
+    }
+
+    async function doSync(isManual) {
+      const apiUrl = (appState.syncConfig.apiUrl || ``).trim();
+      const userId = (appState.syncConfig.userId || ``).trim();
+      if (!apiUrl || !userId) {
         setSyncStatus(`本地存储模式`, `idle`);
-        if (isManual) setSyncFeedbackBox(`请先填写有效的同步 API 地址。`, true);
+        if (isManual) setSyncFeedbackBox(`请先填写用户 ID（自己起一个别人猜不到的），才能云同步。`, true);
         return false;
       }
       const endpoint = buildSyncEndpoint(apiUrl, userId);
       if (!endpoint) {
         setSyncStatus(`API 地址格式无效`, `err`);
-        setSyncFeedbackBox(`同步 API 地址格式不正确，请检查是否包含协议头。`, true);
         return false;
       }
-
-      setSyncStatus(`正在拉取云端进度…`, `busy`);
+      setSyncStatus(`正在同步…`, `busy`);
       try {
-        const res = await fetch(endpoint, { method: `GET` });
+        if (appState.syncedUserId !== userId) {
+          appState.baseVersion = ``;
+          appState.syncedUserId = userId;
+        }
+        const res = await fetch(endpoint, { cache: `no-store` });
         if (!res.ok) throw new Error(`HTTP ` + res.status);
         const data = await res.json();
-        const remoteState = (data && data.state) ? data.state : data;
-        if (remoteState && typeof remoteState === `object`) {
-          const preservedCfg = { apiUrl: apiUrl, userId: userId };
-          mergeStateSafely(remoteState);
-          appState.syncConfig = preservedCfg;
-          appState.lastSyncedAt = new Date().toISOString();
-          await saveLocalState();
-          setSyncStatus(`云端已拉取同步`, `ok`);
-          setSyncFeedbackBox(`已从服务端成功加载进度（用户：${userId || `默认`}）。`, false);
-          return true;
-        }
-        setSyncStatus(`云端无历史记录`, `idle`);
-        setSyncFeedbackBox(`云端暂无该用户的历史记录，已保留当前本地进度。`, false);
-        return false;
-      } catch (err) {
-        setSyncStatus(`云端不可用，已回退本地`, `err`);
-        setSyncFeedbackBox(`无法连接同步服务器（${err.message || `网络受限`}），已自动回退至本地持久化存储。`, true);
-        return false;
-      }
-    }
+        let adopted = false;
 
-    async function pushProgressToServer(isManual) {
-      const apiUrl = (appState.syncConfig && appState.syncConfig.apiUrl || ``).trim();
-      const userId = (appState.syncConfig && appState.syncConfig.userId || ``).trim();
-      if (!apiUrl) {
-        if (isManual) setSyncFeedbackBox(`未配置同步 API 地址，当前仅保存在本地。`, true);
-        return;
-      }
-      const endpoint = buildSyncEndpoint(apiUrl, userId);
-      if (!endpoint) return;
-
-      setSyncStatus(`正在推送至云端…`, `busy`);
-      try {
-        const payload = {
-          userId: userId || `anonymous`,
-          updatedAt: new Date().toISOString(),
-          state: {
-            activeUnit: appState.activeUnit,
-            mode: appState.mode,
-            sourceFilter: appState.sourceFilter,
-            filterMastered: appState.filterMastered,
-            shuffleOrder: appState.shuffleOrder,
-            autoSpeak: appState.autoSpeak,
-            masteredIds: appState.masteredIds,
-            mistakes: appState.mistakes,
-            unitProgress: appState.unitProgress
+        if (data && data.state && String(data.updatedAt) > appState.baseVersion) {
+          const local = appState;
+          mergeStateSafely(data.state);
+          appState.syncConfig = local.syncConfig;
+          appState.syncedUserId = userId;
+          appState.baseVersion = String(data.updatedAt);
+          appState.dirty = local.dirty;
+          if (local.dirty) {
+            // 两边都改过：合并，避免丢词
+            appState.masteredIds = Array.from(new Set(appState.masteredIds.concat(local.masteredIds)));
+            appState.mistakes = Object.assign({}, appState.mistakes, local.mistakes);
+            appState.masteredIds.forEach(function (id) { delete appState.mistakes[id]; });
           }
-        };
-        const res = await fetch(endpoint, {
-          method: `POST`,
-          headers: { 'Content-Type': `application/json` },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ` + res.status);
+          adopted = true;
+        }
+
+        if (appState.dirty || !data) {
+          const sentAt = changeCount;
+          const updatedAt = new Date().toISOString();
+          const state = Object.assign({}, appState);
+          delete state.syncConfig;
+          const post = await fetch(endpoint, {
+            method: `POST`,
+            headers: { 'Content-Type': `application/json` },
+            body: JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state })
+          });
+          if (!post.ok) throw new Error(`HTTP ` + post.status);
+          appState.baseVersion = updatedAt;
+          if (sentAt === changeCount) appState.dirty = false;
+        }
+
         appState.lastSyncedAt = new Date().toISOString();
         await saveLocalState();
+        if (adopted) {
+          syncControlsFromState();
+          buildSessionQueue();
+          renderAll();
+        }
         setSyncStatus(`已同步至云端`, `ok`);
-        if (isManual) setSyncFeedbackBox(`已成功推送最新进度（${new Date().toLocaleTimeString()}）。`, false);
+        setSyncFeedbackBox(`同步成功（${new Date().toLocaleTimeString()}，用户：${userId}）。`, false);
+        return true;
       } catch (err) {
-        setSyncStatus(`推送失败，已存本地`, `err`);
-        if (isManual) setSyncFeedbackBox(`POST 请求失败（${err.message || `网络受限`}），进度已安全保存在本地。`, true);
+        await saveLocalState();
+        setSyncStatus(`同步失败，已存本地`, `err`);
+        setSyncFeedbackBox(`同步失败（${err.message || `网络受限`}），进度已保存在本机，下次会自动补传。`, true);
+        return false;
       }
     }
 
+    function pullProgressFromServer(isManual) { return syncProgress(isManual); }
+    function pushProgressToServer(isManual) { return syncProgress(isManual); }
+
     function persistChange() {
+      appState.dirty = true;
+      changeCount += 1;
       saveLocalState();
-      if (appState.syncConfig && appState.syncConfig.apiUrl) {
-        if (syncTimer) clearTimeout(syncTimer);
-        syncTimer = setTimeout(function () {
-          pushProgressToServer(false);
-        }, 600);
-      }
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(function () { syncProgress(false); }, 3000);
     }
 
     function saveSyncConfigAndPull() {
@@ -1653,13 +1657,7 @@
         userId: userInput ? userInput.value.trim() : ``
       };
       saveLocalState();
-      pullProgressFromServer(true).then(function (pulled) {
-        if (pulled) {
-          syncControlsFromState();
-          buildSessionQueue();
-          renderAll();
-        }
-      });
+      syncProgress(true);
     }
 
     function exportProgressJson() {
@@ -1698,9 +1696,11 @@
       }
       btn.dataset.armed = `false`;
       btn.textContent = `清空全部进度`;
-      const keepSync = appState.syncConfig;
+      const old = appState;
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      appState.syncConfig = keepSync;
+      appState.syncConfig = old.syncConfig;
+      appState.syncedUserId = old.syncedUserId;
+      appState.baseVersion = old.baseVersion;
       persistChange();
       syncControlsFromState();
       buildSessionQueue();
@@ -2649,23 +2649,16 @@
        ========================================================================= */
     async function initApp() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved) mergeStateSafely(saved);
-        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) mergeStateSafely(JSON.parse(saved));
       } catch (err) {
-        // Proceed with defaults if local state unavailable
+        // 读取失败就用默认值
       }
+      if (!appState.syncConfig.apiUrl) appState.syncConfig.apiUrl = `/api/progress`;
 
       syncControlsFromState();
-
-      // Auto GET from remote sync server on load if configured
-      if (appState.syncConfig && appState.syncConfig.apiUrl) {
-        await pullProgressFromServer(false);
-        syncControlsFromState();
-      } else {
-        setSyncStatus(`本地存储就绪`, `idle`);
-      }
+      await syncProgress(false);
+      syncControlsFromState();
 
       buildSessionQueue();
       renderAll();
@@ -2678,6 +2671,8 @@
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
+    // 切到后台时立即上传；切回来时拉取其他设备的进度
+    document.addEventListener(`visibilitychange`, function () { syncProgress(false); });
   </script>
 </body>
 </html>
