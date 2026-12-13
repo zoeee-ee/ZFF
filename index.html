@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>历史学专业英语 · 词汇研习档案</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e4eef1;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdeceb;
+
+      /* Semantic */
+      --positive: #1f6b47;
+      --positive-container: #e6f2ec;
+      --warning: #8a5600;
+      --warning-container: #fef4d6;
+      --backdrop-scrim: rgba(23, 24, 26, 0.36);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+      --font-en-serif: 'Source Serif 4', serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-rule: 1px solid var(--control-border);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --shadow-drawer: -8px 0 28px rgba(23, 24, 26, 0.12);
+      --shadow-modal: 0 18px 48px rgba(23, 24, 26, 0.18);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 340ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Masthead / Dossier Top Bar */
+    .dossier-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .brand-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Toolbar controls */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0 var(--space-md);
+      min-height: 40px;
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .mode-btn:hover { color: var(--on-surface); }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .drawer-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .drawer-trigger:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .drawer-trigger svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .count-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .count-chip.alert {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Main Centered Study Workspace */
+    .study-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: var(--space-sm);
+      gap: var(--space-md);
+    }
+
+    .study-column {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Compact Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-val {
+      font-family: var(--font-en-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-val.accent { color: var(--secondary); }
+    .metric-val.danger { color: var(--error); }
+
+    /* Main Study Card */
+    .study-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .card-meta-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .unit-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+
+    .source-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+
+    .wrong-streak-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--error);
+      background: var(--error-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+
+    .pip-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .pip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
+      background: var(--outline-variant);
+    }
+    .pip-dot.filled {
+      background: var(--positive);
+    }
+
+    .card-top-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-sm);
+      min-height: 36px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-chip[aria-pressed="true"] {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Prompt Showcase */
+    .prompt-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+
+    .prompt-direction {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .prompt-word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .prompt-word {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+      word-break: break-word;
+    }
+    .prompt-word.is-english {
+      font-family: var(--font-en-serif);
+      letter-spacing: -0.01em;
+    }
+
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-container);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tts-btn:hover {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .tts-btn.speaking {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .tts-btn svg { width: 16px; height: 16px; }
+
+    .prompt-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Look-and-Correct (看答纠错) Highlight Banner */
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner.correction {
+      background: var(--error-container);
+      border: 1px solid var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    .feedback-banner.correct {
+      background: var(--positive-container);
+      border: 1px solid var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+
+    .feedback-banner.info {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--secondary);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .feedback-banner.correction .feedback-header { color: var(--error); }
+    .feedback-banner.correct .feedback-header { color: var(--positive); }
+
+    .answer-highlight-box {
+      background: var(--warning-container);
+      border: 1.5px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .answer-highlight-en {
+      font-family: var(--font-en-serif);
+      font-weight: 700;
+      font-size: 1.375rem;
+      color: var(--on-surface);
+      letter-spacing: 0.01em;
+      user-select: all;
+    }
+
+    .answer-highlight-zh {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .user-wrong-echo {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .user-wrong-echo s {
+      color: var(--error);
+      font-family: var(--font-label);
+    }
+
+    /* Input Row (Aligned at bottom edge) */
+    .answer-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .answer-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .input-field-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .input-label.is-correction { color: var(--error); }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--control-border);
+      border-radius: var(--rounded);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px var(--secondary-container);
+    }
+    .text-input.is-correction {
+      border-color: var(--error);
+    }
+    .text-input.is-correction:focus {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px var(--error-container);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded);
+      min-height: 48px;
+      padding: 0 var(--space-lg);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-mastered {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .btn-secondary.danger {
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-secondary.danger:hover {
+      background: var(--error-container);
+    }
+    .btn-secondary svg { width: 15px; height: 15px; }
+
+    /* Card Footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .footer-btn-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .shortcut-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kbd {
+      display: inline-block;
+      background: var(--surface-container);
+      border: 1px solid var(--control-border);
+      border-radius: var(--badge-radius);
+      padding: 1px 5px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Empty state card */
+    .empty-state-box {
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .empty-state-desc {
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+      margin: 0;
+    }
+
+    /* Slide-Over Drawers */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+      z-index: 40;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(540px, 100vw);
+      background: var(--background);
+      border-left: var(--section-rule);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform var(--dur-long) var(--ease-out);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .drawer-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .drawer-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .drawer-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .icon-close-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .icon-close-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .drawer-controls-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-stack.full { grid-column: 1 / -1; }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .drawer-input, .drawer-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .drawer-select { padding-right: var(--space-lg); }
+
+    .drawer-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      resize: vertical;
+    }
+
+    .batch-bar {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .vocab-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .vocab-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .vocab-item-en {
+      font-family: var(--font-en-serif);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .vocab-item-zh {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .vocab-item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mini-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .mini-badge.mastered {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .mini-badge.wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .vocab-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:hover { background: var(--surface-container); }
+    .mini-btn.active {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Unit cards in Unit Drawer */
+    .unit-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-card:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .unit-card.current {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .unit-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .unit-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .unit-card-stats {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Persistence Section Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .inline-status {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+    .inline-status.ok { color: var(--positive); }
+    .inline-status.err { color: var(--error); }
+
+    /* Unit Complete Seamless Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(480px, 100%);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-modal);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transform: translateY(8px);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 500px) {
+      .answer-input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary { width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md);
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .study-card {
+        padding: var(--space-md);
+      }
+      .drawer-controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dossier Masthead -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill" id="header-mode-pill">UNIT 01</span>
+          <span class="dossier-meta" id="header-sync-meta">HISTORIOGRAPHY &amp; CLASSICS LEXICON · 12 UNITS</span>
+        </div>
+        <span class="dossier-meta" id="save-status-indicator">正在加载学习存档…</span>
+      </div>
+
+      <div class="header-main-row">
+        <div>
+          <h1 class="brand-title">历史学专业英语</h1>
+          <p class="brand-standfirst" id="unit-subtitle">Unit 1 · 史学基本概念与分期</p>
+        </div>
+
+        <nav class="toolbar-actions" aria-label="练习模式与功能抽屉">
+          <div class="mode-switch" role="group" aria-label="翻译方向">
+            <button type="button" class="mode-btn active" id="btn-mode-zh2en" onclick="setPracticeMode('zh2en')">中译英</button>
+            <button type="button" class="mode-btn" id="btn-mode-en2zh" onclick="setPracticeMode('en2zh')">英译中</button>
+          </div>
+
+          <button type="button" class="drawer-trigger" onclick="openDrawer('units')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>单元与进度</span>
+            <span class="count-chip" id="chip-unit-pos">U1</span>
+          </button>
+
+          <button type="button" class="drawer-trigger" onclick="openDrawer('wrong')">
+            <i data-lucide="alert-circle" aria-hidden="true"></i>
+            <span>错题本</span>
+            <span class="count-chip" id="chip-wrong-count">0</span>
+          </button>
+
+          <button type="button" class="drawer-trigger" onclick="openDrawer('vocab')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span>全量词库</span>
+            <span class="count-chip" id="chip-vocab-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Focused Study Stage -->
+    <main class="study-workspace">
+      <div class="study-column">
+        <!-- Telemetry Strip -->
+        <section class="telemetry-strip" aria-label="当前学习指标">
+          <div class="metric-tile">
+            <span class="metric-label">本队列进度</span>
+            <span class="metric-val accent" id="stat-queue-progress">0 / 0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">全库已标熟</span>
+            <span class="metric-val" id="stat-mastered-total">0 / 0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">待消错题</span>
+            <span class="metric-val danger" id="stat-wrong-total">0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">本次连对</span>
+            <span class="metric-val" id="stat-session-streak">0</span>
+          </div>
+        </section>
+
+        <!-- Study Card -->
+        <section class="study-card" aria-label="核心答题卡片">
+          <div class="card-top-bar">
+            <div class="card-meta-tags">
+              <span class="unit-tag" id="card-unit-tag">UNIT 01</span>
+              <span class="source-tag" id="card-source-tag">讲义</span>
+              <span class="wrong-streak-tag" id="card-wrong-tag" style="display: none;">
+                <span>错题连对 <span id="card-wrong-num">0</span>/3</span>
+                <span class="pip-dots" id="card-wrong-pips" aria-hidden="true">
+                  <span class="pip-dot"></span>
+                  <span class="pip-dot"></span>
+                  <span class="pip-dot"></span>
+                </span>
+              </span>
+            </div>
+
+            <div class="card-top-controls">
+              <button type="button" class="toggle-chip" id="btn-toggle-autotts" aria-pressed="true" onclick="toggleAutoTts()">
+                自动朗读 0.95x
+              </button>
+              <button type="button" class="toggle-chip" id="btn-toggle-autonext" aria-pressed="false" onclick="toggleAutoNext()">
+                答对自动切题
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="unit-progress-bar"></div>
+          </div>
+
+          <!-- Active Card Body -->
+          <div id="card-active-body">
+            <div class="prompt-block">
+              <div class="prompt-direction">
+                <span id="prompt-direction-label">中译英 · 请拼写对应的英文学术词条</span>
+                <span id="prompt-queue-label">剩余 0 词</span>
+              </div>
+
+              <div class="prompt-word-row">
+                <h2 class="prompt-word" id="prompt-main-text">加载中…</h2>
+                <button type="button" class="tts-btn" id="btn-speak-word" onclick="speakCurrentWord()">
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  <span>朗读 (R)</span>
+                </button>
+              </div>
+              <p class="prompt-note" id="prompt-sub-note"></p>
+            </div>
+
+            <!-- Feedback / Look-and-Correct Area -->
+            <div id="feedback-container" style="display: none; margin-bottom: var(--space-md);"></div>
+
+            <!-- Answer Input Form -->
+            <form class="answer-form" id="answer-form" onsubmit="handleFormSubmit(event)">
+              <div class="answer-input-row">
+                <div class="input-field-group">
+                  <label class="input-label" id="answer-input-label" for="answer-input">
+                    <span>英文拼写作答</span>
+                    <span class="dossier-meta" id="answer-hint-count"></span>
+                  </label>
+                  <input
+                    type="text"
+                    id="answer-input"
+                    class="text-input"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                  >
+                </div>
+                <button type="submit" class="btn-primary" id="btn-submit-answer">
+                  <span id="btn-submit-text">提交</span>
+                  <i data-lucide="corner-down-left" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Empty / All Mastered State -->
+          <div id="card-empty-body" class="empty-state-box" style="display: none;">
+            <h2 class="empty-state-title" id="empty-title">本单元词条已全部标熟</h2>
+            <p class="empty-state-desc" id="empty-desc">你可以切换到下一单元继续练习，或在全量词库中调整标熟状态。</p>
+            <div class="footer-btn-group">
+              <button type="button" class="btn-primary" id="btn-empty-primary" onclick="handleEmptyPrimaryAction()">切换到下一单元</button>
+              <button type="button" class="btn-secondary" onclick="openDrawer('vocab')">管理全量词库</button>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="card-footer">
+            <div class="footer-btn-group">
+              <button type="button" class="btn-secondary" id="btn-mark-mastered" onclick="markCurrentMastered()">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>标熟此词 (N)</span>
+              </button>
+              <button type="button" class="btn-secondary" id="btn-skip-word" onclick="skipCurrentWord()">
+                <i data-lucide="skip-forward" aria-hidden="true"></i>
+                <span>后置跳过</span>
+              </button>
+              <button type="button" class="btn-secondary" id="btn-exit-wrong-mode" style="display: none;" onclick="exitWrongBookMode()">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>返回单元练习</span>
+              </button>
+            </div>
+
+            <div class="shortcut-bar" aria-label="快捷键提示">
+              <span><span class="kbd">Enter</span> 提交/切题</span>
+              <span><span class="kbd">R</span> 朗读</span>
+              <span><span class="kbd">N</span> 标熟</span>
+              <span>输入时可用 <span class="kbd">Alt+R/N</span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- Drawer 1: 全量词库检索与标熟管理 -->
+  <aside class="drawer-panel" id="drawer-vocab" aria-label="全量词库检索与标熟管理" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <span class="drawer-kicker">MASTER LEXICON · UNITS 1–12</span>
+        <h2 class="drawer-title">全量词库与标熟管理</h2>
+      </div>
+      <button type="button" class="icon-close-btn" aria-label="关闭抽屉" onclick="closeAllDrawers()">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-controls-grid">
+        <div class="field-stack full">
+          <label class="field-label" for="vocab-search-input">关键词检索（支持英文、中文释义或来源）</label>
+          <input type="search" id="vocab-search-input" class="drawer-input" oninput="renderVocabDrawer()">
+        </div>
+
+        <div class="field-stack">
+          <label class="field-label" for="vocab-unit-filter">按单元筛选</label>
+          <select id="vocab-unit-filter" class="drawer-select" onchange="renderVocabDrawer()">
+            <option value="all">全部单元 (Units 1–12)</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <label class="field-label" for="vocab-status-filter">按掌握状态筛选</label>
+          <select id="vocab-status-filter" class="drawer-select" onchange="renderVocabDrawer()">
+            <option value="all">全部词条</option>
+            <option value="unmastered">未标熟（待练习）</option>
+            <option value="mastered">已标熟（已过滤）</option>
+            <option value="wrong">错题本中</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="batch-bar">
+        <span class="dossier-meta" id="vocab-match-summary">共匹配 0 条</span>
+        <div class="footer-btn-group">
+          <button type="button" class="mini-btn" onclick="batchSetMastered(true)">批量标熟筛选结果</button>
+          <button type="button" class="mini-btn" onclick="batchSetMastered(false)">批量取消标熟</button>
+        </div>
+      </div>
+
+      <div class="vocab-list" id="vocab-drawer-list"></div>
+    </div>
+  </aside>
+
+  <!-- Drawer 2: 错题本 -->
+  <aside class="drawer-panel" id="drawer-wrong" aria-label="错题本抽屉" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <span class="drawer-kicker">ERROR LOG · 3-STREAK MASTERY</span>
+        <h2 class="drawer-title">错题本（连续答对 3 次自动移出）</h2>
+      </div>
+      <button type="button" class="icon-close-btn" aria-label="关闭抽屉" onclick="closeAllDrawers()">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="batch-bar">
+        <span class="dossier-meta" id="wrong-drawer-summary">当前错题：0 词</span>
+        <button type="button" class="btn-primary" id="btn-start-wrong-practice" style="min-height: 40px; padding: 0 var(--space-md);" onclick="startWrongBookMode()">
+          <i data-lucide="play" aria-hidden="true"></i>
+          <span>开启错题本专项练习</span>
+        </button>
+      </div>
+
+      <div class="vocab-list" id="wrong-drawer-list"></div>
+    </div>
+  </aside>
+
+  <!-- Drawer 3: 单元选择与进度导出/导入 -->
+  <aside class="drawer-panel" id="drawer-units" aria-label="单元选择与进度管理抽屉" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <span class="drawer-kicker">SYLLABUS &amp; STATE BACKUP</span>
+        <h2 class="drawer-title">单元切换与进度存档</h2>
+      </div>
+      <button type="button" class="icon-close-btn" aria-label="关闭抽屉" onclick="closeAllDrawers()">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="aside-box">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <strong style="font-size: 0.9375rem;">一键导出 / 导入进度代码</strong>
+          <span class="dossier-meta" id="backup-timestamp-label">自动存档已启用</span>
+        </div>
+        <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">
+          系统每次作答后会自动保存进度；你也可以导出备份代码防止浏览器清理或跨设备迁移丢失进度。
+        </p>
+
+        <div class="field-stack">
+          <label class="field-label" for="progress-code-textarea">进度代码区（导出生成或粘贴导入）</label>
+          <textarea id="progress-code-textarea" class="drawer-textarea"></textarea>
+        </div>
+
+        <div class="footer-btn-group">
+          <button type="button" class="btn-primary" style="min-height: 40px; padding: 0 var(--space-md);" onclick="exportProgressCode()">导出并复制代码</button>
+          <button type="button" class="btn-secondary" style="min-height: 40px;" onclick="downloadProgressFile()">下载 .txt 备份</button>
+          <button type="button" class="btn-secondary" style="min-height: 40px;" onclick="importProgressCode()">导入恢复进度</button>
+        </div>
+
+        <div class="inline-status" id="backup-status-msg"></div>
+
+        <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">如需重新开始全部单元：</span>
+          <button type="button" class="btn-secondary danger" id="btn-reset-all" style="min-height: 36px; font-size: 0.8125rem;" onclick="handleResetAll(this)">重置全部进度</button>
+        </div>
+      </div>
+
+      <div class="field-stack">
+        <span class="field-label">选择学习单元（Units 1–12）</span>
+        <div class="vocab-list" id="units-drawer-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Seamless Unit Switch Modal -->
+  <div class="modal-backdrop" id="unit-complete-modal" role="dialog" aria-modal="true" aria-labelledby="modal-unit-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="dossier-bar" style="margin-bottom: 0; padding-bottom: var(--space-xs);">
+        <span class="dossier-pill" id="modal-pill">UNIT COMPLETE</span>
+        <span class="dossier-meta" id="modal-meta">单元练习完成</span>
+      </div>
+      <h2 class="drawer-title" id="modal-unit-title">本单元练习已完成</h2>
+      <p style="margin: 0; color: var(--on-surface-variant);" id="modal-unit-desc">是否切换到下一单元继续练习？</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="replayCurrentUnitFromModal()">留在当前单元重练</button>
+        <button type="button" class="btn-primary" id="btn-modal-confirm" onclick="confirmNextUnitModal()">
+          <span id="btn-modal-confirm-text">切换到下一单元 (Enter)</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. COMPREHENSIVE SYLLABUS VOCABULARY BANK (UNITS 1–12)
+       ============================================================ */
+    const UNITS = [
+      { id: 1, title: `Unit 1 · 史学基本概念与分期`, subtitle: `Basic Concepts concerning History & Periodization` },
+      { id: 2, title: `Unit 2 · 史前史、农业起源与金属时代`, subtitle: `Prehistory, Agriculture & the Metal Age` },
+      { id: 3, title: `Unit 3 · 古代近东、埃及文字与宗教遗存`, subtitle: `Ancient Scripts, Artifacts & Early Religion` },
+      { id: 4, title: `Unit 4 · 古典学与古希腊文明`, subtitle: `Classics & Ancient Greek Civilization` },
+      { id: 5, title: `Unit 5 · 罗马制度与史学方法评析`, subtitle: `Roman Institutions & Historical Method` },
+      { id: 6, title: `Unit 6 · 封建制度与庄园社会`, subtitle: `Feudalism, Vassalage & Manorialism` },
+      { id: 7, title: `Unit 7 · 中世纪与中世纪主义`, subtitle: `The Middle Ages, Theology & Medievalism` },
+      { id: 8, title: `Unit 8 · 墨洛温、加洛林王朝与早期欧洲`, subtitle: `Merovingian, Carolingian & Early Medieval Europe` },
+      { id: 9, title: `Unit 9 · 中世纪晚期：教廷迁徙与百年战争`, subtitle: `Avignon Papacy, England & France` },
+      { id: 10, title: `Unit 10 · 近代早期：文艺复兴与宗教改革`, subtitle: `Early Modern Europe: Renaissance & Reformation` },
+      { id: 11, title: `Unit 11 · 学术规范、西方汉学与史料翻译`, subtitle: `Academic Translation & Sinology` },
+      { id: 12, title: `Unit 12 · 近现代转型：工业革命与西进扩张`, subtitle: `Industrial Revolution & Manifest Destiny` }
+    ];
+
+    function w(unit, en, zh, src, alts) {
+      return {
+        id: `u${unit}_${en.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`,
+        unit: unit,
+        en: en,
+        zh: zh,
+        src: src || `单词表`,
+        alts: alts || []
+      };
+    }
+
+    const RAW_VOCAB = [
+      // Unit 1
+      w(1, `Herodotus`, `n. 希罗多德`, `单词表`),
+      w(1, `Thucydides`, `n. 修昔底德`, `单词表`),
+      w(1, `historiography`, `n. 历史编纂学，史学史，文献学`, `听写/单词表`),
+      w(1, `methodology`, `n. 方法论`, `听写/单词表`),
+      w(1, `epistemology`, `n. 认识论`, `听写/单词表`),
+      w(1, `philosophy of history`, `历史哲学`, `听写/单词表`),
+      w(1, `historical method`, `史学方法`, `单词表`),
+      w(1, `archaeology`, `n. 考古学`, `听写/单词表`, [`archeology`]),
+      w(1, `anthropology`, `n. 人类学`, `单词表`),
+      w(1, `the humanities`, `人文学科`, `单词表`, [`humanities`]),
+      w(1, `the social sciences`, `社会科学`, `讲义`, [`social sciences`]),
+      w(1, `discipline`, `n. 学科`, `讲义`),
+      w(1, `classification`, `n. 分类`, `讲义`),
+      w(1, `chronology`, `n. 编年史`, `单词表`),
+      w(1, `chronological`, `adj. 年代学的，按年代顺序的`, `听写/讲义`),
+      w(1, `thematic`, `adj. 主题的，专题的`, `讲义`),
+      w(1, `thematically`, `adv. 按主题方式，按专题方式`, `讲义`),
+      w(1, `biographical`, `adj. 传记的，传记体的`, `听写/讲义`),
+      w(1, `primary sources`, `原始材料`, `听写/讲义`, [`primary source`]),
+      w(1, `raw data`, `原始数据`, `讲义`),
+      w(1, `meta-level`, `n./adj. 总体层面（的）`, `讲义`, [`meta level`]),
+      w(1, `teleological`, `adj. 目的论的`, `讲义`, [`teleologica`]),
+      w(1, `cyclical`, `adj. 循环的`, `讲义`),
+      w(1, `retrospective`, `adj. 事后回想的，回顾的`, `讲义`),
+      w(1, `historical periodization`, `历史分期`, `讲义`, [`periodization`]),
+      w(1, `classificatory`, `adj. 类别的，分类上的`, `讲义`),
+      w(1, `the Annales School`, `年鉴学派`, `单词表`, [`Annales School`]),
+      w(1, `quantitative history`, `数量史学`, `听写/讲义`),
+      w(1, `history of everyday life`, `日常生活史`, `讲义`),
+      w(1, `multi-disciplinary`, `adj. 多学科的`, `讲义`, [`multidisciplinary`]),
+      w(1, `genre`, `n. 类型，流派，风格`, `讲义`),
+      w(1, `epic`, `n. 史诗，叙事诗；adj. 史诗的`, `讲义`),
+      w(1, `secular`, `adj. 世俗的`, `听写/讲义`),
+      w(1, `divine`, `adj. 神的，神圣的`, `讲义`),
+      w(1, `posthumous`, `adj. 身后的，死后的`, `讲义`),
+      w(1, `Christian`, `adj. 基督教的，基督教徒的`, `讲义`),
+      w(1, `Renaissance`, `n. 文艺复兴，文艺复兴时期`, `讲义`),
+      w(1, `nationalistic`, `adj. 民族主义的`, `讲义`),
+      w(1, `ethnic`, `adj. 族群的，族裔的`, `听写/讲义`),
+      w(1, `racial`, `adj. 种族的`, `讲义`),
+      w(1, `Marxist`, `adj./n. 马克思主义（者）的；马克思主义者`, `讲义`),
+      w(1, `anti-Marxist`, `adj. 反马克思主义的`, `讲义`),
+      w(1, `postmodernist`, `n./adj. 后现代主义者；后现代主义的`, `讲义`),
+      w(1, `conservative`, `adj. 保守的`, `讲义`),
+      w(1, `the Gilded Age`, `镀金时代`, `单词表`, [`Gilded Age`]),
+      w(1, `the Dark Ages`, `黑暗时代`, `单词表`, [`Dark Ages`, `the Dark Age`]),
+      w(1, `the Victorian Era`, `维多利亚时代`, `单词表`, [`Victorian Era`]),
+      w(1, `the Napoleonic Era`, `拿破仑时代`, `单词表`, [`Napoleonic Era`]),
+      w(1, `the Meiji Era`, `明治时代`, `单词表`, [`Meiji Era`]),
+      w(1, `the Merovingian Period`, `墨洛温王朝时期`, `单词表`, [`Merovingian Period`]),
+      w(1, `Romantic period`, `浪漫主义时期`, `单词表`, [`the Romantic period`]),
+      w(1, `Roman Catholic culture`, `罗马天主教文化`, `单词表`),
+      w(1, `talismanic`, `adj. 护符（般）的，有护符般效力的`, `讲义`),
+      w(1, `medieval`, `adj. 中世纪的`, `讲义`),
+
+      // Unit 2
+      w(2, `primitive culture`, `原始文化`, `单词表`),
+      w(2, `prehistorian`, `n. 史前史学家`, `听写/单词表`),
+      w(2, `prehistoric`, `adj. 史前的`, `听写`),
+      w(2, `paleontology`, `n. 古生物学`, `听写`),
+      w(2, `Paleolithic`, `adj. 旧石器的，旧石器时代的`, `听写`),
+      w(2, `Neolithic`, `n./adj. 新石器时代（的）`, `听写`),
+      w(2, `nomadic`, `adj. 游牧的`, `听写`),
+      w(2, `sedentary`, `adj. 定居的`, `听写`),
+      w(2, `domestication`, `n. 驯养，驯化`, `听写`),
+      w(2, `Stonehenge`, `n. 巨石阵`, `听写`),
+      w(2, `Metal Age`, `金属时代`, `讲义`, [`the Metal Age`]),
+      w(2, `Chalcolithic`, `n./adj. 铜石并用时代（的）`, `讲义`),
+      w(2, `Copper Age`, `铜器时代`, `讲义`, [`the Copper Age`]),
+      w(2, `Bronze Age`, `青铜时代`, `讲义`, [`the Bronze Age`]),
+      w(2, `Iron Age`, `铁器时代`, `讲义`, [`the Iron Age`]),
+      w(2, `metallurgy`, `n. 冶金术`, `讲义`),
+      w(2, `harness`, `v. 控扼，利用`, `讲义`),
+
+      // Unit 3
+      w(3, `cuneiform`, `n. 楔形文字`, `听写`),
+      w(3, `hieroglyphic`, `adj./n. 象形文字的`, `听写`),
+      w(3, `hieratic`, `adj. 手写草书体的，神圣风格的`, `听写`),
+      w(3, `decipher`, `v. 破译，译解`, `听写`),
+      w(3, `obelisk`, `n. 方尖碑`, `听写`),
+      w(3, `amulet`, `n. 护身符`, `听写`),
+      w(3, `ceremonial`, `adj. 仪式的；n. 仪式`, `听写`),
+      w(3, `Judaism`, `n. 犹太教`, `听写`),
+      w(3, `scriptural`, `adj. 圣经的`, `听写`),
+
+      // Unit 4
+      w(4, `Classics`, `n. 古典学`, `听写/讲义`),
+      w(4, `Classical Studies`, `古典研究`, `讲义`),
+      w(4, `Classical Civilization`, `古典文明`, `讲义`),
+      w(4, `canon`, `n. 标准，准则，真经，教规`, `讲义`),
+      w(4, `Church Father`, `教父`, `讲义`),
+      w(4, `New Testament`, `《新约全书》`, `讲义`, [`the New Testament`]),
+      w(4, `philology`, `n. 文献学，语言学，语文学`, `讲义`),
+      w(4, `philologist`, `n. 语言（文）学家，文献学家`, `听写/讲义`),
+      w(4, `Graeco-Roman`, `adj. 希腊罗马的，受希腊影响的罗马的`, `讲义`, [`Greco-Roman`]),
+      w(4, `Corinthian order`, `（建筑）科林斯柱式`, `讲义`),
+      w(4, `Doric order`, `（建筑）多利安柱式`, `讲义`),
+      w(4, `Ionic order`, `（建筑）爱奥尼亚柱式`, `讲义`, [`lonic order`]),
+      w(4, `Parthenon`, `n. （希腊）帕特农神庙`, `讲义`, [`the Parthenon`]),
+      w(4, `the Archaic period`, `古风时代`, `单词表/讲义`, [`Archaic period`]),
+      w(4, `the Classical period`, `古典时期`, `讲义`, [`Classical period`]),
+      w(4, `the Hellenistic period`, `希腊化时代`, `单词表/讲义`, [`Hellenistic period`]),
+      w(4, `the Dorian`, `n. 多利安人`, `讲义`, [`Dorian`, `Dorians`]),
+      w(4, `the Delian League`, `提洛同盟`, `单词表/讲义`, [`Delian League`]),
+      w(4, `democracy`, `n. 民主，民主制`, `讲义`),
+      w(4, `Odyssey`, `n. 《奥德赛》`, `单词表`, [`the Odyssey`]),
+      w(4, `mythology`, `n. 神话学`, `单词表/讲义`),
+      w(4, `Dionysus`, `n. （希神）狄俄尼索斯（酒神）`, `讲义`),
+      w(4, `Stoicism`, `n. 斯多葛学派`, `单词表/讲义`),
+      w(4, `Platonism`, `n. 柏拉图主义`, `单词表/讲义`),
+      w(4, `transcendent`, `adj. 卓越的，超常的`, `讲义`),
+      w(4, `obscenity`, `n. 猥亵下流，猥亵言行`, `讲义`),
+
+      // Unit 5
+      w(5, `senate`, `n. 元老院`, `听写/单词表`),
+      w(5, `the Punic Wars`, `布匿战争`, `单词表`, [`Punic Wars`]),
+      w(5, `tribune`, `n. 保民官`, `单词表`),
+      w(5, `consul`, `n. 执政官`, `单词表`),
+      w(5, `Triumvirate`, `n. 三头政治`, `听写/单词表`),
+      w(5, `Pax Romana`, `罗马式的和平`, `单词表`),
+      w(5, `monarchical`, `adj. 君主的`, `听写`),
+      w(5, `Colosseum`, `n. 圆形大剧场`, `单词表`, [`the Colosseum`]),
+      w(5, `aqueducts`, `n. 导水渠，高架渠`, `讲义`, [`aqueduct`]),
+      w(5, `arena`, `n. 竞技场`, `讲义`),
+      w(5, `Visigoth`, `n. 西哥特人`, `单词表`, [`Visigoths`]),
+      w(5, `the Byzantine Empire`, `拜占庭帝国`, `单词表/讲义`, [`Byzantine Empire`]),
+      w(5, `rigorous`, `adj. 严谨的，严密的`, `讲义`),
+      w(5, `infancy`, `n. 幼年，初期`, `讲义`),
+      w(5, `incorporate`, `v. 合并，混合，纳入`, `讲义`),
+      w(5, `flawed`, `adj. 有瑕疵的`, `讲义`),
+      w(5, `counter`, `v. 反驳，抵制`, `讲义`),
+      w(5, `maintain`, `v. 主张，断言`, `讲义`),
+      w(5, `interfere`, `v. 干扰，妨碍`, `讲义`),
+      w(5, `warped`, `adj. 弯曲的，扭曲的`, `讲义`),
+
+      // Unit 6
+      w(6, `feudalism`, `n. 封建主义，封建制度`, `听写/单词表`),
+      w(6, `lord`, `n. 封君，领主`, `听写/单词表`),
+      w(6, `vassal`, `n. 附庸`, `单词表`),
+      w(6, `serf`, `n. 农奴`, `单词表`),
+      w(6, `mercenary`, `n. 雇佣兵`, `单词表`),
+      w(6, `fealty`, `n. 效忠`, `单词表`),
+      w(6, `subinfeudation`, `n. 土地分封，再分封`, `听写/单词表`),
+      w(6, `manorialism`, `n. 庄园制度`, `单词表`),
+      w(6, `tenure`, `n. 占有权`, `单词表`),
+      w(6, `fief`, `n. 采邑`, `单词表`),
+      w(6, `grantee`, `n. 受赠人`, `单词表`),
+      w(6, `duchy`, `n. 公爵领地`, `单词表`),
+      w(6, `county`, `n. 伯爵领地`, `单词表`),
+      w(6, `monarchy`, `n. 君主制`, `听写/单词表`),
+      w(6, `medievalist`, `n. 中世纪史学家`, `单词表`),
+      w(6, `antiquarian`, `n. 古物研究者，古玩收藏家`, `听写/单词表`),
+      w(6, `academia`, `n. 学术界`, `单词表`),
+      w(6, `seminar`, `n. 研习班`, `单词表`),
+      w(6, `Communist Manifesto`, `《共产党宣言》`, `单词表`, [`the Communist Manifesto`]),
+
+      // Unit 7
+      w(7, `Medievalism`, `n. 中世纪主义，中世纪学，中世纪精神`, `听写/单词表`),
+      w(7, `the Early Middle Ages`, `中世纪早期`, `讲义`, [`Early Middle Ages`]),
+      w(7, `the High Middle Ages`, `中世纪盛期（中世纪中期）`, `单词表/讲义`, [`High Middle Ages`]),
+      w(7, `the Late Middle Ages`, `中世纪晚期`, `讲义`, [`Late Middle Ages`]),
+      w(7, `theological`, `adj. 神学的`, `听写/讲义`),
+      w(7, `theology`, `n. 神学`, `讲义`),
+      w(7, `orthodoxy`, `n. 正统`, `听写`),
+      w(7, `Apostle`, `n. 使徒`, `单词表/讲义`),
+      w(7, `Apocalypse`, `n. 世界毁灭，大灾难，天启`, `讲义`),
+      w(7, `Book of Daniel`, `《但以理书》（《圣经》组成部分）`, `讲义`),
+      w(7, `Book of Revelation`, `《启示录》（《圣经》组成部分）`, `讲义`),
+      w(7, `imperium`, `n. 帝国，绝对统治，最高权力`, `讲义`),
+      w(7, `apogee`, `n. 最高点，顶点`, `讲义`),
+      w(7, `tripartite`, `adj. 分成三部分的，一式三份的`, `讲义`),
+      w(7, `Scholasticism`, `n. 经院哲学`, `听写/单词表`),
+      w(7, `superstition`, `n. 迷信`, `单词表`),
+      w(7, `the Catholic Church`, `天主教会`, `单词表`, [`Catholic Church`]),
+      w(7, `Catholicism`, `n. 天主教`, `单词表`),
+      w(7, `Protestant`, `n./adj. 新教徒（的）`, `单词表`),
+      w(7, `pagan`, `n./adj. 异教徒（的）`, `单词表`),
+      w(7, `crusades`, `n. 十字军东征，十字军征讨`, `听写/单词表`, [`crusade`]),
+      w(7, `Inquisition`, `n. 异端裁判所`, `单词表`, [`the Inquisition`]),
+      w(7, `High Church`, `高教会`, `单词表`),
+      w(7, `baptistry`, `n. 洗礼堂`, `单词表/讲义`, [`baptistery`]),
+      w(7, `stained glass`, `彩色玻璃`, `单词表`),
+      w(7, `the Teutonic Order`, `条顿骑士团`, `单词表`, [`Teutonic Order`]),
+      w(7, `Magna Carta`, `《大宪章》`, `单词表`),
+      w(7, `Romanticism`, `n. 浪漫主义`, `单词表`),
+      w(7, `Neo-Medievalism`, `n. 新中世纪主义`, `单词表`, [`Neo Medievalism`]),
+      w(7, `Neoclassicism`, `n. 新古典主义`, `单词表`),
+      w(7, `Florentine`, `adj. 佛罗伦萨的`, `讲义`),
+      w(7, `Estonia`, `n. 爱沙尼亚`, `讲义`),
+      w(7, `Latvia`, `n. 拉脱维亚`, `讲义`),
+      w(7, `Turks`, `n. 土耳其人`, `讲义`),
+      w(7, `Muslim`, `n. 穆斯林，伊斯兰教徒`, `单词表/讲义`),
+      w(7, `the Battle of Bosworth Field`, `博斯沃思之战`, `讲义`, [`Battle of Bosworth Field`]),
+
+      // Unit 8
+      w(8, `Vandalism`, `n. 汪达尔主义`, `听写/单词表`),
+      w(8, `Burgundian`, `n./adj. 勃艮第人（的）`, `单词表`),
+      w(8, `monasticism`, `n. 修道生活`, `单词表`),
+      w(8, `cenobitism`, `n. 修道士生活，修道院制`, `听写`),
+      w(8, `Arianism`, `n. 阿里乌斯派`, `单词表`),
+      w(8, `the Holy Spirit`, `圣灵`, `单词表`, [`Holy Spirit`]),
+      w(8, `the Merovingian Dynasty`, `墨洛温王朝`, `单词表`, [`Merovingian Dynasty`]),
+      w(8, `the Carolingian Dynasty`, `加洛林王朝`, `单词表`, [`Carolingian Dynasty`]),
+      w(8, `mayor`, `n. 宫相`, `听写/单词表`),
+      w(8, `Quinotaur`, `n. 五角牛（海怪）`, `单词表`),
+      w(8, `Charles Martel`, `查理·马特`, `单词表`),
+      w(8, `Charlemagne`, `查理曼`, `单词表`),
+      w(8, `Chronicles of Fredegar`, `《弗莱德加编年史》`, `单词表`),
+      w(8, `the Salian Franks`, `（撒利安）法兰克人`, `单词表`, [`Salian Franks`]),
+      w(8, `Aachen`, `n. 亚琛`, `单词表`),
+      w(8, `Carolingian Renaissance`, `加洛林文艺复兴`, `单词表`),
+      w(8, `Charles the Bald`, `秃头查理`, `单词表`),
+      w(8, `Treaty of Verdun`, `《凡尔登条约》`, `单词表`),
+      w(8, `Holy Roman Empire`, `（神圣）罗马帝国`, `单词表`, [`the Holy Roman Empire`, `Roman Empire`]),
+      w(8, `Christianization`, `n. 基督教化`, `单词表`),
+      w(8, `Romanesque`, `adj. 罗马式的`, `单词表`),
+      w(8, `hagiographical`, `adj. 圣徒传记的`, `听写`),
+      w(8, `coronation`, `n. 加冕`, `听写`),
+      w(8, `liturgical`, `adj. 礼拜仪式的`, `听写`),
+      w(8, `minuscule`, `n. 小书写体`, `听写`),
+      w(8, `regent`, `n. 摄政`, `听写`),
+      w(8, `crumbling`, `adj. 破碎的，崩溃中的`, `讲义`),
+      w(8, `epithet`, `n. 绰号，诨名`, `讲义`),
+
+      // Unit 9
+      w(9, `Avignon`, `n. 阿维尼翁（教廷驻地）`, `讲义`),
+      w(9, `papacy`, `n. 罗马教廷，教皇职位`, `讲义`),
+      w(9, `prestige`, `n. 威望，声望`, `讲义`),
+      w(9, `Principality`, `n. 公国`, `讲义`),
+      w(9, `literate`, `adj. 受过良好教育的，有读写能力的`, `讲义`),
+      w(9, `bureaucrats`, `n. 官僚，行政官员`, `讲义`, [`bureaucrat`]),
+      w(9, `baronial`, `adj. 贵族的，男爵的`, `讲义`),
+      w(9, `parliamentary`, `adj. 议会的，议会制的`, `讲义`),
+      w(9, `dauphin`, `n. 法国皇太子`, `讲义`),
+      w(9, `Valois`, `n. 瓦卢瓦王朝`, `讲义`),
+      w(9, `Lancastrian`, `adj./n. 兰开斯特王朝（的）`, `讲义`),
+      w(9, `Burgundy`, `n. 勃艮第`, `讲义`),
+      w(9, `assassinate`, `v. 暗杀`, `讲义`),
+      w(9, `partisan`, `n. 党羽，拥护者`, `讲义`),
+      w(9, `investiture`, `n. 授职仪式，加冕礼`, `讲义`),
+      w(9, `unconsecrated`, `adj. 未经祝圣的，不神圣的`, `讲义`),
+      w(9, `rightfulness`, `n. 合法性，正当性`, `讲义`),
+
+      // Unit 10
+      w(10, `Quattrocento`, `n. 十五世纪（意大利文艺复兴早期）`, `听写`),
+      w(10, `circumnavigation`, `n. 环球航行`, `讲义`),
+      w(10, `movable type printing process`, `活字印刷术`, `讲义`, [`movable type printing`]),
+      w(10, `Plantagenet`, `n. 普兰塔日奈王朝，金雀花王朝`, `讲义`),
+      w(10, `Tudor`, `n. 都铎王朝；adj. 都铎式的`, `讲义`),
+      w(10, `Reconquista`, `n. （西班牙）再征服运动，收复失地运动`, `讲义`),
+      w(10, `Moor`, `n. 摩尔人`, `讲义`),
+      w(10, `Berber`, `n. 柏柏尔人，柏柏尔语`, `讲义`),
+      w(10, `status quo`, `（拉丁语）现状`, `讲义`),
+      w(10, `The Prince`, `《君主论》（《君王论》）`, `讲义`, [`Prince`]),
+      w(10, `Ninety-five Theses`, `《九十五条论纲》`, `讲义`, [`95 Theses`, `the Ninety-five Theses`]),
+      w(10, `Council of Trent`, `特兰特公会议，特兰特大公会议`, `讲义`),
+      w(10, `resurgence`, `n. 再起，复活，再现`, `讲义`),
+      w(10, `linear perspective`, `直线透视（绘图）法`, `讲义`),
+      w(10, `polymath`, `n. 博学者`, `讲义`, [`polyhistor`]),
+      w(10, `delineation`, `n. 描写，勾勒，叙述`, `讲义`),
+      w(10, `presentism`, `n. 现代主义（以今度古）`, `讲义`),
+      w(10, `the Protestant Reformation`, `新教改革`, `讲义`, [`Protestant Reformation`]),
+      w(10, `Presbyterian`, `adj. 长老会的，长老制的`, `讲义`),
+      w(10, `the Catholic Reformation`, `天主教会改革`, `讲义`, [`Catholic Reformation`]),
+      w(10, `the Counter Reformation`, `（天主教会）反宗教改革`, `讲义`, [`Counter Reformation`, `Counter-Reformation`]),
+      w(10, `seminary`, `n. 神学院，神学培训班`, `讲义`),
+
+      // Unit 11
+      w(11, `academic`, `adj. 学术上的，从事学术研究的`, `听写`),
+      w(11, `Matteo Ricci`, `利玛窦`, `讲义`),
+      w(11, `Paul Pelliot`, `伯希和`, `讲义`),
+      w(11, `Louis Hambis`, `韩百诗`, `讲义`),
+      w(11, `John King Fairbank`, `费正清`, `讲义`),
+      w(11, `Jonathan D. Spence`, `史景迁`, `讲义`, [`Jonathan Spence`]),
+      w(11, `Edward L. Shaughnessy`, `夏含夷`, `讲义`, [`Edward Shaughnessy`]),
+      w(11, `Stephen F. Teiser`, `太史文`, `讲义`, [`Stephen Teiser`]),
+      w(11, `Pearl S. Buck`, `赛珍珠`, `讲义`, [`Pearl Buck`]),
+      w(11, `Frederic Evans Wakeman`, `魏斐德`, `讲义`),
+      w(11, `The War of Resistance Against Japanese Aggression`, `抗日战争`, `讲义`, [`War of Resistance Against Japanese Aggression`]),
+      w(11, `Sino-Japanese War`, `中日战争`, `讲义`),
+
+      // Unit 12
+      w(12, `Industrial Revolution`, `工业革命`, `讲义`, [`the Industrial Revolution`]),
+      w(12, `transformation`, `n. 转型，变革`, `讲义`),
+      w(12, `magnitude`, `n. 量级，大小，程度`, `讲义`),
+      w(12, `specialization`, `n. 专业化，专门化`, `讲义`),
+      w(12, `predominantly`, `adv. 主要地，占主导地位地`, `讲义`),
+      w(12, `urban`, `adj. 城市的，都市的`, `讲义`),
+      w(12, `tempo`, `n. 速度，节奏`, `讲义`),
+      w(12, `Manifest Destiny`, `天定命运（美国西进扩张论）`, `讲义`),
+      w(12, `annexation`, `n. 吞并，并入`, `讲义`),
+      w(12, `Providence`, `n. 上帝，天意`, `讲义`),
+      w(12, `Whig`, `n. 辉格党（美国历史政党）`, `讲义`),
+      w(12, `Democrats`, `n. 民主党人`, `讲义`, [`Democrat`])
+    ];
+
+    const VOCAB_MAP = {};
+    RAW_VOCAB.forEach(function(item) {
+      VOCAB_MAP[item.id] = item;
+    });
+
+    /* ============================================================
+       2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    const DEFAULT_STATE = {
+      mode: 'zh2en',          // 'zh2en' | 'en2zh'
+      currentUnit: 1,         // 1..12
+      studyScope: 'unit',     // 'unit' | 'wrong'
+      mastered: {},           // { [id]: true }
+      wrongBook: {},          // { [id]: { streak: 0..2, errors: number, lastSeen: number } }
+      autoTts: true,
+      autoNext: false,
+      updatedAt: 0
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let queueIds = [];
+    let completedInSession = 0;
+    let totalInSessionQueue = 0;
+    let sessionStreak = 0;
+    let sessionWrongIds = {};
+
+    // Current Card Lifecycle: 'answering' | 'correction' | 'correct_wait'
+    let cardPhase = 'answering';
+    let lastWrongEcho = '';
+    let autoNextTimer = null;
+    let activeDrawer = null;
+    let modalOpen = false;
+    let modalOpenedAt = 0;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function loadStateFromHost() {
+      const indicator = document.getElementById('save-status-indicator');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.mastered || typeof appState.mastered !== 'object') appState.mastered = {};
+            if (!appState.wrongBook || typeof appState.wrongBook !== 'object') appState.wrongBook = {};
+          }
+          if (indicator) {
+            indicator.textContent = appState.updatedAt
+              ? `已恢复存档 · ${formatTime(appState.updatedAt)}`
+              : `就绪 · 自动存档已开启`;
+          }
+        } else {
+          if (indicator) indicator.textContent = `本地演示模式（请用导出代码备份）`;
+        }
+      } catch (err) {
+        if (indicator) indicator.textContent = `存档读取回退至初始状态`;
+      }
+    }
+
+    async function persistState() {
+      appState.updatedAt = Date.now();
+      const indicator = document.getElementById('save-status-indicator');
+      const backupTs = document.getElementById('backup-timestamp-label');
+      const timeStr = formatTime(appState.updatedAt);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `已自动存盘 · ${timeStr}`;
+        } else {
+          if (indicator) indicator.textContent = `进度已更新 · ${timeStr}`;
+        }
+        if (backupTs) backupTs.textContent = `最近保存 ${timeStr}`;
+      } catch (err) {
+        if (indicator) indicator.textContent = `存盘失败，建议导出代码备份`;
+      }
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '--:--';
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const ss = String(d.getSeconds()).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    /* ============================================================
+       3. QUEUE MANAGEMENT & ANSWER GRADING
+       ============================================================ */
+    function buildQueue() {
+      clearAutoNextTimer();
+      completedInSession = 0;
+      sessionWrongIds = {};
+
+      if (appState.studyScope === 'wrong') {
+        queueIds = Object.keys(appState.wrongBook).filter(function(id) {
+          return Boolean(VOCAB_MAP[id]) && !appState.mastered[id];
+        });
+      } else {
+        queueIds = RAW_VOCAB
+          .filter(function(item) {
+            return item.unit === appState.currentUnit && !appState.mastered[item.id];
+          })
+          .map(function(item) { return item.id; });
+      }
+      totalInSessionQueue = queueIds.length;
+      cardPhase = 'answering';
+      lastWrongEcho = '';
+    }
+
+    function getCurrentItem() {
+      if (!queueIds.length) return null;
+      return VOCAB_MAP[queueIds[0]] || null;
+    }
+
+    function normalizeEnglish(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[’'`]/g, `'`)
+        .replace(/[-–—]/g, ' ')
+        .replace(/[.,!?;:"()《》]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isEnglishCorrect(userStr, item) {
+      const normUser = normalizeEnglish(userStr);
+      if (!normUser) return false;
+
+      const candidates = [item.en].concat(item.alts || []);
+      for (let i = 0; i < candidates.length; i++) {
+        const normTarget = normalizeEnglish(candidates[i]);
+        if (normUser === normTarget) return true;
+        // Also allow omitting leading 'the '
+        if (normTarget.indexOf('the ') === 0 && normUser === normTarget.slice(4)) return true;
+      }
+      return false;
+    }
+
+    function normalizeChinese(str) {
+      return String(str || '')
+        .replace(/\b(n|v|adj|adv|prep|conj)\.\s*/gi, '')
+        .replace(/\b(n|v|adj|adv)\/\s*(n|v|adj|adv)\.\s*/gi, '')
+        .replace(/（[^）]*）/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/[《》“”"'·\s]/g, '')
+        .trim();
+    }
+
+    function isChineseCorrect(userStr, item) {
+      const rawInput = normalizeChinese(userStr);
+      if (!rawInput) return false;
+
+      const cleanedFull = normalizeChinese(item.zh);
+      const parts = cleanedFull.split(/[，,、；;/]+/).filter(Boolean);
+
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i];
+        if (!part) continue;
+        if (rawInput === part) return true;
+        // Match meaningful core >= 2 chars
+        if (rawInput.length >= 2 && (part.indexOf(rawInput) !== -1 || rawInput.indexOf(part) !== -1)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function clearAutoNextTimer() {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
+
+    /* ============================================================
+       4. TTS SPEECH SYNTHESIS (Default 0.95x)
+       ============================================================ */
+    function speakWord(text) {
+      if (!text || typeof window.speechSynthesis === 'undefined') return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.95;
+
+        const btn = document.getElementById('btn-speak-word');
+        if (btn) btn.classList.add('speaking');
+        utter.onend = function() {
+          if (btn) btn.classList.remove('speaking');
+        };
+        utter.onerror = function() {
+          if (btn) btn.classList.remove('speaking');
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Ignore TTS sandbox unavailability gracefully
+      }
+    }
+
+    function speakWordById(id) {
+      const item = VOCAB_MAP[id];
+      if (!item) return;
+      speakWord(item.en);
+    }
+
+    function speakCurrentWord() {
+      const item = getCurrentItem();
+      if (!item) return;
+      speakWord(item.en);
+    }
+
+    /* ============================================================
+       5. STUDY ACTIONS & LOOK-AND-CORRECT FLOW
+       ============================================================ */
+    function handleFormSubmit(event) {
+      if (event) event.preventDefault();
+      const item = getCurrentItem();
+      if (!item) return;
+
+      const inputEl = document.getElementById('answer-input');
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+
+      if (cardPhase === 'correct_wait') {
+        advanceToNextCard();
+        return;
+      }
+
+      if (cardPhase === 'correction') {
+        if (!val) return;
+        if (isEnglishCorrect(val, item)) {
+          // Correction rewrite succeeded!
+          completedInSession++;
+          queueIds.shift();
+          cardPhase = 'answering';
+          lastWrongEcho = '';
+          inputEl.value = '';
+          handleAfterCardProcessed();
+        } else {
+          // Still incorrect during rewrite — gently shake/refocus
+          lastWrongEcho = val;
+          inputEl.select();
+          renderMainStage(false);
+        }
+        return;
+      }
+
+      // cardPhase === 'answering'
+      if (!val) return;
+
+      const isRight = appState.mode === 'zh2en'
+        ? isEnglishCorrect(val, item)
+        : isChineseCorrect(val, item);
+
+      if (isRight) {
+        sessionStreak++;
+        let wrongClearedMsg = '';
+        if (appState.wrongBook[item.id]) {
+          const entry = appState.wrongBook[item.id];
+          entry.streak = (entry.streak || 0) + 1;
+          if (entry.streak >= 3) {
+            delete appState.wrongBook[item.id];
+            wrongClearedMsg = `连续答对 3 次，已自动从错题本移出。`;
+          }
+        }
+        persistState();
+
+        if (appState.mode === 'zh2en' && appState.autoTts) {
+          speakWord(item.en);
+        }
+
+        if (appState.autoNext) {
+          cardPhase = 'correct_wait';
+          renderMainStage(false, wrongClearedMsg);
+          clearAutoNextTimer();
+          autoNextTimer = setTimeout(function() {
+            if (cardPhase === 'correct_wait') advanceToNextCard();
+          }, 950);
+        } else {
+          cardPhase = 'correct_wait';
+          renderMainStage(false, wrongClearedMsg);
+          const submitBtn = document.getElementById('btn-submit-answer');
+          if (submitBtn) submitBtn.focus();
+        }
+      } else {
+        // Wrong answer -> add/reset in wrongBook -> enter Look-and-Correct (看答纠错)
+        sessionStreak = 0;
+        sessionWrongIds[item.id] = true;
+        const prevErrors = appState.wrongBook[item.id] ? (appState.wrongBook[item.id].errors || 0) : 0;
+        appState.wrongBook[item.id] = {
+          streak: 0,
+          errors: prevErrors + 1,
+          lastSeen: Date.now()
+        };
+        persistState();
+
+        cardPhase = 'correction';
+        lastWrongEcho = val;
+        inputEl.value = '';
+        if (appState.autoTts) {
+          speakWord(item.en);
+        }
+        renderMainStage(false);
+        inputEl.focus();
+      }
+    }
+
+    function advanceToNextCard() {
+      clearAutoNextTimer();
+      if (queueIds.length > 0) {
+        queueIds.shift();
+        completedInSession++;
+      }
+      cardPhase = 'answering';
+      lastWrongEcho = '';
+      const inputEl = document.getElementById('answer-input');
+      if (inputEl) inputEl.value = '';
+      handleAfterCardProcessed();
+    }
+
+    function handleAfterCardProcessed() {
+      if (queueIds.length === 0) {
+        renderAll(false);
+        if (appState.studyScope === 'unit') {
+          openUnitCompleteModal();
+        }
+      } else {
+        renderAll(true);
+      }
+    }
+
+    function markCurrentMastered() {
+      const item = getCurrentItem();
+      if (!item) return;
+      clearAutoNextTimer();
+
+      appState.mastered[item.id] = true;
+      if (appState.wrongBook[item.id]) {
+        delete appState.wrongBook[item.id];
+      }
+      persistState();
+
+      queueIds.shift();
+      completedInSession++;
+      cardPhase = 'answering';
+      lastWrongEcho = '';
+      const inputEl = document.getElementById('answer-input');
+      if (inputEl) inputEl.value = '';
+      handleAfterCardProcessed();
+    }
+
+    function skipCurrentWord() {
+      if (queueIds.length <= 1) return;
+      clearAutoNextTimer();
+      const first = queueIds.shift();
+      queueIds.push(first);
+      cardPhase = 'answering';
+      lastWrongEcho = '';
+      const inputEl = document.getElementById('answer-input');
+      if (inputEl) inputEl.value = '';
+      renderAll(true);
+    }
+
+    function setPracticeMode(mode) {
+      if (mode !== 'zh2en' && mode !== 'en2zh') return;
+      clearAutoNextTimer();
+      appState.mode = mode;
+      cardPhase = 'answering';
+      lastWrongEcho = '';
+      const inputEl = document.getElementById('answer-input');
+      if (inputEl) inputEl.value = '';
+      persistState();
+      renderAll(true);
+    }
+
+    function toggleAutoTts() {
+      appState.autoTts = !appState.autoTts;
+      persistState();
+      renderTopControls();
+    }
+
+    function toggleAutoNext() {
+      appState.autoNext = !appState.autoNext;
+      persistState();
+      renderTopControls();
+    }
+
+    function selectUnit(unitId) {
+      appState.currentUnit = unitId;
+      appState.studyScope = 'unit';
+      buildQueue();
+      persistState();
+      closeAllDrawers();
+      closeUnitCompleteModal();
+      renderAll(true);
+    }
+
+    function startWrongBookMode() {
+      appState.studyScope = 'wrong';
+      buildQueue();
+      persistState();
+      closeAllDrawers();
+      closeUnitCompleteModal();
+      renderAll(true);
+    }
+
+    function exitWrongBookMode() {
+      appState.studyScope = 'unit';
+      buildQueue();
+      persistState();
+      renderAll(true);
+    }
+
+    /* ============================================================
+       6. UNIT COMPLETE SEAMLESS MODAL
+       ============================================================ */
+    function openUnitCompleteModal() {
+      const modal = document.getElementById('unit-complete-modal');
+      if (!modal) return;
+
+      const unitMeta = UNITS.find(function(u) { return u.id === appState.currentUnit; }) || UNITS[0];
+      const nextUnit = appState.currentUnit < UNITS.length
+        ? UNITS.find(function(u) { return u.id === appState.currentUnit + 1; })
+        : null;
+
+      const pill = document.getElementById('modal-pill');
+      const meta = document.getElementById('modal-meta');
+      const title = document.getElementById('modal-unit-title');
+      const desc = document.getElementById('modal-unit-desc');
+      const confirmText = document.getElementById('btn-modal-confirm-text');
+
+      if (pill) pill.textContent = `UNIT ${String(unitMeta.id).padStart(2, '0')} COMPLETE`;
+      if (meta) meta.textContent = `本轮完成 ${completedInSession} 词`;
+
+      const wrongCountInUnit = Object.keys(sessionWrongIds).length;
+      if (nextUnit) {
+        if (title) title.textContent = `${unitMeta.title} 已完成！`;
+        if (desc) desc.textContent = `本轮共巩固 ${completedInSession} 个词条（其中 ${wrongCountInUnit} 词记入错题本）。是否立即切换到「${nextUnit.title}」继续练习？`;
+        if (confirmText) confirmText.textContent = `切换到 Unit ${nextUnit.id} (Enter)`;
+      } else {
+        if (title) title.textContent = `恭喜完成全部 12 单元！`;
+        if (desc) desc.textContent = `你已完成本轮最后一个单元（Unit 12）的练习。是否回到 Unit 1 重新巩固，或前往错题本复习？`;
+        if (confirmText) confirmText.textContent = `回到 Unit 1 继续 (Enter)`;
+      }
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      modalOpen = true;
+      modalOpenedAt = Date.now();
+    }
+
+    function closeUnitCompleteModal() {
+      const modal = document.getElementById('unit-complete-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalOpen = false;
+    }
+
+    function confirmNextUnitModal() {
+      const nextUnitId = appState.currentUnit < UNITS.length ? appState.currentUnit + 1 : 1;
+      selectUnit(nextUnitId);
+    }
+
+    function replayCurrentUnitFromModal() {
+      closeUnitCompleteModal();
+      buildQueue();
+      renderAll(true);
+    }
+
+    /* ============================================================
+       7. DRAWERS (VOCAB, WRONG BOOK, UNITS & BACKUP)
+       ============================================================ */
+    function openDrawer(name) {
+      closeAllDrawers();
+      activeDrawer = name;
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById(`drawer-${name}`);
+      if (backdrop) backdrop.classList.add('open');
+      if (panel) {
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+      }
+      if (name === 'vocab') renderVocabDrawer();
+      if (name === 'wrong') renderWrongDrawer();
+      if (name === 'units') renderUnitsDrawer();
+    }
+
+    function closeAllDrawers() {
+      activeDrawer = null;
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (backdrop) backdrop.classList.remove('open');
+      ['vocab', 'wrong', 'units'].forEach(function(name) {
+        const panel = document.getElementById(`drawer-${name}`);
+        if (panel) {
+          panel.classList.remove('open');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    function getFilteredVocab() {
+      const searchEl = document.getElementById('vocab-search-input');
+      const unitEl = document.getElementById('vocab-unit-filter');
+      const statusEl = document.getElementById('vocab-status-filter');
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const unitFilter = unitEl ? unitEl.value : 'all';
+      const statusFilter = statusEl ? statusEl.value : 'all';
+
+      return RAW_VOCAB.filter(function(item) {
+        if (unitFilter !== 'all' && String(item.unit) !== unitFilter) return false;
+        const isMastered = Boolean(appState.mastered[item.id]);
+        const isWrong = Boolean(appState.wrongBook[item.id]);
+
+        if (statusFilter === 'mastered' && !isMastered) return false;
+        if (statusFilter === 'unmastered' && isMastered) return false;
+        if (statusFilter === 'wrong' && !isWrong) return false;
+
+        if (q) {
+          const hay = `${item.en} ${item.zh} ${item.src} unit ${item.unit}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function toggleVocabMastered(id) {
+      if (appState.mastered[id]) {
+        delete appState.mastered[id];
+      } else {
+        appState.mastered[id] = true;
+        if (appState.wrongBook[id]) delete appState.wrongBook[id];
+      }
+      persistState();
+
+      // Keep queue consistent without wiping active progress
+      if (appState.mastered[id]) {
+        const idx = queueIds.indexOf(id);
+        if (idx !== -1) {
+          queueIds.splice(idx, 1);
+          if (idx === 0) {
+            cardPhase = 'answering';
+            lastWrongEcho = '';
+          }
+        }
+      } else {
+        const item = VOCAB_MAP[id];
+        if (item && appState.studyScope === 'unit' && item.unit === appState.currentUnit && queueIds.indexOf(id) === -1) {
+          queueIds.push(id);
+          totalInSessionQueue++;
+        }
+      }
+
+      renderAll(false);
+      renderVocabDrawer();
+      if (activeDrawer === 'wrong') renderWrongDrawer();
+    }
+
+    function batchSetMastered(targetMastered) {
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      list.forEach(function(item) {
+        if (targetMastered) {
+          appState.mastered[item.id] = true;
+          if (appState.wrongBook[item.id]) delete appState.wrongBook[item.id];
+        } else {
+          delete appState.mastered[item.id];
+        }
+      });
+      persistState();
+      buildQueue();
+      renderAll(false);
+      renderVocabDrawer();
+    }
+
+    function removeFromWrongBook(id) {
+      if (appState.wrongBook[id]) {
+        delete appState.wrongBook[id];
+        persistState();
+        if (appState.studyScope === 'wrong') {
+          const idx = queueIds.indexOf(id);
+          if (idx !== -1) queueIds.splice(idx, 1);
+        }
+        renderAll(false);
+        renderWrongDrawer();
+      }
+    }
+
+    /* ============================================================
+       8. PROGRESS EXPORT / IMPORT / RESET
+       ============================================================ */
+    function encodeProgress(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return 'HISTLEX1:' + btoa(bin);
+    }
+
+    function decodeProgress(code) {
+      const trimmed = String(code || '').trim();
+      if (!trimmed) throw new Error('EMPTY');
+      if (trimmed.indexOf('HISTLEX1:') === 0) {
+        const b64 = trimmed.slice('HISTLEX1:'.length).trim();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+      return JSON.parse(trimmed);
+    }
+
+    function setBackupStatus(msg, isError) {
+      const el = document.getElementById('backup-status-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'inline-status ' + (isError ? 'err' : 'ok');
+    }
+
+    function exportProgressCode() {
+      const textarea = document.getElementById('progress-code-textarea');
+      if (!textarea) return;
+      const code = encodeProgress({
+        v: 1,
+        mode: appState.mode,
+        currentUnit: appState.currentUnit,
+        mastered: appState.mastered,
+        wrongBook: appState.wrongBook,
+        autoTts: appState.autoTts,
+        autoNext: appState.autoNext
+      });
+      textarea.value = code;
+      textarea.focus();
+      textarea.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function() {
+          setBackupStatus(`进度代码已生成并复制到剪贴板！`, false);
+        }).catch(function() {
+          setBackupStatus(`进度代码已生成，请手动全选复制上方文本。`, false);
+        });
+      } else {
+        setBackupStatus(`进度代码已生成，请全选复制上方文本。`, false);
+      }
+    }
+
+    function downloadProgressFile() {
+      const code = encodeProgress({
+        v: 1,
+        mode: appState.mode,
+        currentUnit: appState.currentUnit,
+        mastered: appState.mastered,
+        wrongBook: appState.wrongBook,
+        autoTts: appState.autoTts,
+        autoNext: appState.autoNext
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: code,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'history-english-progress.txt'
+        });
+        setBackupStatus(`已触发备份文件下载（history-english-progress.txt）。`, false);
+      } else {
+        exportProgressCode();
+      }
+    }
+
+    function importProgressCode() {
+      const textarea = document.getElementById('progress-code-textarea');
+      if (!textarea) return;
+      try {
+        const parsed = decodeProgress(textarea.value);
+        if (!parsed || typeof parsed !== 'object') throw new Error('INVALID');
+
+        if (parsed.mode === 'zh2en' || parsed.mode === 'en2zh') appState.mode = parsed.mode;
+        if (typeof parsed.currentUnit === 'number' && parsed.currentUnit >= 1 && parsed.currentUnit <= 12) {
+          appState.currentUnit = parsed.currentUnit;
+        }
+        if (parsed.mastered && typeof parsed.mastered === 'object') appState.mastered = parsed.mastered;
+        if (parsed.wrongBook && typeof parsed.wrongBook === 'object') appState.wrongBook = parsed.wrongBook;
+        if (typeof parsed.autoTts === 'boolean') appState.autoTts = parsed.autoTts;
+        if (typeof parsed.autoNext === 'boolean') appState.autoNext = parsed.autoNext;
+        appState.studyScope = 'unit';
+
+        persistState();
+        buildQueue();
+        renderAll(false);
+        renderUnitsDrawer();
+        setBackupStatus(`进度已成功恢复！已熟 ${Object.keys(appState.mastered).length} 词，错题 ${Object.keys(appState.wrongBook).length} 词。`, false);
+      } catch (err) {
+        setBackupStatus(`导入失败：代码格式无效，请检查是否完整粘贴了 HISTLEX1: 开头的代码。`, true);
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '确认清空全部进度？';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '重置全部进度';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重置全部进度';
+      appState = cloneDefaultState();
+      sessionStreak = 0;
+      persistState();
+      buildQueue();
+      renderAll(false);
+      renderUnitsDrawer();
+      setBackupStatus(`已重置全部学习进度。`, false);
+    }
+
+    /* ============================================================
+       9. RENDERING
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTopControls() {
+      const btnZh = document.getElementById('btn-mode-zh2en');
+      const btnEn = document.getElementById('btn-mode-en2zh');
+      if (btnZh) btnZh.classList.toggle('active', appState.mode === 'zh2en');
+      if (btnEn) btnEn.classList.toggle('active', appState.mode === 'en2zh');
+
+      const autoTtsBtn = document.getElementById('btn-toggle-autotts');
+      if (autoTtsBtn) autoTtsBtn.setAttribute('aria-pressed', appState.autoTts ? 'true' : 'false');
+
+      const autoNextBtn = document.getElementById('btn-toggle-autonext');
+      if (autoNextBtn) autoNextBtn.setAttribute('aria-pressed', appState.autoNext ? 'true' : 'false');
+
+      const unitMeta = UNITS.find(function(u) { return u.id === appState.currentUnit; }) || UNITS[0];
+      const pill = document.getElementById('header-mode-pill');
+      const sub = document.getElementById('unit-subtitle');
+      const unitChip = document.getElementById('chip-unit-pos');
+
+      if (appState.studyScope === 'wrong') {
+        if (pill) pill.textContent = `ERROR REVIEW`;
+        if (sub) sub.textContent = `错题本专项复习 · 连续答对 3 次自动移出`;
+      } else {
+        if (pill) pill.textContent = `UNIT ${String(unitMeta.id).padStart(2, '0')}`;
+        if (sub) sub.textContent = `${unitMeta.title} — ${unitMeta.subtitle}`;
+      }
+      if (unitChip) unitChip.textContent = `U${appState.currentUnit}`;
+
+      const masteredCount = Object.keys(appState.mastered).filter(function(id) { return Boolean(VOCAB_MAP[id]); }).length;
+      const wrongCount = Object.keys(appState.wrongBook).filter(function(id) { return Boolean(VOCAB_MAP[id]) && !appState.mastered[id]; }).length;
+
+      const wrongChip = document.getElementById('chip-wrong-count');
+      if (wrongChip) {
+        wrongChip.textContent = String(wrongCount);
+        wrongChip.classList.toggle('alert', wrongCount > 0);
+      }
+
+      const vocabChip = document.getElementById('chip-vocab-count');
+      if (vocabChip) vocabChip.textContent = `${masteredCount}/${RAW_VOCAB.length}`;
+
+      const statMastered = document.getElementById('stat-mastered-total');
+      if (statMastered) statMastered.textContent = `${masteredCount} / ${RAW_VOCAB.length}`;
+
+      const statWrong = document.getElementById('stat-wrong-total');
+      if (statWrong) statWrong.textContent = String(wrongCount);
+
+      const statStreak = document.getElementById('stat-session-streak');
+      if (statStreak) statStreak.textContent = String(sessionStreak);
+    }
+
+    function renderMainStage(shouldAutoSpeak, customCorrectMsg) {
+      const activeBody = document.getElementById('card-active-body');
+      const emptyBody = document.getElementById('card-empty-body');
+      const exitWrongBtn = document.getElementById('btn-exit-wrong-mode');
+      const markBtn = document.getElementById('btn-mark-mastered');
+      const skipBtn = document.getElementById('btn-skip-word');
+
+      if (exitWrongBtn) {
+        exitWrongBtn.style.display = appState.studyScope === 'wrong' ? 'inline-flex' : 'none';
+      }
+
+      const item = getCurrentItem();
+
+      // Update queue progress & bar
+      const statQueue = document.getElementById('stat-queue-progress');
+      const progressBar = document.getElementById('unit-progress-bar');
+      const queueLabel = document.getElementById('prompt-queue-label');
+      const denom = totalInSessionQueue || 1;
+      const pct = totalInSessionQueue === 0 ? 100 : Math.min(100, Math.round((completedInSession / denom) * 100));
+
+      if (statQueue) statQueue.textContent = `${completedInSession} / ${totalInSessionQueue}`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (queueLabel) queueLabel.textContent = `队列剩余 ${queueIds.length} 词`;
+
+      if (!item) {
+        if (activeBody) activeBody.style.display = 'none';
+        if (emptyBody) emptyBody.style.display = 'flex';
+        if (markBtn) markBtn.disabled = true;
+        if (skipBtn) skipBtn.disabled = true;
+
+        const emptyTitle = document.getElementById('empty-title');
+        const emptyDesc = document.getElementById('empty-desc');
+        const emptyPrimary = document.getElementById('btn-empty-primary');
+
+        if (appState.studyScope === 'wrong') {
+          if (emptyTitle) emptyTitle.textContent = `错题本已清空`;
+          if (emptyDesc) emptyDesc.textContent = `当前没有任何待复习的错题。继续保持，返回单元练习巩固新词汇吧！`;
+          if (emptyPrimary) emptyPrimary.textContent = `返回 Unit ${appState.currentUnit} 练习`;
+        } else {
+          const nextU = appState.currentUnit < 12 ? appState.currentUnit + 1 : 1;
+          if (emptyTitle) emptyTitle.textContent = `Unit ${appState.currentUnit} 词条已全部掌握`;
+          if (emptyDesc) emptyDesc.textContent = `本单元所有词条均已标熟或完成。你可以立即前往下一单元，或在全量词库中调整标熟状态。`;
+          if (emptyPrimary) emptyPrimary.textContent = `前往 Unit ${nextU} 练习`;
+        }
+        return;
+      }
+
+      if (activeBody) activeBody.style.display = 'block';
+      if (emptyBody) emptyBody.style.display = 'none';
+      if (markBtn) markBtn.disabled = false;
+      if (skipBtn) skipBtn.disabled = queueIds.length <= 1;
+
+      const unitTag = document.getElementById('card-unit-tag');
+      const sourceTag = document.getElementById('card-source-tag');
+      if (unitTag) unitTag.textContent = `UNIT ${String(item.unit).padStart(2, '0')}`;
+      if (sourceTag) sourceTag.textContent = item.src;
+
+      // Wrong streak indicator
+      const wrongTag = document.getElementById('card-wrong-tag');
+      const wrongNum = document.getElementById('card-wrong-num');
+      const wrongPips = document.getElementById('card-wrong-pips');
+      const wrongEntry = appState.wrongBook[item.id];
+      if (wrongTag && wrongNum && wrongPips) {
+        if (wrongEntry) {
+          wrongTag.style.display = 'inline-flex';
+          const s = wrongEntry.streak || 0;
+          wrongNum.textContent = String(s);
+          const dots = wrongPips.querySelectorAll('.pip-dot');
+          dots.forEach(function(dot, i) {
+            dot.classList.toggle('filled', i < s);
+          });
+        } else {
+          wrongTag.style.display = 'none';
+        }
+      }
+
+      // Prompt Text
+      const dirLabel = document.getElementById('prompt-direction-label');
+      const mainText = document.getElementById('prompt-main-text');
+      const subNote = document.getElementById('prompt-sub-note');
+
+      if (appState.mode === 'zh2en') {
+        if (dirLabel) dirLabel.textContent = `中译英 · 请拼写对应的英文学术词条`;
+        if (mainText) {
+          mainText.textContent = item.zh;
+          mainText.classList.remove('is-english');
+        }
+        if (subNote) subNote.textContent = `提示：英文字数约 ${item.en.length} 字符`;
+      } else {
+        if (dirLabel) dirLabel.textContent = `英译中 · 请输入准确的中文历史学释义`;
+        if (mainText) {
+          mainText.textContent = item.en;
+          mainText.classList.add('is-english');
+        }
+        if (subNote) subNote.textContent = `按 R 键可重复听读英文发音（0.95x 语速）`;
+      }
+
+      // Feedback & Input State
+      const feedbackEl = document.getElementById('feedback-container');
+      const inputEl = document.getElementById('answer-input');
+      const labelEl = document.getElementById('answer-input-label');
+      const submitText = document.getElementById('btn-submit-text');
+
+      if (cardPhase === 'correction') {
+        if (feedbackEl) {
+          feedbackEl.style.display = 'flex';
+          feedbackEl.className = 'feedback-banner correction';
+          feedbackEl.innerHTML = `
+            <div class="feedback-header">
+              <span>答错了 · 已加入错题本（需连对 3 次移出）</span>
+              <button type="button" class="mini-btn" onclick="speakCurrentWord()">朗读正音 (R)</button>
+            </div>
+            <div class="user-wrong-echo">你的作答：<s>${escapeHtml(lastWrongEcho)}</s></div>
+            <div class="answer-highlight-box">
+              <div>
+                <div class="answer-highlight-en">${escapeHtml(item.en)}</div>
+                <div class="answer-highlight-zh">${escapeHtml(item.zh)}</div>
+              </div>
+              <span class="dossier-pill">看答纠错</span>
+            </div>
+            <div style="font-size: 0.875rem; color: var(--error); font-weight: 600;">
+              请对照上方高亮的正确英文，在输入框中重新拼写一遍并按 Enter 完成订正。
+            </div>
+          `;
+        }
+        if (labelEl) {
+          labelEl.className = 'input-label is-correction';
+          labelEl.innerHTML = `<span>看答重写订正（请输入正确英文）</span>`;
+        }
+        if (inputEl) {
+          inputEl.className = 'text-input is-correction';
+          inputEl.disabled = false;
+        }
+        if (submitText) submitText.textContent = `确认订正`;
+      } else if (cardPhase === 'correct_wait') {
+        const streakInfo = appState.wrongBook[item.id]
+          ? `错题连对进度：${appState.wrongBook[item.id].streak}/3`
+          : (customCorrectMsg || `回答正确`);
+        if (feedbackEl) {
+          feedbackEl.style.display = 'flex';
+          feedbackEl.className = 'feedback-banner correct';
+          feedbackEl.innerHTML = `
+            <div class="feedback-header">
+              <span>${escapeHtml(streakInfo)}</span>
+              <span class="dossier-meta">按 Enter 下一题 · R 朗读 · N 标熟</span>
+            </div>
+            <div class="answer-highlight-box" style="background: var(--surface-container-low); border-color: var(--positive);">
+              <div>
+                <div class="answer-highlight-en">${escapeHtml(item.en)}</div>
+                <div class="answer-highlight-zh">${escapeHtml(item.zh)}</div>
+              </div>
+            </div>
+          `;
+        }
+        if (labelEl) {
+          labelEl.className = 'input-label';
+          labelEl.innerHTML = `<span>作答已通过</span>`;
+        }
+        if (inputEl) {
+          inputEl.className = 'text-input';
+          inputEl.disabled = false;
+        }
+        if (submitText) submitText.textContent = `下一题`;
+      } else {
+        if (feedbackEl) {
+          feedbackEl.style.display = 'none';
+          feedbackEl.innerHTML = '';
+        }
+        if (labelEl) {
+          labelEl.className = 'input-label';
+          labelEl.innerHTML = appState.mode === 'zh2en'
+            ? `<span>英文拼写作答</span>`
+            : `<span>中文释义作答</span>`;
+        }
+        if (inputEl) {
+          inputEl.className = 'text-input';
+          inputEl.disabled = false;
+        }
+        if (submitText) submitText.textContent = `提交`;
+      }
+
+      if (shouldAutoSpeak && appState.autoTts && appState.mode === 'en2zh') {
+        speakWord(item.en);
+      }
+      if (shouldAutoSpeak && inputEl && cardPhase === 'answering') {
+        inputEl.focus();
+      }
+    }
+
+    function handleEmptyPrimaryAction() {
+      if (appState.studyScope === 'wrong') {
+        exitWrongBookMode();
+      } else {
+        const nextU = appState.currentUnit < 12 ? appState.currentUnit + 1 : 1;
+        selectUnit(nextU);
+      }
+    }
+
+    function renderVocabDrawer() {
+      const listEl = document.getElementById('vocab-drawer-list');
+      const summaryEl = document.getElementById('vocab-match-summary');
+      if (!listEl) return;
+
+      const items = getFilteredVocab();
+      if (summaryEl) summaryEl.textContent = `共匹配 ${items.length} 条（总计 ${RAW_VOCAB.length} 条）`;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state-box"><p class="empty-state-desc">没有找到符合当前筛选条件的词条，请尝试更改关键词或筛选范围。</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function(item) {
+        const isMastered = Boolean(appState.mastered[item.id]);
+        const wrongEntry = appState.wrongBook[item.id];
+        return `
+          <div class="vocab-item">
+            <div class="vocab-item-main">
+              <div class="vocab-item-en">${escapeHtml(item.en)}</div>
+              <div class="vocab-item-zh">${escapeHtml(item.zh)}</div>
+              <div class="vocab-item-meta">
+                <span class="mini-badge">Unit ${item.unit}</span>
+                <span class="mini-badge">${escapeHtml(item.src)}</span>
+                ${isMastered ? `<span class="mini-badge mastered">已标熟</span>` : ``}
+                ${wrongEntry ? `<span class="mini-badge wrong">错题 ${wrongEntry.streak}/3</span>` : ``}
+              </div>
+            </div>
+            <div class="vocab-item-actions">
+              <button type="button" class="mini-btn" aria-label="朗读 ${escapeHtml(item.en)}" onclick="speakWordById('${item.id}')">读音</button>
+              <button type="button" class="mini-btn ${isMastered ? 'active' : ''}" onclick="toggleVocabMastered('${item.id}')">
+                ${isMastered ? '已熟 ✓' : '标熟'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWrongDrawer() {
+      const listEl = document.getElementById('wrong-drawer-list');
+      const summaryEl = document.getElementById('wrong-drawer-summary');
+      const startBtn = document.getElementById('btn-start-wrong-practice');
+      if (!listEl) return;
+
+      const ids = Object.keys(appState.wrongBook).filter(function(id) {
+        return Boolean(VOCAB_MAP[id]) && !appState.mastered[id];
+      });
+
+      if (summaryEl) summaryEl.textContent = `当前错题：${ids.length} 词`;
+      if (startBtn) startBtn.disabled = ids.length === 0;
+
+      if (!ids.length) {
+        listEl.innerHTML = `
+          <div class="empty-state-box">
+            <p class="empty-state-title" style="font-size: 1.125rem;">暂无错题记录</p>
+            <p class="empty-state-desc">练习中答错的词条会自动收入此处；在后续复习中连续答对 3 次后将自动移出。</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = ids.map(function(id) {
+        const item = VOCAB_MAP[id];
+        const entry = appState.wrongBook[id];
+        const s = entry.streak || 0;
+        const dotsHtml = [0, 1, 2].map(function(idx) {
+          return `<span class="pip-dot ${idx < s ? 'filled' : ''}"></span>`;
+        }).join('');
+
+        return `
+          <div class="vocab-item">
+            <div class="vocab-item-main">
+              <div class="vocab-item-en">${escapeHtml(item.en)}</div>
+              <div class="vocab-item-zh">${escapeHtml(item.zh)}</div>
+              <div class="vocab-item-meta">
+                <span class="mini-badge wrong">连对进度 ${s}/3</span>
+                <span class="pip-dots" aria-hidden="true">${dotsHtml}</span>
+                <span class="mini-badge">Unit ${item.unit}</span>
+                <span class="mini-badge">累计错误 ${entry.errors || 1} 次</span>
+              </div>
+            </div>
+            <div class="vocab-item-actions">
+              <button type="button" class="mini-btn" onclick="speakWordById('${item.id}')">读音</button>
+              <button type="button" class="mini-btn" onclick="toggleVocabMastered('${item.id}')">标熟</button>
+              <button type="button" class="mini-btn" onclick="removeFromWrongBook('${item.id}')">移出</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderUnitsDrawer() {
+      const listEl = document.getElementById('units-drawer-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = UNITS.map(function(u) {
+        const unitWords = RAW_VOCAB.filter(function(item) { return item.unit === u.id; });
+        const masteredCnt = unitWords.filter(function(item) { return Boolean(appState.mastered[item.id]); }).length;
+        const isCurrent = appState.studyScope === 'unit' && appState.currentUnit === u.id;
+        const pct = unitWords.length ? Math.round((masteredCnt / unitWords.length) * 100) : 0;
+
+        return `
+          <button type="button" class="unit-card ${isCurrent ? 'current' : ''}" onclick="selectUnit(${u.id})">
+            <div class="unit-card-top">
+              <span class="unit-card-title">${escapeHtml(u.title)}</span>
+              <span class="unit-card-stats">已熟 ${masteredCnt} / ${unitWords.length}</span>
+            </div>
+            <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">${escapeHtml(u.subtitle)}</div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAll(shouldAutoSpeak) {
+      renderTopControls();
+      renderMainStage(shouldAutoSpeak);
+      if (activeDrawer === 'vocab') renderVocabDrawer();
+      if (activeDrawer === 'wrong') renderWrongDrawer();
+      if (activeDrawer === 'units') renderUnitsDrawer();
+    }
+
+    function populateUnitFilterSelect() {
+      const sel = document.getElementById('vocab-unit-filter');
+      if (!sel) return;
+      UNITS.forEach(function(u) {
+        const opt = document.createElement('option');
+        opt.value = String(u.id);
+        opt.textContent = u.title;
+        sel.appendChild(opt);
+      });
+    }
+
+    /* ============================================================
+       10. GLOBAL KEYBOARD SHORTCUTS (R / N / Enter / Esc)
+       ============================================================ */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (modalOpen) {
+          closeUnitCompleteModal();
+          return;
+        }
+        if (activeDrawer) {
+          closeAllDrawers();
+          return;
+        }
+        const activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+          activeEl.blur();
+        }
+        return;
+      }
+
+      if (modalOpen) {
+        if (e.key === 'Enter' && Date.now() - modalOpenedAt > 180) {
+          e.preventDefault();
+          confirmNextUnitModal();
+        }
+        return;
+      }
+
+      if (activeDrawer) return;
+
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+      const keyLower = (e.key || '').toLowerCase();
+
+      // Alt+R / Alt+N work even while typing in the input box
+      if (e.altKey && keyLower === 'r') {
+        e.preventDefault();
+        speakCurrentWord();
+        return;
+      }
+      if (e.altKey && keyLower === 'n') {
+        e.preventDefault();
+        markCurrentMastered();
+        return;
+      }
+
+      // Single-key R / N when not actively typing inside an input
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (keyLower === 'r') {
+          e.preventDefault();
+          speakCurrentWord();
+          return;
+        }
+        if (keyLower === 'n') {
+          e.preventDefault();
+          markCurrentMastered();
+          return;
+        }
+      }
+
+      // Enter outside input when waiting to advance or on card
+      if (e.key === 'Enter' && !isTyping && cardPhase === 'correct_wait') {
+        e.preventDefault();
+        advanceToNextCard();
+      }
+    });
+
+    /* ============================================================
+       11. BOOTSTRAP
+       ============================================================ */
+    (async function initApp() {
+      populateUnitFilterSelect();
+      await loadStateFromHost();
+      buildQueue();
+      renderAll(false);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
