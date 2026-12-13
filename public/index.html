@@ -735,8 +735,8 @@
           <div class="aside-box mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--on-surface-variant)]">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <span><kbd class="kbd-key">Enter</kbd> 提交检查 / 进入下一词 / 弹窗进下一单元</span>
-              <span><kbd class="kbd-key">R</kbd> 或 <kbd class="kbd-key">Alt+R</kbd> 重读发音 (0.95×)</span>
-              <span><kbd class="kbd-key">N</kbd> 或 <kbd class="kbd-key">Alt+N</kbd> 标熟并跳过</span>
+              <span><kbd class="kbd-key">Tab</kbd> 或 <kbd class="kbd-key">R</kbd> 重读发音 (0.95×)</span>
+              <span><kbd class="kbd-key">\</kbd> 或 <kbd class="kbd-key">N</kbd> 标熟并跳过</span>
               <span id="shortcut-choice-hint" class="hidden"><kbd class="kbd-key">1</kbd>–<kbd class="kbd-key">4</kbd> 快速选择释义</span>
             </div>
             <span class="dossier-meta">Web Speech TTS · en-US</span>
@@ -1392,6 +1392,7 @@
       masteredIds: [],
       mistakes: {},
       unitProgress: {},
+      doneIds: { cn2en: [], en2cn: [] }, // 本轮已练过的词
       syncConfig: {
         apiUrl: `/api/progress`,
         userId: ``
@@ -1405,6 +1406,7 @@
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let sessionQueue = [];
     let sessionIndex = 0;
+    let resumedFrom = 0;
     let sessionStats = { total: 0, firstTryCorrect: 0, streak: 0, attemptsOnCurrent: 0 };
     let cardPhase = `answering`; // 'answering' | 'correction' | 'feedback'
     let hintRevealCount = 0;
@@ -1452,21 +1454,33 @@
     /* =========================================================================
        3. WEB SPEECH TTS (0.95x SPEED)
        ========================================================================= */
+    let cachedEnglishVoice = null;
+    let activeUtterance = null; // 全局引用，防止播放中被回收
+
+    function loadEnglishVoice() {
+      if (!(`speechSynthesis` in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const english = voices.filter(function (v) { return v.lang.toLowerCase().indexOf(`en`) === 0; });
+      // 优先本机语音（在线语音要联网合成，会卡顿），其中优先美音
+      const local = english.filter(function (v) { return v.localService; });
+      const list = local.length ? local : english;
+      cachedEnglishVoice = list.find(function (v) { return v.lang === `en-US`; }) || list[0] || null;
+    }
+
+    if (`speechSynthesis` in window) {
+      loadEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = loadEnglishVoice;
+    }
+
     function speakWord(text) {
       if (!text || !(`speechSynthesis` in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = `en-US`;
-        utter.rate = 0.95;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        for (let i = 0; i < voices.length; i += 1) {
-          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(`en`) === 0) {
-            utter.voice = voices[i];
-            break;
-          }
-        }
-        window.speechSynthesis.speak(utter);
+        activeUtterance = new SpeechSynthesisUtterance(text);
+        activeUtterance.lang = `en-US`;
+        activeUtterance.rate = 0.95;
+        if (cachedEnglishVoice) activeUtterance.voice = cachedEnglishVoice;
+        setTimeout(function () { window.speechSynthesis.speak(activeUtterance); }, 0);
       } catch (err) {
         // Ignore TTS failure in restricted viewers
       }
@@ -1522,6 +1536,10 @@
       if (Array.isArray(incoming.masteredIds)) merged.masteredIds = incoming.masteredIds.filter(id => WORD_MAP.has(id));
       if (incoming.mistakes && typeof incoming.mistakes === `object`) merged.mistakes = incoming.mistakes;
       if (incoming.unitProgress && typeof incoming.unitProgress === `object`) merged.unitProgress = incoming.unitProgress;
+      [`cn2en`, `en2cn`].forEach(function (m) {
+        const ids = incoming.doneIds && incoming.doneIds[m];
+        if (Array.isArray(ids)) merged.doneIds[m] = ids.filter(id => WORD_MAP.has(id));
+      });
       if (incoming.syncConfig && typeof incoming.syncConfig === `object`) {
         merged.syncConfig = {
           apiUrl: String(incoming.syncConfig.apiUrl || ``).trim(),
@@ -1600,6 +1618,9 @@
             // 两边都改过：合并，避免丢词
             appState.masteredIds = Array.from(new Set(appState.masteredIds.concat(local.masteredIds)));
             appState.mistakes = Object.assign({}, appState.mistakes, local.mistakes);
+            [`cn2en`, `en2cn`].forEach(function (m) {
+              appState.doneIds[m] = Array.from(new Set(appState.doneIds[m].concat(local.doneIds[m])));
+            });
             appState.masteredIds.forEach(function (id) { delete appState.mistakes[id]; });
           }
           adopted = true;
@@ -1752,8 +1773,24 @@
       if (appState.shuffleOrder) {
         pool = shuffleArray(pool);
       }
+      // 练过的排在前面，从第一个没练过的词继续；全部练完则开始新一轮
+      let resumeAt = 0;
+      const done = appState.doneIds[appState.mode];
+      if (done && appState.activeUnit !== `mistakes`) {
+        const seen = new Set(done);
+        const finished = pool.filter(function (w) { return seen.has(w.id); });
+        const rest = pool.filter(function (w) { return !seen.has(w.id); });
+        if (rest.length) {
+          pool = finished.concat(rest);
+          resumeAt = finished.length;
+        } else {
+          const inPool = new Set(pool.map(function (w) { return w.id; }));
+          appState.doneIds[appState.mode] = done.filter(function (id) { return !inPool.has(id); });
+        }
+      }
       sessionQueue = pool;
-      sessionIndex = 0;
+      sessionIndex = resumeAt;
+      resumedFrom = resumeAt;
       sessionStats = {
         total: pool.length,
         firstTryCorrect: 0,
@@ -1787,6 +1824,13 @@
       if (appState.mode === `en2cn` && appState.autoSpeak) {
         speakWord(word.en);
       }
+    }
+
+    function markDone(wordId) {
+      const done = appState.doneIds[appState.mode];
+      if (!done || appState.activeUnit === `mistakes` || done.indexOf(wordId) !== -1) return;
+      done.push(wordId);
+      persistChange();
     }
 
     function recordWrongWord(wordId) {
@@ -1838,6 +1882,7 @@
       if (cardPhase === `correction`) {
         if (isSpellingMatch(typed, word)) {
           // Completed look-and-type correction!
+          markDone(word.id);
           speakWord(word.en);
           cardPhase = `feedback`;
           showSpellingSuccess(`看答纠错完成！已记录到错题本`, word, `按 Enter 继续下一词`);
@@ -1865,6 +1910,7 @@
       speakWord(word.en);
 
       if (isSpellingMatch(typed, word)) {
+        markDone(word.id);
         if (sessionStats.attemptsOnCurrent === 0) {
           sessionStats.firstTryCorrect += 1;
         }
@@ -1944,6 +1990,7 @@
       if (!chosen) return;
 
       speakWord(word.en);
+      markDone(word.id);
       cardPhase = `feedback`;
 
       const isRight = chosen.id === word.id;
@@ -1979,6 +2026,7 @@
       const word = getCurrentWord();
       if (!word || cardPhase !== `answering`) return;
       speakWord(word.en);
+      markDone(word.id);
       cardPhase = `feedback`;
       sessionStats.streak = 0;
       recordWrongWord(word.id);
@@ -2314,7 +2362,7 @@
       if (elMistake) elMistake.textContent = String(mistakeTotal);
       if (elMistakeBadge) elMistakeBadge.textContent = String(mistakeTotal);
 
-      const doneCount = Math.min(sessionIndex, sessionStats.total);
+      const doneCount = Math.min(sessionIndex, sessionStats.total) - resumedFrom;
       if (elProg) elProg.textContent = `${doneCount} / ${sessionStats.total}`;
       if (elAcc) {
         if (doneCount === 0) elAcc.textContent = `—`;
@@ -2612,15 +2660,16 @@
       const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : ``;
       const isTextInput = (activeTag === `input` && !document.activeElement.readOnly) || activeTag === `textarea` || activeTag === `select`;
 
-      // Alt+R / Alt+N work anywhere; bare R / N work whenever user isn't actively typing letters
-      if ((e.key === `r` || e.key === `R`) && (e.altKey || !isTextInput)) {
+      // Tab 重读、\ 标熟：打字时也能用；没在打字时单按 R / N 也可以。组合键留给系统
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === `Tab` || (e.code === `KeyR` && !isTextInput)) {
         e.preventDefault();
         replayCurrentAudio();
         return;
       }
-      if ((e.key === `n` || e.key === `N`) && (e.altKey || !isTextInput)) {
+      if (e.code === `Backslash` || (e.code === `KeyN` && !isTextInput)) {
         e.preventDefault();
-        markCurrentMastered();
+        if (!e.repeat) markCurrentMastered();
         return;
       }
 
@@ -2656,14 +2705,12 @@
       }
       if (!appState.syncConfig.apiUrl) appState.syncConfig.apiUrl = `/api/progress`;
 
+      // 先显示题目、启用快捷键，云同步放到后台
       syncControlsFromState();
-      await syncProgress(false);
-      syncControlsFromState();
-
       buildSessionQueue();
       renderAll();
-
       document.addEventListener(`keydown`, handleGlobalKeydown);
+      syncProgress(false);
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
