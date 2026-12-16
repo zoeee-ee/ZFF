@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>历史学专业英语 · 第 10 单元</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fef2f2;
+      --error-border: #f3c6c3;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #edf6f1;
+      --positive-border: #b7decb;
+      --warning: #b45309;
+      --warning-bg: #fef7e6;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Non-Latin Chinese support paired with Briefing editorial voices) */
+      --font-headline: 'Source Serif 4', 'Noto Sans SC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid #c8c4b8;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --backdrop-scrim: rgba(23, 24, 26, 0.45);
+      --drawer-shadow: -8px 0 32px rgba(23, 24, 26, 0.14);
+      --focus-ring-shadow: 0 0 0 2px rgba(31, 78, 95, 0.16);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .editorial-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .source-tag {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-container);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: filter var(--dur-micro) var(--ease-out);
+    }
+    .btn-accent:hover:not(:disabled) { filter: brightness(0.95); }
+
+    /* Inputs */
+    .field-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.85rem;
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+    .field-select {
+      padding-right: 2.25rem;
+    }
+
+    /* Mode tabs */
+    .mode-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid transparent;
+      color: var(--on-surface-variant);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mode-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Choice cards for EN->CN mode */
+    .choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Drawer transitions */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--background);
+      border-left: var(--section-rule);
+      box-shadow: var(--drawer-shadow);
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.is-hidden {
+      display: none;
+    }
+
+    /* Tables */
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+    }
+    .briefing-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .briefing-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+    .briefing-table tr:hover td {
+      background: var(--background);
+    }
+
+    /* Keyboard kbd badge */
+    .kbd-key {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border: var(--input-border);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Container queries & mobile adaptation */
+    .practice-shell { container-type: inline-size; }
+    @container (max-width: 540px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-container { padding: var(--space-md); }
+      .figure-card { padding: var(--space-md); }
+      .header-actions { width: 100%; justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container max-w-[1160px] mx-auto px-6 py-6 md:py-8">
+    <!-- Top Briefing Masthead (Static header) -->
+    <header class="mb-6">
+      <div class="dossier-bar">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="dossier-pill">BRIEFING</span>
+          <span class="dossier-meta">HIST-LEXICON · UNIT 10</span>
+          <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-[var(--rounded)] bg-[var(--surface-container)] text-[var(--on-surface-variant)] border border-[var(--outline-variant)]">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-[var(--data-2)]"></span>
+            <span id="sync-status-text">本地缓存就绪</span>
+          </span>
+        </div>
+
+        <div class="header-actions flex items-center gap-2">
+          <button type="button" id="btn-open-sync" onclick="openDrawerTab('sync')" class="btn-secondary text-sm">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span>云同步配置</span>
+          </button>
+          <button type="button" id="btn-open-drawer" onclick="openDrawerTab('units')" class="btn-primary text-sm">
+            <i data-lucide="panel-right-open" class="w-4 h-4"></i>
+            <span>筛选与设置</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="editorial-title">第 10 单元 · 近代早期欧洲与西方 (I)</h1>
+          <p class="standfirst">☆ ○ 重点词要拼写；其余只做英译中；答题后显示词根来源</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="dossier-meta">当前范围：</span>
+          <span id="current-scope-label" class="px-2.5 py-1 text-xs font-semibold rounded-[var(--rounded)] bg-[var(--secondary)] text-[var(--on-primary)]">Unit 1 · 史学基本概念</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary Telemetry Cards -->
+    <section aria-label="学习概览指标" class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="figure-card !py-3 !px-4">
+        <div class="dossier-meta mb-1">当前词库规模</div>
+        <div class="flex items-baseline gap-2">
+          <span id="stat-total-words" class="figure-value text-2xl text-[var(--on-surface)]">0</span>
+          <span class="text-xs text-[var(--on-surface-variant)]">词（待练 <span id="stat-active-words">0</span>）</span>
+        </div>
+      </div>
+      <div class="figure-card !py-3 !px-4">
+        <div class="dossier-meta mb-1">累计已标熟</div>
+        <div class="flex items-baseline gap-2">
+          <span id="stat-mastered-count" class="figure-value text-2xl text-[var(--positive)]">0</span>
+          <span id="stat-mastered-pct" class="text-xs text-[var(--on-surface-variant)]">0%</span>
+        </div>
+      </div>
+      <div class="figure-card !py-3 !px-4">
+        <div class="dossier-meta mb-1">错题本待攻克</div>
+        <div class="flex items-baseline gap-2">
+          <span id="stat-mistake-count" class="figure-value text-2xl text-[var(--data-4)]">0</span>
+          <span class="text-xs text-[var(--on-surface-variant)]">连对 3 次自动移出</span>
+        </div>
+      </div>
+      <div class="figure-card !py-3 !px-4">
+        <div class="dossier-meta mb-1">本次练习准确率</div>
+        <div class="flex items-baseline gap-2">
+          <span id="stat-accuracy" class="figure-value text-2xl text-[var(--secondary)]">—</span>
+          <span id="stat-session-progress" class="text-xs text-[var(--on-surface-variant)]">0 / 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Focused Workspace -->
+    <main class="practice-shell">
+      <!-- Mode & Quick Controls Bar -->
+      <div class="figure-card !p-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="学习模式切换">
+          <button type="button" id="tab-cn2en" onclick="setPracticeMode('cn2en')" class="mode-tab is-active" role="tab" aria-selected="true">
+            <i data-lucide="keyboard" class="w-4 h-4"></i>
+            <span>中译英拼写</span>
+          </button>
+          <button type="button" id="tab-en2cn" onclick="setPracticeMode('en2cn')" class="mode-tab" role="tab" aria-selected="false">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>英译中识记</span>
+          </button>
+          <button type="button" id="tab-mistakes" onclick="startMistakePractice()" class="mode-tab" role="tab" aria-selected="false">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>错题本专练 (<span id="tab-mistake-badge">0</span>)</span>
+          </button>
+          <button type="button" id="tab-vocab" onclick="setPracticeMode('vocab')" class="mode-tab" role="tab" aria-selected="false">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span>词表浏览参考</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label for="quick-unit-select" class="field-label">快速切换范围</label>
+            <select id="quick-unit-select" onchange="selectScope(this.value)" class="field-input field-select !min-h-[40px] !py-1.5 text-sm">
+              <option value="10">Unit 10 · 近代早期欧洲与西方 (I)</option>
+              <option value="mistakes">错题本专练</option>
+            </select>
+          </div>
+          <button type="button" onclick="restartCurrentSession()" class="btn-secondary !min-h-[40px] text-sm" title="重新洗牌开始本组练习">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>重新开始</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Practice Card Panel (shown in cn2en / en2cn) -->
+      <section id="practice-panel" aria-label="交互式听写与记忆卡片">
+        <!-- Empty / All Mastered State -->
+        <div id="practice-empty-state" class="figure-card hidden text-center py-10">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-[var(--rounded-lg)] bg-[var(--surface-container)] text-[var(--secondary)] mb-3">
+            <i data-lucide="check-check" class="w-6 h-6"></i>
+          </div>
+          <h2 id="empty-state-title" class="text-xl font-bold mb-2" style="font-family: var(--font-headline);">当前分类下暂无待练词条</h2>
+          <p id="empty-state-desc" class="text-sm text-[var(--on-surface-variant)] max-w-md mx-auto mb-5">
+            您已将本单元词条全部标熟，或当前错题本已清空。可以切换至其他单元、查看全部词表，或关闭“过滤已标熟”进行巩固复习。
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="toggleFilterMastered(false)" class="btn-secondary text-sm">显示已标熟词并复习</button>
+            <button type="button" onclick="openDrawerTab('units')" class="btn-primary text-sm">打开分类抽屉切换单元</button>
+          </div>
+        </div>
+
+        <!-- Active Word Card -->
+        <div id="practice-card" class="figure-card">
+          <!-- Progress bar -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between text-xs text-[var(--on-surface-variant)] mb-1.5">
+              <span id="card-progress-label" class="font-medium">第 1 题 / 共 20 题</span>
+              <span id="card-streak-label" class="dossier-meta">连击 0</span>
+            </div>
+            <div class="w-full h-2 rounded-[var(--rounded)] bg-[var(--surface-container)] overflow-hidden">
+              <div id="card-progress-bar" class="h-full bg-[var(--secondary)] transition-[width] duration-200" style="width: 5%;"></div>
+            </div>
+          </div>
+
+          <!-- Word Header Metadata -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--outline-variant)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="card-unit-badge" class="index-num px-2 py-0.5 rounded-[var(--rounded)] bg-[var(--surface-container)]">UNIT 01</span>
+              <span id="card-pos-badge" class="dossier-meta px-2 py-0.5 rounded-[var(--rounded)] border border-[var(--outline-variant)]">n.</span>
+              <span id="card-source-badge" class="source-tag">教材 / PPT</span>
+              <span id="card-mistake-pill" class="hidden items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-[var(--rounded)] bg-[var(--error-bg)] text-[var(--error)] border border-[var(--error-border)]">
+                错题本 · 连对 <span id="card-mistake-streak">0</span>/3
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-replay-audio" onclick="replayCurrentAudio()" class="btn-secondary !min-h-[38px] text-xs" title="重听发音 (快捷键 R)">
+                <i data-lucide="volume-2" class="w-4 h-4 text-[var(--secondary)]"></i>
+                <span>朗读 0.95×</span>
+              </button>
+              <button type="button" id="btn-mark-mastered" onclick="markCurrentMastered()" class="btn-secondary !min-h-[38px] text-xs" title="标熟并跳过当前词 (快捷键 N)">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[var(--positive)]"></i>
+                <span id="btn-mastered-text">标熟跳过</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode A: Chinese -> English Spelling -->
+          <div id="mode-cn2en-area">
+            <div class="mb-6">
+              <div class="dossier-meta mb-1">请根据中文释义拼写英文历史学术语</div>
+              <div id="cn2en-prompt" class="text-2xl md:text-3xl font-bold text-[var(--on-surface)] leading-snug" style="font-family: var(--font-headline);">
+                历史编纂学，史学史
+              </div>
+              <div id="cn2en-note" class="text-sm text-[var(--on-surface-variant)] mt-1.5"></div>
+            </div>
+
+            <!-- Look-and-Type Correction Banner (appears immediately on error) -->
+            <div id="correction-banner" class="hidden mb-4 p-4 rounded-[var(--rounded-lg)] bg-[var(--error-bg)] border border-[var(--error-border)]">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--error)] mb-1">看答纠错 · 已计入错题本（需连续答对 3 次移出）</div>
+                  <div class="text-sm text-[var(--on-surface-variant)]">标准拼写：</div>
+                  <div id="correction-answer-text" class="text-2xl font-bold text-[var(--on-surface)] mt-0.5 select-all" style="font-family: var(--font-headline);">historiography</div>
+                  <div id="root-correction" class="text-sm text-[var(--on-surface-variant)] mt-1"></div>
+                </div>
+                <button type="button" onclick="replayCurrentAudio()" class="btn-secondary !min-h-[36px] text-xs">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>再听一遍</span>
+                </button>
+              </div>
+              <div class="mt-2 text-xs font-semibold text-[var(--error)]">
+                请对照上方标准拼写，在下方输入框重新输入正确英文并按 Enter 确认。
+              </div>
+            </div>
+
+            <!-- Success Banner -->
+            <div id="cn2en-success-banner" class="hidden mb-4 p-4 rounded-[var(--rounded-lg)] bg-[var(--positive-bg)] border border-[var(--positive-border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div id="cn2en-success-title" class="text-sm font-bold text-[var(--positive)]">回答正确！</div>
+                  <div id="cn2en-success-word" class="text-xl font-bold text-[var(--on-surface)] mt-0.5" style="font-family: var(--font-headline);">historiography</div>
+                  <div id="root-success" class="text-sm text-[var(--on-surface-variant)] mt-1"></div>
+                </div>
+                <span id="cn2en-mistake-progress-msg" class="text-xs font-semibold text-[var(--positive)]"></span>
+              </div>
+            </div>
+
+            <form onsubmit="handleSpellingSubmit(event)" class="flex flex-col sm:flex-row sm:items-end gap-3">
+              <div class="flex-1">
+                <label for="spelling-input" id="spelling-input-label" class="field-label">请输入对应的英文术语（大小写不敏感）</label>
+                <input
+                  type="text"
+                  id="spelling-input"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="在此键入英文拼写…"
+                  class="field-input text-lg font-medium"
+                >
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-hint-letter" onclick="revealHintLetter()" class="btn-secondary shrink-0">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--tertiary)]"></i>
+                  <span>首字母提示</span>
+                </button>
+                <button type="submit" id="btn-spelling-submit" class="btn-primary shrink-0 px-6">
+                  <span id="btn-spelling-submit-text">提交检查</span>
+                  <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+            <div id="spelling-hint-box" class="hidden mt-2 text-xs text-[var(--tertiary)] font-mono"></div>
+          </div>
+
+          <!-- Mode B: English -> Chinese Recognition -->
+          <div id="mode-en2cn-area" class="hidden">
+            <div class="mb-5">
+              <div class="dossier-meta mb-1">请识别该英文历史学术语的中文含义</div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div id="en2cn-prompt" class="text-3xl md:text-4xl font-bold text-[var(--on-surface)]" style="font-family: var(--font-headline);">
+                  subinfeudation
+                </div>
+                <button type="button" onclick="replayCurrentAudio()" class="btn-secondary !min-h-[36px] !px-2.5" aria-label="播放发音">
+                  <i data-lucide="volume-2" class="w-4 h-4 text-[var(--secondary)]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Look-and-Check Feedback for EN->CN -->
+            <div id="en2cn-feedback-banner" class="hidden mb-4 p-4 rounded-[var(--rounded-lg)] border">
+              <div id="en2cn-feedback-title" class="text-sm font-bold mb-1"></div>
+              <div id="en2cn-feedback-meaning" class="text-base font-semibold text-[var(--on-surface)]"></div>
+              <div id="root-en2cn" class="text-sm text-[var(--on-surface-variant)] mt-1"></div>
+              <div id="en2cn-feedback-sub" class="text-xs mt-1 text-[var(--on-surface-variant)]"></div>
+            </div>
+
+            <!-- 4 Choices Grid -->
+            <div id="en2cn-choices" class="choice-grid grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="button" id="btn-en2cn-unknown" onclick="handleRecognitionDontKnow()" class="btn-secondary text-sm">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+                <span>记不清，看答案并加入错题本</span>
+              </button>
+              <button type="button" id="btn-en2cn-next" onclick="advanceToNextWord()" class="btn-primary hidden px-6">
+                <span>继续下一词</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shortcut Legend -->
+          <div class="aside-box mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--on-surface-variant)]">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span><kbd class="kbd-key">Enter</kbd> 提交检查 / 进入下一词 / 弹窗进下一单元</span>
+              <span><kbd class="kbd-key">Tab</kbd> 或 <kbd class="kbd-key">R</kbd> 重读发音 (0.95×)</span>
+              <span><kbd class="kbd-key">\</kbd> 或 <kbd class="kbd-key">N</kbd> 标熟并跳过</span>
+              <span id="shortcut-choice-hint" class="hidden"><kbd class="kbd-key">1</kbd>–<kbd class="kbd-key">4</kbd> 快速选择释义</span>
+            </div>
+            <span class="dossier-meta">Web Speech TTS · en-US</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vocabulary Reference Panel (shown in vocab mode) -->
+      <section id="vocab-panel" class="hidden" aria-label="词汇参考与管理列表">
+        <div class="figure-card mb-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="vocab-search-input" class="field-label">检索英文术语或中文释义</label>
+              <input type="text" id="vocab-search-input" oninput="renderVocabTable()" placeholder="输入关键词，如 feudalism / 封建…" class="field-input text-sm">
+            </div>
+            <div>
+              <label for="vocab-status-filter" class="field-label">按掌握状态筛选</label>
+              <select id="vocab-status-filter" onchange="renderVocabTable()" class="field-input field-select text-sm">
+                <option value="all">全部词条</option>
+                <option value="unmastered">仅看未标熟</option>
+                <option value="mastered">仅看已标熟</option>
+                <option value="mistakes">仅看错题本词条</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-2">
+              <span id="vocab-table-count" class="text-xs font-medium text-[var(--on-surface-variant)]">显示 0 词</span>
+              <button type="button" onclick="setPracticeMode('cn2en')" class="btn-primary text-sm">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>开始本范围听写</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card !p-0 overflow-x-auto">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th class="w-20">单元</th>
+                <th>英文术语</th>
+                <th>词性与中文释义</th>
+                <th class="w-28">来源</th>
+                <th class="w-28">错题状态</th>
+                <th class="w-36 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Source Attribution -->
+    <footer class="mt-8 pt-4 border-t border-[var(--outline-variant)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--on-surface-variant)]">
+      <span>词库来源：第 10 单元讲义照片、补充词汇。</span>
+      <span>支持浏览器 Web Speech 朗读与自定义云端状态同步。</span>
+    </footer>
+  </div>
+
+  <!-- Slide-over Drawer (抽屉式分类管理 & 数据同步) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="p-5 border-b border-[var(--outline-variant)] bg-[var(--surface-container-low)]">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="dossier-pill">DRAWER</span>
+          <h2 id="drawer-title" class="text-lg font-bold m-0" style="font-family: var(--font-headline);">分类管理与云端同步</h2>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="btn-secondary !min-h-[36px] !px-2.5" aria-label="关闭抽屉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="drawer-tab-btn-units" onclick="switchDrawerTab('units')" class="btn-primary !min-h-[38px] text-xs">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>单元分类与过滤</span>
+        </button>
+        <button type="button" id="drawer-tab-btn-sync" onclick="switchDrawerTab('sync')" class="btn-secondary !min-h-[38px] text-xs">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          <span>数据同步与备份</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Drawer Tab 1: Units & Filters -->
+      <div id="drawer-tab-units" class="space-y-5">
+        <!-- Practice Settings -->
+        <div class="figure-card !p-4 space-y-3">
+          <div class="dossier-meta">练习偏好与过滤</div>
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-sm font-medium">过滤已标熟词条（练习时自动跳过）</span>
+            <input type="checkbox" id="chk-filter-mastered" onchange="toggleFilterMastered(this.checked)" class="w-4 h-4 accent-[var(--secondary)]">
+          </label>
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-sm font-medium">随机乱序出题</span>
+            <input type="checkbox" id="chk-shuffle-order" onchange="toggleShuffleOrder(this.checked)" class="w-4 h-4 accent-[var(--secondary)]">
+          </label>
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-sm font-medium">提交与切题自动朗读 (0.95×)</span>
+            <input type="checkbox" id="chk-auto-speak" onchange="toggleAutoSpeak(this.checked)" class="w-4 h-4 accent-[var(--secondary)]">
+          </label>
+          <div class="pt-2 border-t border-[var(--outline-variant)]">
+            <label for="drawer-source-filter" class="field-label">按标记 / 来源筛选</label>
+            <select id="drawer-source-filter" onchange="setSourceFilter(this.value)" class="field-input field-select !min-h-[38px] text-sm">
+              <option value="req">要背的词</option>
+              <option value="star">只练 ☆ 标记</option>
+              <option value="circle">只练 ○ 标记</option>
+              <option value="all">全部（含不要求背的）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Special Scopes -->
+        <div class="space-y-2">
+          <div class="dossier-meta">专项训练入口</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectScopeAndClose('mistakes')" id="drawer-scope-mistakes" class="figure-card !p-3 text-left hover:border-[var(--outline)] transition-colors">
+              <div class="text-xs font-bold text-[var(--error)]">MISTAKE BOOK</div>
+              <div class="text-sm font-bold mt-0.5">错题本专练</div>
+              <div id="drawer-mistakes-meta" class="text-xs text-[var(--on-surface-variant)] mt-1">0 词待攻克</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Units 1-12 Directory -->
+        <div class="space-y-2">
+          <div class="dossier-meta">单元目录</div>
+          <div id="drawer-unit-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Tab 2: Data Sync & Cloud Storage -->
+      <div id="drawer-tab-sync" class="hidden space-y-5">
+        <div class="figure-card !p-4 space-y-4">
+          <div>
+            <div class="dossier-meta mb-1">自定义云存储同步接口 (GET / POST)</div>
+            <p class="text-xs text-[var(--on-surface-variant)] m-0">
+              配置后，应用会在加载时自动发送 <code class="font-mono">GET</code> 请求拉取进度，并在每次标熟、错题变更或完成单元时自动 <code class="font-mono">POST</code> 最新状态。若服务器不可用或未配置，将自动安全回退至本地持久化存储。
+            </p>
+          </div>
+
+          <div>
+            <label for="sync-api-url" class="field-label">同步 API 地址 (Sync API URL)</label>
+            <input
+              type="url"
+              id="sync-api-url"
+              placeholder="https://api.example.com/vocab-sync"
+              class="field-input text-sm font-mono"
+            >
+          </div>
+
+          <div>
+            <label for="sync-user-id" class="field-label">用户 ID (User ID)</label>
+            <input
+              type="text"
+              id="sync-user-id"
+              placeholder="例如：hist_student_01"
+              class="field-input text-sm font-mono"
+            >
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="saveSyncConfigAndPull()" class="btn-primary text-xs">
+              <i data-lucide="download-cloud" class="w-4 h-4"></i>
+              <span>保存并拉取 (GET)</span>
+            </button>
+            <button type="button" onclick="pushProgressToServer(true)" class="btn-secondary text-xs">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+              <span>立即推送 (POST)</span>
+            </button>
+          </div>
+
+          <div id="sync-feedback-box" class="p-3 rounded-[var(--rounded)] bg-[var(--surface-container)] text-xs text-[var(--on-surface-variant)]">
+            当前使用本地持久化存储；填写 API 地址后可开启跨设备同步。
+          </div>
+        </div>
+
+        <div class="figure-card !p-4 space-y-3">
+          <div class="dossier-meta">本地状态备份与清理</div>
+          <div class="text-xs text-[var(--on-surface-variant)]">
+            同步状态包含：已标熟词表 ID（<span id="sync-summary-mastered">0</span>）、错题追踪计数（<span id="sync-summary-mistakes">0</span>）与单元完成记录。
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportProgressJson()" class="btn-secondary text-xs">
+              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+              <span>导出学习记录 JSON</span>
+            </button>
+            <button type="button" id="btn-reset-progress" onclick="handleResetProgress(this)" class="btn-secondary text-xs text-[var(--error)]">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>清空全部进度</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Next Unit Completion Modal -->
+  <div id="unit-complete-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-complete-title">
+    <div class="figure-card max-w-md w-full shadow-xl border-2 border-[var(--outline)]">
+      <div class="dossier-bar !mb-3">
+        <span class="dossier-pill">UNIT COMPLETE</span>
+        <span id="modal-complete-unit-tag" class="dossier-meta">UNIT 01</span>
+      </div>
+      <h3 id="modal-complete-title" class="text-2xl font-bold mb-2" style="font-family: var(--font-headline);">本单元练习已完成</h3>
+      <p id="modal-complete-summary" class="text-sm text-[var(--on-surface-variant)] mb-5">
+        本轮共练习 20 词，一次通过 18 词（准确率 90%），已自动保存进度并更新学习统计。
+      </p>
+
+      <div class="grid grid-cols-3 gap-2 mb-5 p-3 rounded-[var(--rounded)] bg-[var(--surface-container)] text-center">
+        <div>
+          <div class="dossier-meta">本轮词数</div>
+          <div id="modal-stat-count" class="figure-value text-xl mt-0.5">0</div>
+        </div>
+        <div>
+          <div class="dossier-meta">一次正确</div>
+          <div id="modal-stat-correct" class="figure-value text-xl text-[var(--positive)] mt-0.5">0</div>
+        </div>
+        <div>
+          <div class="dossier-meta">准确率</div>
+          <div id="modal-stat-acc" class="figure-value text-xl text-[var(--secondary)] mt-0.5">0%</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 justify-end">
+        <button type="button" id="btn-modal-mistakes" onclick="modalGoMistakes()" class="btn-secondary text-sm">
+          <span id="btn-modal-mistakes-label">去错题本</span>
+        </button>
+        <button type="button" id="btn-modal-next-unit" onclick="closeCompleteModalAndRestart()" class="btn-accent text-sm">
+          <span id="btn-modal-next-label">再练一轮</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <p class="text-xs text-[var(--on-surface-variant)] sm:basis-full sm:text-right m-0">Enter 确认 · Tab 切换选项</p>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. UNITS 1-12 METADATA & COMPREHENSIVE VOCABULARY DATASET
+       All strings use backticks cleanly to safeguard apostrophes and quotes.
+       ========================================================================= */
+    const UNITS_META = [
+      { id: `10`, code: `Unit 10`, title: `Early Modern Europe and the West (I)`, zhTitle: `近代早期欧洲与西方 (I)` }
+    ];
+
+    // src: 'textbook' | 'ppt' | 'dictation'
+    const RAW_VOCAB = [
+      {"id": "u10_01", "unit": "10", "en": "circumnavigation", "pos": "n.", "zh": "环球航行", "src": "ppt", "req": true, "root": "circum-（环绕）+ navigare（航行）+ -ation：绕着地球航行"},
+      {"id": "u10_02", "unit": "10", "en": "movable type printing process", "pos": "", "zh": "活字印刷术", "src": "ppt", "req": true, "root": "movable ← 拉丁语 movere（移动）；type = 活字；printing ← press（压）", "aliases": ["movable type printing", "moveable type printing process"]},
+      {"id": "u10_03", "unit": "10", "en": "Plantagenet", "pos": "n.", "zh": "普兰塔日奈王朝，金雀花王朝", "src": "ppt", "req": true, "root": "拉丁语 planta genista“金雀花枝”，家族以金雀花为徽记", "noSpell": true},
+      {"id": "u10_04", "unit": "10", "en": "Tudor", "pos": "n./adj.", "zh": "都铎王朝；都铎王室的，都铎王朝的，都铎式的", "src": "ppt", "req": true, "root": "威尔士语 Tudur 的英语化；1485 年亨利七世建立，标志英国近代史的开端"},
+      {"id": "u10_05", "unit": "10", "en": "Reconquista", "pos": "n.", "zh": "（西班牙）再征服运动，收复失地运动", "src": "ppt", "req": true, "root": "西班牙语 re-（再）+ conquista（征服）"},
+      {"id": "u10_06", "unit": "10", "en": "Moor", "pos": "n.", "zh": "摩尔人", "src": "ppt", "req": true, "root": "拉丁语 Maurus“毛里塔尼亚人”", "noSpell": true},
+      {"id": "u10_07", "unit": "10", "en": "Berber", "pos": "n.", "zh": "柏柏尔人，柏柏尔语", "src": "ppt", "req": true, "root": "希腊语 barbaros“说话听不懂的人”，与 barbarian 同源", "noSpell": true},
+      {"id": "u10_08", "unit": "10", "en": "status quo", "pos": "", "zh": "（拉丁语）现状", "src": "ppt", "req": true, "root": "拉丁语“所处的状态”：status（状态）+ quo（在其中）", "noSpell": true},
+      {"id": "u10_09", "unit": "10", "en": "The Prince", "pos": "", "zh": "《君主论》", "src": "ppt", "req": true, "root": "马基雅维利著；prince ← 拉丁语 princeps（第一的人）", "noSpell": true, "aliases": ["Prince"]},
+      {"id": "u10_10", "unit": "10", "en": "Ninety-five Theses", "pos": "", "zh": "《九十五条论纲》", "src": "ppt", "req": true, "root": "thesis ← 希腊语 thesis（放置 → 论点）；复数 theses 读 /ˈθiːsiːz/", "noSpell": true},
+      {"id": "u10_11", "unit": "10", "en": "Council of Trent", "pos": "", "zh": "特兰特圣公会议，特兰特大公会议，特兰特公会议", "src": "ppt", "req": true, "root": "Trent = 意大利城市 Trento；1545—1563 年", "noSpell": true},
+      {"id": "u10_12", "unit": "10", "en": "resurgence", "pos": "n.", "zh": "再起，复活，再现", "src": "ppt", "req": true, "root": "re-（再）+ surgere（升起）+ -ence", "noSpell": true},
+      {"id": "u10_13", "unit": "10", "en": "linear perspective", "pos": "", "zh": "直线透视（绘图）法", "src": "ppt", "req": true, "root": "linear ← linea（线）；perspective ← per-（穿过）+ specere（看）", "noSpell": true},
+      {"id": "u10_14", "unit": "10", "en": "polymath", "pos": "n.", "zh": "博学者（polyhistor）", "src": "ppt", "req": true, "root": "希腊语 poly-（多）+ manthanein（学习）；polyhistor = poly- + histor（知者）"},
+      {"id": "u10_15", "unit": "10", "en": "delineation", "pos": "n.", "zh": "描写，勾勒，叙述", "src": "ppt", "req": true, "root": "de-（出）+ linea（线）+ -ation：勾出线条"},
+      {"id": "u10_16", "unit": "10", "en": "presentism", "pos": "n.", "zh": "现代主义", "src": "ppt", "req": true, "root": "present（现在）+ -ism：用现在的标准看过去", "noSpell": true},
+      {"id": "u10_17", "unit": "10", "en": "the Protestant Reformation", "pos": "", "zh": "新教改革", "src": "ppt", "req": true, "root": "protest ← pro-（公开）+ testari（作证）；reform ← re-（再）+ forma（形）", "noSpell": true, "aliases": ["Protestant Reformation"]},
+      {"id": "u10_18", "unit": "10", "en": "Presbyterian", "pos": "adj.", "zh": "长老会的，长老制的", "src": "ppt", "req": true, "root": "希腊语 presbyteros“年长者”；英国长老会", "noSpell": true},
+      {"id": "u10_19", "unit": "10", "en": "the Catholic Reformation", "pos": "", "zh": "天主教会改革", "src": "ppt", "req": true, "root": "catholic ← 希腊语 katholikos“普遍的”", "noSpell": true, "aliases": ["Catholic Reformation"]},
+      {"id": "u10_20", "unit": "10", "en": "the Counter Reformation", "pos": "", "zh": "（天主教会）反宗教改革", "src": "ppt", "req": true, "root": "counter-（反）+ reformation", "noSpell": true, "aliases": ["Counter Reformation"]},
+      {"id": "u10_21", "unit": "10", "en": "seminary", "pos": "n.", "zh": "神学院，神学培训班", "src": "ppt", "req": true, "root": "拉丁语 seminarium“苗圃”← semen（种子）：培养神职人员的苗圃；≠ monastery（修道院）"},
+      {"id": "u10_22", "unit": "10", "en": "disarray", "pos": "n.", "zh": "无秩序，混乱", "src": "ppt", "req": true, "root": "dis-（不）+ array（排列）", "noSpell": true},
+      {"id": "u10_23", "unit": "10", "en": "denomination", "pos": "n.", "zh": "宗派，派别，种类", "src": "ppt", "req": true, "root": "de-（向下）+ nomen（名字）+ -ation：被命名的类别", "noSpell": true},
+      {"id": "u10_24", "unit": "10", "en": "Antichrist", "pos": "n.", "zh": "反基督者，反基督教者", "src": "ppt", "req": true, "root": "anti-（反）+ Christ（基督）"},
+      {"id": "u10_25", "unit": "10", "en": "the Wars of Religion", "pos": "", "zh": "（法国）宗教战争（雨格诺战争）", "src": "ppt", "req": true, "root": "war ← 古法语 guerre", "noSpell": true, "aliases": ["Wars of Religion"]},
+      {"id": "u10_26", "unit": "10", "en": "Bartholomew", "pos": "n.", "zh": "巴托罗缪（耶稣 12 使徒之一）", "src": "ppt", "req": true, "root": "亚兰语 bar-Tolmai“多罗买之子”", "noSpell": true},
+      {"id": "u10_27", "unit": "10", "en": "St. Bartholomew's Day Massacre", "pos": "", "zh": "圣巴塞罗缪节大屠杀", "src": "ppt", "req": true, "root": "1572 年 8 月 24 日；massacre ← 古法语“屠宰场”", "noSpell": true},
+      {"id": "u10_28", "unit": "10", "en": "Huguenot", "pos": "n.", "zh": "胡格诺教徒", "src": "ppt", "req": true, "root": "法国的新教徒；一说来自瑞士德语 Eidgenossen（盟誓者）", "noSpell": true},
+      {"id": "u10_29", "unit": "10", "en": "accommodation", "pos": "n.", "zh": "和解，适应", "src": "ppt", "req": true, "root": "ac-（朝向）+ com-（一起）+ modus（尺度）+ -ation：使彼此相称；注意双 c、双 m"},
+      {"id": "u10_30", "unit": "10", "en": "Edict of Nantes", "pos": "", "zh": "《南特敕令》", "src": "ppt", "req": true, "root": "亨利四世颁布；edict ← e-（出）+ dicere（说）", "noSpell": true},
+      {"id": "u10_31", "unit": "10", "en": "revocation", "pos": "n.", "zh": "废除，取消", "src": "ppt", "req": true, "root": "re-（回）+ vocare（呼唤）+ -ation：叫回 → 撤销", "noSpell": true},
+      {"id": "u10_32", "unit": "10", "en": "emigrate", "pos": "v.", "zh": "（向外）移居，移民", "src": "ppt", "req": true, "root": "e-（出）+ migrare（迁移）；对比 immigrate（im-，迁入）", "noSpell": true},
+      {"id": "u10_33", "unit": "10", "en": "laicité", "pos": "n.", "zh": "（法语）政教分离，非宗教性质", "src": "ppt", "req": true, "root": "法语，← laïque（世俗的）← 希腊语 laikos“平民的”", "noSpell": true},
+      {"id": "u10_34", "unit": "10", "en": "en-masse", "pos": "adv.", "zh": "（法语）一起，全体，全部地，整个地", "src": "ppt", "req": true, "root": "法语 en（以）+ masse（团块）", "noSpell": true},
+      {"id": "u10_35", "unit": "10", "en": "Judaizing", "pos": "n.", "zh": "犹太化", "src": "ppt", "req": true, "root": "Judah → Judaea（犹大）+ -ize + -ing"},
+      {"id": "u10_36", "unit": "10", "en": "witchcraft", "pos": "n.", "zh": "巫术", "src": "ppt", "req": true, "root": "witch（巫）+ craft（技艺）"},
+      {"id": "u10_37", "unit": "10", "en": "baptized", "pos": "adj.", "zh": "受过洗礼的", "src": "ppt", "req": true, "root": "希腊语 baptizein“浸入水中”+ -ed"},
+      {"id": "u10_38", "unit": "10", "en": "witch", "pos": "n.", "zh": "女巫，巫婆", "src": "ppt", "req": true, "root": "古英语 wicce"},
+      {"id": "u10_39", "unit": "10", "en": "analogue", "pos": "n.", "zh": "相似物", "src": "ppt", "req": true, "root": "希腊语 ana-（对应）+ logos（比例）；注意结尾 -ogue"},
+      {"id": "u10_40", "unit": "10", "en": "Hindus", "pos": "n.", "zh": "印度人，印度教徒", "src": "ppt", "req": true, "root": "波斯语 Hindu ← 梵语 Sindhu（印度河）"},
+      {"id": "u10_41", "unit": "10", "en": "pocket", "pos": "n.", "zh": "<孤立的>小片土地", "src": "ppt", "req": true, "root": "古法语 poquet“小袋”"},
+      {"id": "u10_42", "unit": "10", "en": "burgeon", "pos": "v.", "zh": "发芽，萌芽，迅速发展", "src": "ppt", "req": true, "root": "古法语 burjon“嫩芽”", "noSpell": true},
+      {"id": "u10_43", "unit": "10", "en": "spice", "pos": "n.", "zh": "调味品，香料", "src": "ppt", "req": true, "root": "古法语 espice ← 拉丁语 species“种类，商品”", "noSpell": true},
+      {"id": "u10_44", "unit": "10", "en": "the Silk Road", "pos": "", "zh": "丝绸之路", "src": "ppt", "req": true, "root": "silk ← 古英语 seolc（丝）", "aliases": ["Silk Road"]},
+      {"id": "u10_45", "unit": "10", "en": "maritime", "pos": "adj.", "zh": "海的，海上的", "src": "ppt", "req": true, "root": "拉丁语 mare（海）+ -time"},
+      {"id": "u10_46", "unit": "10", "en": "navigable", "pos": "adj.", "zh": "可航行的，适于航行的", "src": "ppt", "req": true, "root": "navis（船）+ agere（驾驶）+ -able"},
+      {"id": "u10_47", "unit": "10", "en": "carrack", "pos": "n.", "zh": "武装商船，大帆船", "src": "ppt", "req": true, "root": "中世纪拉丁语 carraca；葡萄牙大型商船", "noSpell": true},
+      {"id": "u10_48", "unit": "10", "en": "caravel", "pos": "n.", "zh": "轻快帆船", "src": "ppt", "req": true, "root": "葡萄牙语 caravela", "noSpell": true},
+      {"id": "u10_49", "unit": "10", "en": "lateen", "pos": "adj.", "zh": "大三角帆的", "src": "ppt", "req": true, "root": "法语 latine“拉丁的”：地中海地区的三角帆", "noSpell": true},
+      {"id": "u10_50", "unit": "10", "en": "lateen sail", "pos": "", "zh": "斜挂大三角帆", "src": "ppt", "req": true, "root": "sail ← 古英语 segl", "noSpell": true},
+      {"id": "u10_51", "unit": "10", "en": "maneuverable", "pos": "adj.", "zh": "可移动的，可操纵的", "src": "ppt", "req": true, "root": "拉丁语 manu（手）+ operari（工作）+ -able：能用手操作的"},
+      {"id": "u10_52", "unit": "10", "en": "Prince Henry the Navigator", "pos": "", "zh": "（葡萄牙）航海家亨利王子", "src": "ppt", "req": true, "root": "navigator ← navis（船）+ agere（驾驶）", "noSpell": true},
+      {"id": "u10_53", "unit": "10", "en": "demarcation", "pos": "n.", "zh": "划界，界限；划分，区分", "src": "ppt", "req": true, "root": "de-（分开）+ marcar（标记，划界）+ -ation", "noSpell": true},
+      {"id": "u10_54", "unit": "10", "en": "Papal Line of Demarcation", "pos": "", "zh": "教皇子午线", "src": "ppt", "req": true, "root": "papal ← papa（教皇）；demarcation 见上"},
+      {"id": "u10_55", "unit": "10", "en": "conquistador", "pos": "n.", "zh": "（西班牙）征服者", "src": "ppt", "req": true, "root": "西班牙语 conquistar“征服”；注意 -ador 结尾"},
+      {"id": "u10_56", "unit": "10", "en": "overseas empire", "pos": "", "zh": "海外帝国", "src": "ppt", "req": true, "root": "葡萄牙和西班牙建立的帝国", "noSpell": true},
+      {"id": "u10_57", "unit": "10", "en": "precious metal", "pos": "", "zh": "贵金属", "src": "ppt", "req": true, "root": "precious ← pretium（价格）；metal ← 希腊语 metallon（矿）", "noSpell": true},
+      {"id": "u10_58", "unit": "10", "en": "banking", "pos": "n.", "zh": "金融", "src": "ppt", "req": true, "root": "意大利语 banco（长凳）：兑换钱币的摊位", "noSpell": true},
+      {"id": "u10_59", "unit": "10", "en": "insurance", "pos": "n.", "zh": "保险", "src": "ppt", "req": true, "root": "in-（使）+ securus（安全）", "noSpell": true},
+      {"id": "u10_60", "unit": "10", "en": "joint-stock company", "pos": "", "zh": "股份公司，合股公司", "src": "ppt", "req": true, "root": "joint（共同）+ stock（资本）+ company", "noSpell": true},
+      {"id": "u10_61", "unit": "10", "en": "stock exchange", "pos": "", "zh": "股票交易所", "src": "ppt", "req": true, "root": "exchange ← ex-（出）+ cambiare（交换）", "noSpell": true},
+      {"id": "u10_62", "unit": "10", "en": "bourgeoisie", "pos": "n.", "zh": "资产阶级", "src": "ppt", "req": true, "root": "法语 bourgeois ← bourg（城镇）；对应词 proletariat（无产阶级）源自拉丁语 proles（后代）"},
+      {"id": "u10_63", "unit": "10", "en": "the solar system", "pos": "", "zh": "太阳系", "src": "ppt", "req": true, "root": "solar ← 拉丁语 sol（太阳）", "noSpell": true, "aliases": ["solar system"]},
+      {"id": "u10_64", "unit": "10", "en": "Ptolemaic", "pos": "adj.", "zh": "托勒密的，天动说的，地心说的", "src": "ppt", "req": true, "root": "Ptolemy（托勒密）+ -aic；注意开头 pt"},
+      {"id": "u10_65", "unit": "10", "en": "heliocentric", "pos": "adj.", "zh": "日心的，以太阳为中心的", "src": "ppt", "req": true, "root": "希腊语 helios（太阳）+ kentron（中心）"},
+      {"id": "u10_66", "unit": "10", "en": "Kepler", "pos": "n.", "zh": "开普勒", "src": "ppt", "req": true, "root": "德国天文学家", "noSpell": true},
+      {"id": "u10_67", "unit": "10", "en": "universal gravitation", "pos": "", "zh": "万有引力", "src": "ppt", "req": true, "root": "gravitas（重）", "noSpell": true},
+      {"id": "u10_68", "unit": "10", "en": "logarithms", "pos": "n.", "zh": "对数", "src": "ppt", "req": true, "root": "希腊语 logos（比例）+ arithmos（数）", "noSpell": true},
+      {"id": "u10_69", "unit": "10", "en": "calculus", "pos": "n.", "zh": "微积分，算法", "src": "ppt", "req": true, "root": "拉丁语“小石子”，古人用来计数", "noSpell": true},
+      {"id": "u10_70", "unit": "10", "en": "barometer", "pos": "n.", "zh": "气压计，晴雨表", "src": "ppt", "req": true, "root": "希腊语 baros（重量）+ metron（测量）", "noSpell": true},
+      {"id": "u10_71", "unit": "10", "en": "thermometer", "pos": "n.", "zh": "温度计", "src": "ppt", "req": true, "root": "希腊语 thermos（热）+ metron（测量）", "noSpell": true},
+      {"id": "u10_72", "unit": "10", "en": "alchemist", "pos": "n.", "zh": "炼丹术士，炼金术士", "src": "ppt", "req": true, "root": "阿拉伯语 al-kimiya", "noSpell": true},
+      {"id": "u10_73", "unit": "10", "en": "lightning rod", "pos": "", "zh": "避雷针", "src": "ppt", "req": true, "root": "富兰克林发明", "noSpell": true},
+      {"id": "u10_74", "unit": "10", "en": "neoclassic", "pos": "adj.", "zh": "新古典主义的", "src": "ppt", "req": true, "root": "neo-（新）+ classic（古典的）"}
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & PERSISTENCE
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      activeUnit: `10`,
+      mode: `cn2en`,
+      sourceFilter: `req`,
+      filterMastered: true,
+      shuffleOrder: false,
+      autoSpeak: true,
+      masteredIds: [],
+      mistakes: {},
+      unitProgress: {},
+      doneIds: { cn2en: [], en2cn: [] }, // 本轮已练过的词
+      syncConfig: {
+        apiUrl: `/api/progress`,
+        userId: ``
+      },
+      lastSyncedAt: null,
+      dirty: false,      // 本机有还没上传的改动
+      baseVersion: ``,   // 本机见过的云端版本
+      syncedUserId: ``
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let sessionQueue = [];
+    let sessionIndex = 0;
+    let resumedFrom = 0;
+    let sessionStats = { total: 0, firstTryCorrect: 0, streak: 0, attemptsOnCurrent: 0 };
+    let cardPhase = `answering`; // 'answering' | 'correction' | 'feedback'
+    let hintRevealCount = 0;
+    let currentChoices = [];
+    let activeDrawerTab = `units`;
+    let syncTimer = null;
+
+    const WORD_MAP = new Map();
+    RAW_VOCAB.forEach(item => WORD_MAP.set(item.id, item));
+
+    function getSourceLabel(src) {
+      if (src === `dictation`) return `11.12 听写`;
+      if (src === `ppt`) return `PPT 讲义`;
+      return `教材核心`;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, `'`)
+        .replace(/[“”]/g, `"`)
+        .replace(/\s+/g, ` `);
+    }
+
+    function isSpellingMatch(userInput, wordObj) {
+      const clean = normalizeAnswer(userInput);
+      if (!clean) return false;
+      const targets = [wordObj.en].concat(wordObj.aliases || []);
+      for (let i = 0; i < targets.length; i += 1) {
+        if (normalizeAnswer(targets[i]) === clean) return true;
+      }
+      return false;
+    }
+
+    function getUnitMeta(unitId) {
+      if (unitId === `all`) return { id: `all`, code: `Units 1–12`, title: `All Units`, zhTitle: `全书贯通` };
+      if (unitId === `mistakes`) return { id: `mistakes`, code: `Mistakes`, title: `Mistake Book`, zhTitle: `错题本专练` };
+      for (let i = 0; i < UNITS_META.length; i += 1) {
+        if (UNITS_META[i].id === String(unitId)) return UNITS_META[i];
+      }
+      return UNITS_META[0];
+    }
+
+    /* =========================================================================
+       3. WEB SPEECH TTS (0.95x SPEED)
+       ========================================================================= */
+    let cachedEnglishVoice = null;
+    let activeUtterance = null; // 全局引用，防止播放中被回收
+
+    function loadEnglishVoice() {
+      if (!(`speechSynthesis` in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const english = voices.filter(function (v) { return v.lang.toLowerCase().indexOf(`en`) === 0; });
+      // 优先本机语音（在线语音要联网合成，会卡顿），其中优先美音
+      const local = english.filter(function (v) { return v.localService; });
+      const list = local.length ? local : english;
+      cachedEnglishVoice = list.find(function (v) { return v.lang === `en-US`; }) || list[0] || null;
+    }
+
+    if (`speechSynthesis` in window) {
+      loadEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = loadEnglishVoice;
+    }
+
+    function speakWord(text) {
+      if (!text || !(`speechSynthesis` in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        activeUtterance = new SpeechSynthesisUtterance(text);
+        activeUtterance.lang = `en-US`;
+        activeUtterance.rate = 0.95;
+        if (cachedEnglishVoice) activeUtterance.voice = cachedEnglishVoice;
+        setTimeout(function () { window.speechSynthesis.speak(activeUtterance); }, 0);
+      } catch (err) {
+        // Ignore TTS failure in restricted viewers
+      }
+    }
+
+    function replayCurrentAudio() {
+      const word = getCurrentWord();
+      if (word) speakWord(word.en);
+    }
+
+    function speakWordById(id) {
+      const w = getWordById(id);
+      if (w) speakWord(w.en);
+    }
+
+    /* =========================================================================
+       4. PERSISTENCE (notebookAppApi + Custom API Sync GET/POST)
+       ========================================================================= */
+    function setSyncStatus(text, tone) {
+      const badgeText = document.getElementById(`sync-status-text`);
+      const dot = document.getElementById(`sync-status-dot`);
+      if (badgeText) badgeText.textContent = text;
+      if (dot) {
+        if (tone === `ok`) dot.style.backgroundColor = `var(--positive)`;
+        else if (tone === `err`) dot.style.backgroundColor = `var(--error)`;
+        else if (tone === `busy`) dot.style.backgroundColor = `var(--secondary)`;
+        else dot.style.backgroundColor = `var(--data-2)`;
+      }
+    }
+
+    function setSyncFeedbackBox(msg, isError) {
+      const box = document.getElementById(`sync-feedback-box`);
+      if (!box) return;
+      box.textContent = msg;
+      if (isError) {
+        box.style.backgroundColor = `var(--error-bg)`;
+        box.style.color = `var(--error)`;
+      } else {
+        box.style.backgroundColor = `var(--surface-container)`;
+        box.style.color = `var(--on-surface-variant)`;
+      }
+    }
+
+    function mergeStateSafely(incoming) {
+      if (!incoming || typeof incoming !== `object`) return;
+      const merged = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (incoming.activeUnit) merged.activeUnit = String(incoming.activeUnit);
+      if (incoming.mode) merged.mode = String(incoming.mode);
+      if (incoming.sourceFilter) merged.sourceFilter = String(incoming.sourceFilter);
+      if (typeof incoming.filterMastered === `boolean`) merged.filterMastered = incoming.filterMastered;
+      if (typeof incoming.shuffleOrder === `boolean`) merged.shuffleOrder = incoming.shuffleOrder;
+      if (typeof incoming.autoSpeak === `boolean`) merged.autoSpeak = incoming.autoSpeak;
+      if (Array.isArray(incoming.masteredIds)) merged.masteredIds = incoming.masteredIds.filter(id => WORD_MAP.has(id));
+      if (incoming.mistakes && typeof incoming.mistakes === `object`) merged.mistakes = incoming.mistakes;
+      if (incoming.unitProgress && typeof incoming.unitProgress === `object`) merged.unitProgress = incoming.unitProgress;
+      [`cn2en`, `en2cn`].forEach(function (m) {
+        const ids = incoming.doneIds && incoming.doneIds[m];
+        if (Array.isArray(ids)) merged.doneIds[m] = ids.filter(id => WORD_MAP.has(id));
+      });
+      if (incoming.syncConfig && typeof incoming.syncConfig === `object`) {
+        merged.syncConfig = {
+          apiUrl: String(incoming.syncConfig.apiUrl || ``).trim(),
+          userId: String(incoming.syncConfig.userId || ``).trim()
+        };
+      }
+      if (incoming.lastSyncedAt) merged.lastSyncedAt = incoming.lastSyncedAt;
+      merged.dirty = Boolean(incoming.dirty);
+      merged.baseVersion = String(incoming.baseVersion || ``);
+      merged.syncedUserId = String(incoming.syncedUserId || ``);
+      appState = merged;
+    }
+
+    const STORAGE_KEY = `history_vocab_u10_state`;
+    let changeCount = 0;
+    let syncChain = Promise.resolve();
+
+    async function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        setSyncStatus(`浏览器禁止本地存储`, `err`);
+      }
+    }
+
+    function buildSyncEndpoint(baseUrl, userId) {
+      const cleanBase = String(baseUrl || ``).trim();
+      if (!cleanBase) return ``;
+      try {
+        const u = new URL(cleanBase, window.location.href);
+        if (userId) u.searchParams.set(`userId`, `u10_` + userId);
+        return u.toString();
+      } catch (err) {
+        return ``;
+      }
+    }
+
+    // 同步：先看云端有没有别的设备的新进度，再决定是否上传
+    function syncProgress(isManual) {
+      syncChain = syncChain.then(function () { return doSync(isManual); });
+      return syncChain;
+    }
+
+    async function doSync(isManual) {
+      const apiUrl = (appState.syncConfig.apiUrl || ``).trim();
+      const userId = (appState.syncConfig.userId || ``).trim();
+      if (!apiUrl || !userId) {
+        setSyncStatus(`本地存储模式`, `idle`);
+        if (isManual) setSyncFeedbackBox(`请先填写用户 ID（自己起一个别人猜不到的），才能云同步。`, true);
+        return false;
+      }
+      const endpoint = buildSyncEndpoint(apiUrl, userId);
+      if (!endpoint) {
+        setSyncStatus(`API 地址格式无效`, `err`);
+        return false;
+      }
+      setSyncStatus(`正在同步…`, `busy`);
+      try {
+        if (appState.syncedUserId !== userId) {
+          appState.baseVersion = ``;
+          appState.syncedUserId = userId;
+        }
+        const res = await fetch(endpoint, { cache: `no-store` });
+        if (!res.ok) throw new Error(`HTTP ` + res.status);
+        const data = await res.json();
+        let adopted = false;
+
+        if (data && data.state && String(data.updatedAt) > appState.baseVersion) {
+          const local = appState;
+          mergeStateSafely(data.state);
+          appState.syncConfig = local.syncConfig;
+          appState.syncedUserId = userId;
+          appState.baseVersion = String(data.updatedAt);
+          appState.dirty = local.dirty;
+          if (local.dirty) {
+            // 两边都改过：合并，避免丢词
+            appState.masteredIds = Array.from(new Set(appState.masteredIds.concat(local.masteredIds)));
+            appState.mistakes = Object.assign({}, appState.mistakes, local.mistakes);
+            [`cn2en`, `en2cn`].forEach(function (m) {
+              appState.doneIds[m] = Array.from(new Set(appState.doneIds[m].concat(local.doneIds[m])));
+            });
+            appState.masteredIds.forEach(function (id) { delete appState.mistakes[id]; });
+          }
+          adopted = true;
+        }
+
+        if (appState.dirty || !data) {
+          const sentAt = changeCount;
+          const updatedAt = new Date().toISOString();
+          const state = Object.assign({}, appState);
+          delete state.syncConfig;
+          const post = await fetch(endpoint, {
+            method: `POST`,
+            headers: { 'Content-Type': `application/json` },
+            body: JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state })
+          });
+          if (!post.ok) throw new Error(`HTTP ` + post.status);
+          appState.baseVersion = updatedAt;
+          if (sentAt === changeCount) appState.dirty = false;
+        }
+
+        appState.lastSyncedAt = new Date().toISOString();
+        await saveLocalState();
+        if (adopted) {
+          syncControlsFromState();
+          buildSessionQueue();
+          renderAll();
+        }
+        setSyncStatus(`已同步至云端`, `ok`);
+        setSyncFeedbackBox(`同步成功（${new Date().toLocaleTimeString()}，用户：${userId}）。`, false);
+        return true;
+      } catch (err) {
+        await saveLocalState();
+        setSyncStatus(`同步失败，已存本地`, `err`);
+        setSyncFeedbackBox(`同步失败（${err.message || `网络受限`}），进度已保存在本机，下次会自动补传。`, true);
+        return false;
+      }
+    }
+
+    function pullProgressFromServer(isManual) { return syncProgress(isManual); }
+    function pushProgressToServer(isManual) { return syncProgress(isManual); }
+
+    function persistChange() {
+      appState.dirty = true;
+      changeCount += 1;
+      saveLocalState();
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(function () { syncProgress(false); }, 3000);
+    }
+
+    function saveSyncConfigAndPull() {
+      const urlInput = document.getElementById(`sync-api-url`);
+      const userInput = document.getElementById(`sync-user-id`);
+      appState.syncConfig = {
+        apiUrl: urlInput ? urlInput.value.trim() : ``,
+        userId: userInput ? userInput.value.trim() : ``
+      };
+      saveLocalState();
+      syncProgress(true);
+    }
+
+    function exportProgressJson() {
+      const content = JSON.stringify(appState, null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `history_vocab_progress.json`
+        });
+        setSyncFeedbackBox(`已触发导出 history_vocab_progress.json。`, false);
+      } else {
+        const blob = new Blob([content], { type: `application/json` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `history_vocab_progress.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次点击确认清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清空全部进度`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空全部进度`;
+      const old = appState;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      appState.syncConfig = old.syncConfig;
+      appState.syncedUserId = old.syncedUserId;
+      appState.baseVersion = old.baseVersion;
+      persistChange();
+      syncControlsFromState();
+      buildSessionQueue();
+      renderAll();
+      setSyncFeedbackBox(`已清空全部标熟与错题记录。`, false);
+    }
+
+    /* =========================================================================
+       5. FILTERING, SESSION QUEUE & MISTAKE TRACKING
+       ========================================================================= */
+    function isMastered(wordId) {
+      return appState.masteredIds.indexOf(wordId) !== -1;
+    }
+
+    function getMistakeEntry(wordId) {
+      return appState.mistakes[wordId] || null;
+    }
+
+    function getPoolForScope(scopeId, applyMasteredFilter) {
+      return RAW_VOCAB.filter(function (item) {
+        if (scopeId === `mistakes`) {
+          if (!appState.mistakes[item.id]) return false;
+        } else if (scopeId !== `all`) {
+          if (item.unit !== String(scopeId)) return false;
+        }
+        if (appState.mode === `cn2en` && item.noSpell) return false;
+        const f = appState.sourceFilter;
+        if (f === `star` ? !item.star : f === `circle` ? !item.circle : (f === `req` && !item.req)) {
+          return false;
+        }
+        if (applyMasteredFilter && isMastered(item.id)) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildSessionQueue() {
+      let pool = getPoolForScope(appState.activeUnit, appState.filterMastered);
+      if (appState.shuffleOrder) {
+        pool = shuffleArray(pool);
+      }
+      // 练过的排在前面，从第一个没练过的词继续；全部练完则开始新一轮
+      let resumeAt = 0;
+      const done = appState.doneIds[appState.mode];
+      if (done && appState.activeUnit !== `mistakes`) {
+        const seen = new Set(done);
+        const finished = pool.filter(function (w) { return seen.has(w.id); });
+        const rest = pool.filter(function (w) { return !seen.has(w.id); });
+        if (rest.length) {
+          pool = finished.concat(rest);
+          resumeAt = finished.length;
+        } else {
+          const inPool = new Set(pool.map(function (w) { return w.id; }));
+          appState.doneIds[appState.mode] = done.filter(function (id) { return !inPool.has(id); });
+        }
+      }
+      sessionQueue = pool;
+      sessionIndex = resumeAt;
+      resumedFrom = resumeAt;
+      sessionStats = {
+        total: pool.length,
+        firstTryCorrect: 0,
+        streak: 0,
+        attemptsOnCurrent: 0
+      };
+      cardPhase = `answering`;
+      hintRevealCount = 0;
+      prepareQuestion();
+    }
+
+    function getCurrentWord() {
+      if (!sessionQueue.length || sessionIndex >= sessionQueue.length) return null;
+      return sessionQueue[sessionIndex];
+    }
+
+    function prepareQuestion() {
+      const word = getCurrentWord();
+      cardPhase = `answering`;
+      hintRevealCount = 0;
+      sessionStats.attemptsOnCurrent = 0;
+
+      if (!word) return;
+
+      // Build 4 choices for EN->CN mode
+      const distractors = shuffleArray(
+        RAW_VOCAB.filter(function (w) { return w.id !== word.id; })
+      ).slice(0, 3);
+      currentChoices = shuffleArray([word].concat(distractors));
+
+      if (appState.mode === `en2cn` && appState.autoSpeak) {
+        speakWord(word.en);
+      }
+    }
+
+    function markDone(wordId) {
+      const done = appState.doneIds[appState.mode];
+      if (!done || appState.activeUnit === `mistakes` || done.indexOf(wordId) !== -1) return;
+      done.push(wordId);
+      persistChange();
+    }
+
+    function recordWrongWord(wordId) {
+      const existing = appState.mistakes[wordId];
+      if (existing) {
+        existing.wrongCount = (existing.wrongCount || 1) + 1;
+        existing.streak = 0;
+        existing.lastWrongAt = new Date().toISOString();
+      } else {
+        appState.mistakes[wordId] = {
+          wrongCount: 1,
+          streak: 0,
+          lastWrongAt: new Date().toISOString()
+        };
+      }
+      persistChange();
+    }
+
+    function recordCorrectWordForMistakeBook(wordId) {
+      const entry = appState.mistakes[wordId];
+      if (!entry) return { wasInMistakes: false, removed: false, streak: 0 };
+      entry.streak = (entry.streak || 0) + 1;
+      if (entry.streak >= 3) {
+        delete appState.mistakes[wordId];
+        persistChange();
+        return { wasInMistakes: true, removed: true, streak: 3 };
+      }
+      persistChange();
+      return { wasInMistakes: true, removed: false, streak: entry.streak };
+    }
+
+    /* =========================================================================
+       6. INTERACTIVE PRACTICE HANDLERS
+       ========================================================================= */
+    function handleSpellingSubmit(event) {
+      if (event) event.preventDefault();
+      const word = getCurrentWord();
+      if (!word) return;
+
+      if (cardPhase === `feedback`) {
+        advanceToNextWord();
+        return;
+      }
+
+      const input = document.getElementById(`spelling-input`);
+      if (!input) return;
+      const typed = input.value;
+
+      if (cardPhase === `correction`) {
+        if (isSpellingMatch(typed, word)) {
+          // Completed look-and-type correction!
+          markDone(word.id);
+          speakWord(word.en);
+          cardPhase = `feedback`;
+          showSpellingSuccess(`看答纠错完成！已记录到错题本`, word, `按 Enter 继续下一词`);
+          const corrBanner = document.getElementById(`correction-banner`);
+          if (corrBanner) corrBanner.classList.add(`hidden`);
+          renderHeaderAndStats();
+          renderDrawer();
+        } else {
+          // Shake / refocus so user finishes accurate typing
+          input.value = ``;
+          input.focus();
+          const lbl = document.getElementById(`spelling-input-label`);
+          if (lbl) lbl.textContent = `拼写尚未完全匹配，请对照上方标准答案重新输入：`;
+        }
+        return;
+      }
+
+      // Phase === 'answering'
+      if (!typed.trim()) {
+        input.focus();
+        return;
+      }
+
+      // Always play 0.95x audio on submission
+      speakWord(word.en);
+
+      if (isSpellingMatch(typed, word)) {
+        markDone(word.id);
+        if (sessionStats.attemptsOnCurrent === 0) {
+          sessionStats.firstTryCorrect += 1;
+        }
+        sessionStats.streak += 1;
+        const mistakeInfo = recordCorrectWordForMistakeBook(word.id);
+        cardPhase = `feedback`;
+
+        let subMsg = `按 Enter 进入下一词`;
+        if (mistakeInfo.removed) {
+          subMsg = `错题连续答对 3/3 次，已自动移出错题本！`;
+        } else if (mistakeInfo.wasInMistakes) {
+          subMsg = `错题本连对进度：${mistakeInfo.streak}/3 次`;
+        }
+        showSpellingSuccess(`回答正确！`, word, subMsg);
+        renderHeaderAndStats();
+        renderDrawer();
+      } else {
+        sessionStats.attemptsOnCurrent += 1;
+        sessionStats.streak = 0;
+        recordWrongWord(word.id);
+        cardPhase = `correction`;
+
+        // Immediately display correct answer for look-and-type correction
+        const corrBanner = document.getElementById(`correction-banner`);
+        const corrText = document.getElementById(`correction-answer-text`);
+        const succBanner = document.getElementById(`cn2en-success-banner`);
+        const submitBtnText = document.getElementById(`btn-spelling-submit-text`);
+        const lbl = document.getElementById(`spelling-input-label`);
+        if (succBanner) succBanner.classList.add(`hidden`);
+        if (corrText) corrText.textContent = word.en;
+        showRoot(`root-correction`, word);
+        if (corrBanner) corrBanner.classList.remove(`hidden`);
+        if (submitBtnText) submitBtnText.textContent = `确认纠错`;
+        if (lbl) lbl.textContent = `看答纠错：照抄上方正确拼写`;
+        input.value = ``;
+        input.focus();
+        renderCardHeaderBadges(word);
+        renderHeaderAndStats();
+        renderDrawer();
+      }
+    }
+
+    function showRoot(id, word) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = word && word.root ? `词根来源：` + word.root : ``;
+    }
+
+    function showSpellingSuccess(title, word, subMsg) {
+      const succBanner = document.getElementById(`cn2en-success-banner`);
+      const succTitle = document.getElementById(`cn2en-success-title`);
+      const succWord = document.getElementById(`cn2en-success-word`);
+      const succMsg = document.getElementById(`cn2en-mistake-progress-msg`);
+      const submitBtnText = document.getElementById(`btn-spelling-submit-text`);
+      const input = document.getElementById(`spelling-input`);
+      if (succTitle) succTitle.textContent = title;
+      if (succWord) succWord.textContent = word.en;
+      showRoot(`root-success`, word);
+      if (succMsg) succMsg.textContent = subMsg;
+      if (succBanner) succBanner.classList.remove(`hidden`);
+      if (submitBtnText) submitBtnText.textContent = `下一词`;
+      if (input) {
+        input.readOnly = true;
+        input.blur();
+      }
+    }
+
+    function revealHintLetter() {
+      const word = getCurrentWord();
+      const box = document.getElementById(`spelling-hint-box`);
+      if (!word || !box) return;
+      hintRevealCount = Math.min(word.en.length, hintRevealCount + 2);
+      const shown = word.en.slice(0, hintRevealCount);
+      const masked = word.en.slice(hintRevealCount).replace(/[A-Za-z]/g, `_`);
+      box.textContent = `提示：` + shown + masked + `（共 ` + word.en.length + ` 字符）`;
+      box.classList.remove(`hidden`);
+      const input = document.getElementById(`spelling-input`);
+      if (input) input.focus();
+    }
+
+    function handleChoiceSelect(choiceIdx) {
+      const word = getCurrentWord();
+      if (!word || cardPhase !== `answering`) return;
+      const chosen = currentChoices[choiceIdx];
+      if (!chosen) return;
+
+      speakWord(word.en);
+      markDone(word.id);
+      cardPhase = `feedback`;
+
+      const isRight = chosen.id === word.id;
+      const buttons = document.querySelectorAll(`#en2cn-choices button`);
+      buttons.forEach(function (btn, idx) {
+        btn.disabled = true;
+        const c = currentChoices[idx];
+        if (c && c.id === word.id) {
+          btn.classList.add(`is-correct`);
+        } else if (idx === choiceIdx && !isRight) {
+          btn.classList.add(`is-wrong`);
+        }
+      });
+
+      let subText = `按 Enter 进入下一词`;
+      if (isRight) {
+        sessionStats.firstTryCorrect += 1;
+        sessionStats.streak += 1;
+        const m = recordCorrectWordForMistakeBook(word.id);
+        if (m.removed) subText = `错题连续答对 3/3 次，已自动移出错题本！`;
+        else if (m.wasInMistakes) subText = `错题本连对进度：${m.streak}/3 次 · 按 Enter 继续`;
+        showRecognitionFeedback(true, `识记正确！`, `${word.en} — ${word.zh}`, subText);
+      } else {
+        sessionStats.streak = 0;
+        recordWrongWord(word.id);
+        showRecognitionFeedback(false, `识记有误 · 已加入错题本`, `正确释义：${word.zh}`, `请记住该词含义后按 Enter 继续`);
+      }
+      renderHeaderAndStats();
+      renderDrawer();
+    }
+
+    function handleRecognitionDontKnow() {
+      const word = getCurrentWord();
+      if (!word || cardPhase !== `answering`) return;
+      speakWord(word.en);
+      markDone(word.id);
+      cardPhase = `feedback`;
+      sessionStats.streak = 0;
+      recordWrongWord(word.id);
+
+      const buttons = document.querySelectorAll(`#en2cn-choices button`);
+      buttons.forEach(function (btn, idx) {
+        btn.disabled = true;
+        const c = currentChoices[idx];
+        if (c && c.id === word.id) btn.classList.add(`is-correct`);
+      });
+
+      showRecognitionFeedback(false, `已显示标准释义并计入错题本`, `${word.en} — ${word.zh}`, `需连续答对 3 次后自动移出错题本 · 按 Enter 继续`);
+      renderHeaderAndStats();
+      renderDrawer();
+    }
+
+    function showRecognitionFeedback(isOk, title, meaning, sub) {
+      const banner = document.getElementById(`en2cn-feedback-banner`);
+      const tEl = document.getElementById(`en2cn-feedback-title`);
+      const mEl = document.getElementById(`en2cn-feedback-meaning`);
+      const sEl = document.getElementById(`en2cn-feedback-sub`);
+      const nextBtn = document.getElementById(`btn-en2cn-next`);
+      const unknownBtn = document.getElementById(`btn-en2cn-unknown`);
+      if (banner) {
+        banner.classList.remove(`hidden`);
+        banner.style.backgroundColor = isOk ? `var(--positive-bg)` : `var(--error-bg)`;
+        banner.style.borderColor = isOk ? `var(--positive-border)` : `var(--error-border)`;
+      }
+      if (tEl) {
+        tEl.textContent = title;
+        tEl.style.color = isOk ? `var(--positive)` : `var(--error)`;
+      }
+      if (mEl) mEl.textContent = meaning;
+      showRoot(`root-en2cn`, getCurrentWord());
+      if (sEl) sEl.textContent = sub;
+      if (nextBtn) nextBtn.classList.remove(`hidden`);
+      if (unknownBtn) unknownBtn.classList.add(`hidden`);
+    }
+
+    function markCurrentMastered() {
+      const word = getCurrentWord();
+      if (!word) return;
+      if (!isMastered(word.id)) {
+        appState.masteredIds.push(word.id);
+      }
+      if (appState.mistakes[word.id]) {
+        delete appState.mistakes[word.id];
+      }
+      persistChange();
+      advanceToNextWord(true);
+    }
+
+    function toggleMasteredById(wordId) {
+      const idx = appState.masteredIds.indexOf(wordId);
+      if (idx === -1) {
+        appState.masteredIds.push(wordId);
+        if (appState.mistakes[wordId]) delete appState.mistakes[wordId];
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      persistChange();
+      renderHeaderAndStats();
+      renderDrawer();
+      if (appState.mode === `vocab`) renderVocabTable();
+    }
+
+    function advanceToNextWord(wasSkippedMastered) {
+      if (wasSkippedMastered && appState.filterMastered) {
+        // Remove current word from active queue cleanly
+        sessionQueue.splice(sessionIndex, 1);
+      } else {
+        sessionIndex += 1;
+      }
+
+      if (sessionIndex >= sessionQueue.length) {
+        // Completed this unit/session!
+        recordUnitCompletion();
+        openUnitCompleteModal();
+        renderHeaderAndStats();
+        renderDrawer();
+        return;
+      }
+
+      prepareQuestion();
+      renderPracticeCard();
+      renderHeaderAndStats();
+    }
+
+    function recordUnitCompletion() {
+      const key = String(appState.activeUnit);
+      const acc = sessionStats.total > 0 ? Math.round((sessionStats.firstTryCorrect / sessionStats.total) * 100) : 100;
+      const prev = appState.unitProgress[key] || { completedSessions: 0, lastAccuracy: 0 };
+      appState.unitProgress[key] = {
+        completedSessions: (prev.completedSessions || 0) + 1,
+        lastAccuracy: acc,
+        lastCompletedAt: new Date().toISOString()
+      };
+      persistChange();
+    }
+
+    /* =========================================================================
+       7. NAVIGATION, DRAWER & NEXT UNIT MODAL
+       ========================================================================= */
+    function setPracticeMode(newMode) {
+      appState.mode = newMode;
+      persistChange();
+      syncControlsFromState();
+      if (newMode !== `vocab`) {
+        buildSessionQueue();
+      }
+      renderAll();
+    }
+
+    function startMistakePractice() {
+      appState.activeUnit = `mistakes`;
+      if (appState.mode === `vocab`) appState.mode = `cn2en`;
+      persistChange();
+      syncControlsFromState();
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function selectScope(scopeId) {
+      appState.activeUnit = String(scopeId);
+      persistChange();
+      syncControlsFromState();
+      if (appState.mode !== `vocab`) {
+        buildSessionQueue();
+      }
+      renderAll();
+    }
+
+    function selectScopeAndClose(scopeId) {
+      if (scopeId === `mistakes` && appState.mode === `vocab`) {
+        appState.mode = `cn2en`;
+      }
+      selectScope(scopeId);
+      closeDrawer();
+    }
+
+    function restartCurrentSession() {
+      if (appState.mode === `vocab`) {
+        appState.mode = `cn2en`;
+      }
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function toggleFilterMastered(val) {
+      appState.filterMastered = Boolean(val);
+      persistChange();
+      syncControlsFromState();
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function toggleShuffleOrder(val) {
+      appState.shuffleOrder = Boolean(val);
+      persistChange();
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function toggleAutoSpeak(val) {
+      appState.autoSpeak = Boolean(val);
+      persistChange();
+    }
+
+    function setSourceFilter(val) {
+      appState.sourceFilter = String(val);
+      persistChange();
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function openDrawerTab(tabName) {
+      const panel = document.getElementById(`drawer-panel`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      if (panel) panel.classList.add(`is-open`);
+      if (backdrop) backdrop.classList.add(`is-open`);
+      switchDrawerTab(tabName || `units`);
+      renderDrawer();
+    }
+
+    function closeDrawer() {
+      const panel = document.getElementById(`drawer-panel`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      if (panel) panel.classList.remove(`is-open`);
+      if (backdrop) backdrop.classList.remove(`is-open`);
+    }
+
+    function switchDrawerTab(tabName) {
+      activeDrawerTab = tabName;
+      const unitsTab = document.getElementById(`drawer-tab-units`);
+      const syncTab = document.getElementById(`drawer-tab-sync`);
+      const unitsBtn = document.getElementById(`drawer-tab-btn-units`);
+      const syncBtn = document.getElementById(`drawer-tab-btn-sync`);
+      if (tabName === `sync`) {
+        if (unitsTab) unitsTab.classList.add(`hidden`);
+        if (syncTab) syncTab.classList.remove(`hidden`);
+        if (unitsBtn) unitsBtn.className = `btn-secondary !min-h-[38px] text-xs`;
+        if (syncBtn) syncBtn.className = `btn-primary !min-h-[38px] text-xs`;
+      } else {
+        if (unitsTab) unitsTab.classList.remove(`hidden`);
+        if (syncTab) syncTab.classList.add(`hidden`);
+        if (unitsBtn) unitsBtn.className = `btn-primary !min-h-[38px] text-xs`;
+        if (syncBtn) syncBtn.className = `btn-secondary !min-h-[38px] text-xs`;
+      }
+    }
+
+    function getNextUnitId(currentUnit) {
+      return `10`;
+      const num = parseInt(currentUnit, 10);
+      if (isNaN(num) || num >= 12) return `1`;
+      return String(num + 1);
+    }
+
+    function openUnitCompleteModal() {
+      const modal = document.getElementById(`unit-complete-modal`);
+      if (!modal) return;
+      const meta = getUnitMeta(appState.activeUnit);
+      const nextId = getNextUnitId(appState.activeUnit);
+      const nextMeta = getUnitMeta(nextId);
+      const acc = sessionStats.total > 0 ? Math.round((sessionStats.firstTryCorrect / sessionStats.total) * 100) : 100;
+
+      const tag = document.getElementById(`modal-complete-unit-tag`);
+      const title = document.getElementById(`modal-complete-title`);
+      const summary = document.getElementById(`modal-complete-summary`);
+      const sCount = document.getElementById(`modal-stat-count`);
+      const sCorrect = document.getElementById(`modal-stat-correct`);
+      const sAcc = document.getElementById(`modal-stat-acc`);
+      const nextLbl = document.getElementById(`btn-modal-next-label`);
+
+      if (tag) tag.textContent = meta.code.toUpperCase();
+      if (title) title.textContent = `${meta.zhTitle} · 本轮已完成`;
+      if (summary) summary.textContent = `已完成本组 ${sessionStats.total} 个词条的训练，一次答对 ${sessionStats.firstTryCorrect} 词。按 Enter 再练一轮。`;
+      if (sCount) sCount.textContent = String(sessionStats.total);
+      if (sCorrect) sCorrect.textContent = String(sessionStats.firstTryCorrect);
+      if (sAcc) sAcc.textContent = acc + `%`;
+      modal.classList.remove(`is-hidden`);
+      const mLbl = document.getElementById(`btn-modal-mistakes-label`);
+      if (mLbl) mLbl.textContent = appState.activeUnit === `mistakes` ? `回到第 10 单元` : `去错题本（${Object.keys(appState.mistakes).length}）`;
+      setModalChoice(`again`);
+    }
+
+    let modalChoice = `again`;
+    function setModalChoice(c) {
+      modalChoice = c;
+      const again = document.getElementById(`btn-modal-next-unit`);
+      const mis = document.getElementById(`btn-modal-mistakes`);
+      const on = `ring-2 ring-offset-2 ring-[var(--secondary)]`.split(` `);
+      [again, mis].forEach(function (b) { if (b) b.classList.remove.apply(b.classList, on); });
+      const cur = c === `again` ? again : mis;
+      if (cur) { cur.classList.add.apply(cur.classList, on); cur.focus(); }
+    }
+
+    function modalGoMistakes() {
+      const modal = document.getElementById(`unit-complete-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      if (appState.activeUnit === `mistakes`) selectScope(`10`);
+      else startMistakePractice();
+    }
+
+    function closeCompleteModalAndRestart() {
+      const modal = document.getElementById(`unit-complete-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      buildSessionQueue();
+      renderAll();
+    }
+
+    function proceedToNextUnit() {
+      const modal = document.getElementById(`unit-complete-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      const nextId = getNextUnitId(appState.activeUnit);
+      selectScope(nextId);
+    }
+
+    /* =========================================================================
+       8. RENDERING FUNCTIONS
+       ========================================================================= */
+    function syncControlsFromState() {
+      const sel = document.getElementById(`quick-unit-select`);
+      if (sel) sel.value = appState.activeUnit;
+
+      const chkFilt = document.getElementById(`chk-filter-mastered`);
+      if (chkFilt) chkFilt.checked = appState.filterMastered;
+
+      const chkShuf = document.getElementById(`chk-shuffle-order`);
+      if (chkShuf) chkShuf.checked = appState.shuffleOrder;
+
+      const chkSpeak = document.getElementById(`chk-auto-speak`);
+      if (chkSpeak) chkSpeak.checked = appState.autoSpeak;
+
+      const srcSel = document.getElementById(`drawer-source-filter`);
+      if (srcSel) srcSel.value = appState.sourceFilter;
+
+      const urlIn = document.getElementById(`sync-api-url`);
+      if (urlIn && appState.syncConfig) urlIn.value = appState.syncConfig.apiUrl || ``;
+
+      const uidIn = document.getElementById(`sync-user-id`);
+      if (uidIn && appState.syncConfig) uidIn.value = appState.syncConfig.userId || ``;
+
+      // Tabs
+      const tabs = [
+        { id: `tab-cn2en`, active: appState.mode === `cn2en` && appState.activeUnit !== `mistakes` },
+        { id: `tab-en2cn`, active: appState.mode === `en2cn` && appState.activeUnit !== `mistakes` },
+        { id: `tab-mistakes`, active: appState.activeUnit === `mistakes` && appState.mode !== `vocab` },
+        { id: `tab-vocab`, active: appState.mode === `vocab` }
+      ];
+      tabs.forEach(function (t) {
+        const el = document.getElementById(t.id);
+        if (!el) return;
+        if (t.active) {
+          el.classList.add(`is-active`);
+          el.setAttribute(`aria-selected`, `true`);
+        } else {
+          el.classList.remove(`is-active`);
+          el.setAttribute(`aria-selected`, `false`);
+        }
+      });
+    }
+
+    function renderHeaderAndStats() {
+      const meta = getUnitMeta(appState.activeUnit);
+      const scopeEl = document.getElementById(`current-scope-label`);
+      if (scopeEl) scopeEl.textContent = `${meta.code} · ${meta.zhTitle}`;
+
+      const fullPool = getPoolForScope(appState.activeUnit, false);
+      const activePool = getPoolForScope(appState.activeUnit, appState.filterMastered);
+      const totalAll = RAW_VOCAB.length;
+      const masteredTotal = appState.masteredIds.length;
+      const mistakeTotal = Object.keys(appState.mistakes).length;
+
+      const elTotal = document.getElementById(`stat-total-words`);
+      const elActive = document.getElementById(`stat-active-words`);
+      const elMast = document.getElementById(`stat-mastered-count`);
+      const elMastPct = document.getElementById(`stat-mastered-pct`);
+      const elMistake = document.getElementById(`stat-mistake-count`);
+      const elMistakeBadge = document.getElementById(`tab-mistake-badge`);
+      const elAcc = document.getElementById(`stat-accuracy`);
+      const elProg = document.getElementById(`stat-session-progress`);
+
+      if (elTotal) elTotal.textContent = String(fullPool.length);
+      if (elActive) elActive.textContent = String(activePool.length);
+      if (elMast) elMast.textContent = String(masteredTotal);
+      if (elMastPct) elMastPct.textContent = Math.round((masteredTotal / totalAll) * 100) + `%`;
+      if (elMistake) elMistake.textContent = String(mistakeTotal);
+      if (elMistakeBadge) elMistakeBadge.textContent = String(mistakeTotal);
+
+      const doneCount = Math.min(sessionIndex, sessionStats.total) - resumedFrom;
+      if (elProg) elProg.textContent = `${doneCount} / ${sessionStats.total}`;
+      if (elAcc) {
+        if (doneCount === 0) elAcc.textContent = `—`;
+        else elAcc.textContent = Math.round((sessionStats.firstTryCorrect / doneCount) * 100) + `%`;
+      }
+
+      const syncM = document.getElementById(`sync-summary-mastered`);
+      const syncE = document.getElementById(`sync-summary-mistakes`);
+      if (syncM) syncM.textContent = String(masteredTotal);
+      if (syncE) syncE.textContent = String(mistakeTotal);
+    }
+
+    function renderCardHeaderBadges(word) {
+      const unitBadge = document.getElementById(`card-unit-badge`);
+      const posBadge = document.getElementById(`card-pos-badge`);
+      const srcBadge = document.getElementById(`card-source-badge`);
+      const mistakePill = document.getElementById(`card-mistake-pill`);
+      const mistakeStreak = document.getElementById(`card-mistake-streak`);
+      const masteredBtnTxt = document.getElementById(`btn-mastered-text`);
+
+      if (unitBadge) unitBadge.textContent = `UNIT ` + (word.unit.length === 1 ? `0` + word.unit : word.unit);
+      if (posBadge) posBadge.textContent = word.pos;
+      if (srcBadge) srcBadge.textContent = getSourceLabel(word.src);
+
+      const m = getMistakeEntry(word.id);
+      if (mistakePill && mistakeStreak) {
+        if (m) {
+          mistakeStreak.textContent = String(m.streak || 0);
+          mistakePill.classList.remove(`hidden`);
+          mistakePill.classList.add(`inline-flex`);
+        } else {
+          mistakePill.classList.add(`hidden`);
+          mistakePill.classList.remove(`inline-flex`);
+        }
+      }
+      if (masteredBtnTxt) {
+        masteredBtnTxt.textContent = isMastered(word.id) ? `已标熟` : `标熟跳过`;
+      }
+    }
+
+    function renderPracticeCard() {
+      const practicePanel = document.getElementById(`practice-panel`);
+      const vocabPanel = document.getElementById(`vocab-panel`);
+      if (appState.mode === `vocab`) {
+        if (practicePanel) practicePanel.classList.add(`hidden`);
+        if (vocabPanel) vocabPanel.classList.remove(`hidden`);
+        renderVocabTable();
+        return;
+      }
+
+      if (practicePanel) practicePanel.classList.remove(`hidden`);
+      if (vocabPanel) vocabPanel.classList.add(`hidden`);
+
+      const emptyEl = document.getElementById(`practice-empty-state`);
+      const cardEl = document.getElementById(`practice-card`);
+      const word = getCurrentWord();
+
+      if (!word) {
+        if (emptyEl) emptyEl.classList.remove(`hidden`);
+        if (cardEl) cardEl.classList.add(`hidden`);
+        const emptyTitle = document.getElementById(`empty-state-title`);
+        const emptyDesc = document.getElementById(`empty-state-desc`);
+        if (appState.activeUnit === `mistakes`) {
+          if (emptyTitle) emptyTitle.textContent = `错题本当前已全部攻克！`;
+          if (emptyDesc) emptyDesc.textContent = `暂无待攻克的错题记录。继续保持！您可以返回各单元进行新一轮听写。`;
+        } else {
+          if (emptyTitle) emptyTitle.textContent = `当前分类下暂无待练词条`;
+          if (emptyDesc) emptyDesc.textContent = `您已将本单元词条全部标熟，或当前来源筛选下暂无词条。`;
+        }
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add(`hidden`);
+      if (cardEl) cardEl.classList.remove(`hidden`);
+
+      // Progress bar
+      const progLbl = document.getElementById(`card-progress-label`);
+      const streakLbl = document.getElementById(`card-streak-label`);
+      const progBar = document.getElementById(`card-progress-bar`);
+      const pct = sessionStats.total > 0 ? Math.round(((sessionIndex + 1) / sessionStats.total) * 100) : 0;
+      if (progLbl) progLbl.textContent = `第 ${sessionIndex + 1} 题 / 共 ${sessionStats.total} 题`;
+      if (streakLbl) streakLbl.textContent = `连击 ${sessionStats.streak}`;
+      if (progBar) progBar.style.width = pct + `%`;
+
+      renderCardHeaderBadges(word);
+
+      const cn2enArea = document.getElementById(`mode-cn2en-area`);
+      const en2cnArea = document.getElementById(`mode-en2cn-area`);
+      const choiceShortcut = document.getElementById(`shortcut-choice-hint`);
+
+      if (appState.mode === `cn2en`) {
+        if (cn2enArea) cn2enArea.classList.remove(`hidden`);
+        if (en2cnArea) en2cnArea.classList.add(`hidden`);
+        if (choiceShortcut) choiceShortcut.classList.add(`hidden`);
+
+        const promptEl = document.getElementById(`cn2en-prompt`);
+        const noteEl = document.getElementById(`cn2en-note`);
+        const corrBanner = document.getElementById(`correction-banner`);
+        const succBanner = document.getElementById(`cn2en-success-banner`);
+        const hintBox = document.getElementById(`spelling-hint-box`);
+        const submitTxt = document.getElementById(`btn-spelling-submit-text`);
+        const lbl = document.getElementById(`spelling-input-label`);
+        const input = document.getElementById(`spelling-input`);
+
+        if (promptEl) promptEl.textContent = word.zh;
+        if (noteEl) {
+          const wordCount = word.en.split(/\s+/).length;
+          noteEl.textContent = wordCount > 1 ? `词组提示：包含 ${wordCount} 个英文单词` : `单词提示：1 个英文术语`;
+        }
+        if (corrBanner) corrBanner.classList.add(`hidden`);
+        if (succBanner) succBanner.classList.add(`hidden`);
+        if (hintBox) hintBox.classList.add(`hidden`);
+        if (submitTxt) submitTxt.textContent = `提交检查`;
+        if (lbl) lbl.textContent = `请输入对应的英文术语（大小写不敏感）`;
+        if (input) {
+          input.readOnly = false;
+          input.value = ``;
+          input.focus();
+        }
+      } else {
+        if (cn2enArea) cn2enArea.classList.add(`hidden`);
+        if (en2cnArea) en2cnArea.classList.remove(`hidden`);
+        if (choiceShortcut) choiceShortcut.classList.remove(`hidden`);
+
+        const promptEl = document.getElementById(`en2cn-prompt`);
+        const fbBanner = document.getElementById(`en2cn-feedback-banner`);
+        const nextBtn = document.getElementById(`btn-en2cn-next`);
+        const unknownBtn = document.getElementById(`btn-en2cn-unknown`);
+        const choicesWrap = document.getElementById(`en2cn-choices`);
+
+        if (promptEl) promptEl.textContent = word.en;
+        if (fbBanner) fbBanner.classList.add(`hidden`);
+        if (nextBtn) nextBtn.classList.add(`hidden`);
+        if (unknownBtn) unknownBtn.classList.remove(`hidden`);
+
+        if (choicesWrap) {
+          choicesWrap.innerHTML = currentChoices.map(function (c, idx) {
+            return `
+              <button type="button" onclick="handleChoiceSelect(${idx})" class="choice-btn">
+                <span class="kbd-key shrink-0">${idx + 1}</span>
+                <span class="text-sm font-medium leading-snug">${escapeHtml(c.zh)}</span>
+              </button>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function renderDrawer() {
+      const totalAll = RAW_VOCAB.length;
+      const masteredTotal = appState.masteredIds.length;
+      const mistakeTotal = Object.keys(appState.mistakes).length;
+
+      const allMeta = document.getElementById(`drawer-all-meta`);
+      const misMeta = document.getElementById(`drawer-mistakes-meta`);
+      if (allMeta) allMeta.textContent = `${masteredTotal} / ${totalAll} 已熟`;
+      if (misMeta) misMeta.textContent = `${mistakeTotal} 词待攻克`;
+
+      const listEl = document.getElementById(`drawer-unit-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = UNITS_META.map(function (u) {
+        const unitWords = RAW_VOCAB.filter(function (w) { return w.unit === u.id; });
+        const masteredInUnit = unitWords.filter(function (w) { return isMastered(w.id); }).length;
+        const pct = unitWords.length > 0 ? Math.round((masteredInUnit / unitWords.length) * 100) : 0;
+        const isCurrent = appState.activeUnit === u.id;
+        const borderStyle = isCurrent ? `border-color: var(--secondary); background-color: var(--surface-container);` : ``;
+        const prog = appState.unitProgress[u.id];
+        const doneTag = prog && prog.completedSessions > 0 ? `<span class="text-[11px] font-semibold text-[var(--positive)]">已完成 ${prog.completedSessions} 轮</span>` : ``;
+
+        return `
+          <button type="button" onclick="selectScopeAndClose('${u.id}')" class="figure-card !p-3 w-full text-left transition-colors hover:border-[var(--outline)]" style="${borderStyle}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="index-num shrink-0">${u.code.toUpperCase()}</span>
+                <span class="text-sm font-bold truncate">${escapeHtml(u.zhTitle)}</span>
+              </div>
+              <span class="text-xs font-mono text-[var(--on-surface-variant)] shrink-0">${masteredInUnit}/${unitWords.length}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <span class="text-xs text-[var(--on-surface-variant)] truncate">${escapeHtml(u.title)}</span>
+              ${doneTag}
+            </div>
+            <div class="w-full h-1.5 rounded-[var(--rounded)] bg-[var(--surface-container-high)] mt-2 overflow-hidden">
+              <div class="h-full bg-[var(--positive)]" style="width: ${pct}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderVocabTable() {
+      const searchIn = document.getElementById(`vocab-search-input`);
+      const statusSel = document.getElementById(`vocab-status-filter`);
+      const tbody = document.getElementById(`vocab-table-body`);
+      const countEl = document.getElementById(`vocab-table-count`);
+      if (!tbody) return;
+
+      const q = normalizeAnswer(searchIn ? searchIn.value : ``);
+      const st = statusSel ? statusSel.value : `all`;
+
+      const filtered = getPoolForScope(appState.activeUnit, false).filter(function (w) {
+        if (q) {
+          const hay = normalizeAnswer(w.en + ` ` + w.zh);
+          if (hay.indexOf(q) === -1) return false;
+        }
+        if (st === `unmastered` && isMastered(w.id)) return false;
+        if (st === `mastered` && !isMastered(w.id)) return false;
+        if (st === `mistakes` && !appState.mistakes[w.id]) return false;
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `显示 ${filtered.length} 词`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-sm text-[var(--on-surface-variant)]">未找到符合条件的词条，请调整搜索关键词或切换范围。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (w) {
+        const mastered = isMastered(w.id);
+        const mistake = getMistakeEntry(w.id);
+        const mistakeCell = mistake
+          ? `<span class="text-xs font-semibold text-[var(--error)]">连对 ${mistake.streak || 0}/3</span>`
+          : `<span class="text-xs text-[var(--on-surface-variant)]">—</span>`;
+        const masterBtnLabel = mastered ? `取消标熟` : `标熟`;
+        const masterBtnCls = mastered
+          ? `px-2.5 py-1 text-xs font-semibold rounded-[var(--rounded)] bg-[var(--positive-bg)] text-[var(--positive)] border border-[var(--positive-border)]`
+          : `px-2.5 py-1 text-xs font-semibold rounded-[var(--rounded)] bg-[var(--surface-container)] text-[var(--on-surface)] border border-[var(--outline-variant)]`;
+
+        return `
+          <tr>
+            <td class="index-num">U${w.unit.length === 1 ? `0` + w.unit : w.unit}</td>
+            <td class="font-semibold text-[var(--on-surface)]" style="font-family: var(--font-headline);">${escapeHtml(w.en)}</td>
+            <td class="text-sm"><span class="font-mono text-xs text-[var(--on-surface-variant)] mr-1.5">${escapeHtml(w.pos)}</span>${escapeHtml(w.zh)}<div class="text-xs text-[var(--on-surface-variant)] mt-1">${escapeHtml(w.root || ``)}</div></td>
+            <td><span class="source-tag">${getSourceLabel(w.src)}</span></td>
+            <td>${mistakeCell}</td>
+            <td class="text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="speakWordById('${w.id}')" class="px-2 py-1 text-xs rounded-[var(--rounded)] border border-[var(--outline-variant)] bg-[var(--surface-container-low)] hover:bg-[var(--surface-container)]" title="朗读发音">
+                  朗读
+                </button>
+                <button type="button" onclick="toggleMasteredById('${w.id}')" class="${masterBtnCls}">
+                  ${masterBtnLabel}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderAll() {
+      syncControlsFromState();
+      renderHeaderAndStats();
+      renderPracticeCard();
+      renderDrawer();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       9. KEYBOARD SHORTCUTS (Enter, R, N, 1-4, Esc)
+       ========================================================================= */
+    function handleGlobalKeydown(e) {
+      const modal = document.getElementById(`unit-complete-modal`);
+      const modalOpen = modal && !modal.classList.contains(`is-hidden`);
+      if (modalOpen) {
+        if (e.key === `Tab`) {
+          e.preventDefault();
+          setModalChoice(modalChoice === `again` ? `mistakes` : `again`);
+        } else if (e.key === `Enter`) {
+          e.preventDefault();
+          if (modalChoice === `mistakes`) modalGoMistakes(); else closeCompleteModalAndRestart();
+        } else if (e.key === `Escape`) {
+          closeCompleteModalAndRestart();
+        }
+        return;
+      }
+
+      const drawer = document.getElementById(`drawer-panel`);
+      if (drawer && drawer.classList.contains(`is-open`)) {
+        if (e.key === `Escape`) closeDrawer();
+        return;
+      }
+
+      if (appState.mode === `vocab`) return;
+
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : ``;
+      const isTextInput = (activeTag === `input` && !document.activeElement.readOnly) || activeTag === `textarea` || activeTag === `select`;
+
+      // Tab 重读、\ 标熟：打字时也能用；没在打字时单按 R / N 也可以。组合键留给系统
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === `Tab` || (e.code === `KeyR` && !isTextInput)) {
+        e.preventDefault();
+        replayCurrentAudio();
+        return;
+      }
+      if (e.code === `Backslash` || (e.code === `KeyN` && !isTextInput)) {
+        e.preventDefault();
+        if (!e.repeat) markCurrentMastered();
+        return;
+      }
+
+      if (appState.mode === `en2cn`) {
+        if (cardPhase === `answering` && !isTextInput) {
+          if (e.key >= `1` && e.key <= `4`) {
+            e.preventDefault();
+            handleChoiceSelect(parseInt(e.key, 10) - 1);
+            return;
+          }
+        } else if (cardPhase === `feedback` && e.key === `Enter`) {
+          e.preventDefault();
+          advanceToNextWord();
+          return;
+        }
+      } else if (appState.mode === `cn2en`) {
+        if (cardPhase === `feedback` && e.key === `Enter`) {
+          e.preventDefault();
+          advanceToNextWord();
+        }
+      }
+    }
+
+    /* =========================================================================
+       10. INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) mergeStateSafely(JSON.parse(saved));
+      } catch (err) {
+        // 读取失败就用默认值
+      }
+      if (!appState.syncConfig.apiUrl) appState.syncConfig.apiUrl = `/api/progress`;
+
+      // 先显示题目、启用快捷键，云同步放到后台
+      syncControlsFromState();
+      buildSessionQueue();
+      renderAll();
+      document.addEventListener(`keydown`, handleGlobalKeydown);
+      syncProgress(false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+    // 切到后台时立即上传；切回来时拉取其他设备的进度
+    document.addEventListener(`visibilitychange`, function () { syncProgress(false); });
+  </script>
+</body>
+</html>
