@@ -485,7 +485,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 class="editorial-title">第 9 单元 · 中世纪晚期</h1>
-          <p class="standfirst">中译英只考要拼写的词；英译中包含全部讲义词；答题后显示词根来源</p>
+          <p class="standfirst">☆ ○ 重点词要拼写；其余只做英译中；答题后显示词根来源</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span class="dossier-meta">当前范围：</span>
@@ -955,13 +955,14 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2 justify-end">
-        <button type="button" onclick="closeCompleteModalAndRestart()" class="btn-secondary text-sm">
-          再练一次本组
+        <button type="button" id="btn-modal-mistakes" onclick="modalGoMistakes()" class="btn-secondary text-sm">
+          <span id="btn-modal-mistakes-label">去错题本</span>
         </button>
-        <button type="button" id="btn-modal-next-unit" onclick="proceedToNextUnit()" class="btn-accent text-sm">
-          <span id="btn-modal-next-label">进入下一单元 (Enter)</span>
+        <button type="button" id="btn-modal-next-unit" onclick="closeCompleteModalAndRestart()" class="btn-accent text-sm">
+          <span id="btn-modal-next-label">再练一轮</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
+        <p class="text-xs text-[var(--on-surface-variant)] sm:basis-full sm:text-right m-0">Enter 确认 · Tab 切换选项</p>
       </div>
     </div>
   </div>
@@ -988,26 +989,26 @@
       {"id": "u9_07", "unit": "9", "en": "Castile", "pos": "n.", "zh": "卡斯提", "src": "ppt", "req": true, "root": "拉丁语 castella“城堡群”，和 castle 同源", "noSpell": true},
       {"id": "u9_08", "unit": "9", "en": "Navarre", "pos": "n.", "zh": "那瓦尔", "src": "ppt", "req": true, "root": "西班牙语 Navarra，词源说法不一，一说来自巴斯克语 naba（山间平地）", "noSpell": true},
       {"id": "u9_09", "unit": "9", "en": "the Hundred Years' War", "pos": "n.", "zh": "百年战争", "src": "ppt", "req": true, "root": "英法 1337—1453 年的战争，“百年”是约数", "star": true, "aliases": ["Hundred Years' War"]},
-      {"id": "u9_10", "unit": "9", "en": "heretic", "pos": "n.", "zh": "异端分子", "src": "ppt", "req": true, "root": "希腊语 hairetikos“自行选择的”：自己另选教义的人", "noSpell": true},
+      {"id": "u9_10", "unit": "9", "en": "heretic", "pos": "n.", "zh": "异端分子", "src": "ppt", "req": true, "root": "希腊语 hairetikos“自行选择的”：自己另选教义的人"},
       {"id": "u9_11", "unit": "9", "en": "Boniface VIII", "pos": "n.", "zh": "卜尼法斯八世", "src": "ppt", "req": true, "root": "拉丁语 Bonifatius：bonum（好）+ fatum（命运）", "noSpell": true},
       {"id": "u9_12", "unit": "9", "en": "Avignon", "pos": "n.", "zh": "阿维农（阿维尼翁）", "src": "ppt", "req": true, "root": "法国南部城市，拉丁名 Avennio", "noSpell": true},
       {"id": "u9_13", "unit": "9", "en": "bureaucrat", "pos": "n.", "zh": "官僚", "src": "ppt", "req": true, "root": "法语 bureau（办公桌）+ -crat（希腊语 kratos，权力）", "circle": true},
       {"id": "u9_14", "unit": "9", "en": "baronial", "pos": "adj.", "zh": "贵族的", "src": "ppt", "req": true, "root": "baron（男爵）+ -ial（形容词后缀）", "circle": true},
       {"id": "u9_15", "unit": "9", "en": "parliamentary", "pos": "adj.", "zh": "议会的", "src": "ppt", "req": true, "root": "古法语 parler（说话）→ parlement（商谈）+ -ary；注意中间的 lia", "circle": true},
-      {"id": "u9_16", "unit": "9", "en": "the Estates General", "pos": "n.", "zh": "（法国）三级会议", "src": "ppt", "req": true, "root": "estate = 社会等级（拉丁语 status）；general = 全体的", "noSpell": true, "aliases": ["Estates General"]},
+      {"id": "u9_16", "unit": "9", "en": "the Estates General", "pos": "n.", "zh": "（法国）三级会议", "src": "ppt", "req": true, "root": "estate = 社会等级（拉丁语 status）；general = 全体的", "aliases": ["Estates General"]},
       {"id": "u9_17", "unit": "9", "en": "Edwardian", "pos": "adj.", "zh": "爱德华时代的", "src": "ppt", "req": true, "root": "Edward + -ian", "noSpell": true},
       {"id": "u9_18", "unit": "9", "en": "Caroline", "pos": "adj.", "zh": "卡罗林时代的（法王查理五世时期）", "src": "ppt", "req": true, "root": "拉丁语 Carolus（查理）+ -ine", "noSpell": true},
       {"id": "u9_19", "unit": "9", "en": "Lancastrian", "pos": "adj.", "zh": "兰加斯特时代的，红玫瑰党的", "src": "ppt", "req": true, "root": "Lancaster（含拉丁语 castra“军营”）+ -ian", "noSpell": true},
       {"id": "u9_20", "unit": "9", "en": "dynastic", "pos": "adj.", "zh": "王朝的", "src": "ppt", "req": true, "root": "希腊语 dynasteia（统治权）← dynasthai（能够）+ -ic", "noSpell": true},
       {"id": "u9_21", "unit": "9", "en": "Avignon Papacy", "pos": "n.", "zh": "阿维农教廷", "src": "ppt", "req": true, "root": "papacy ← 拉丁语 papa（父亲 → 教皇）", "noSpell": true},
-      {"id": "u9_22", "unit": "9", "en": "Babylonian Captivity of the Papacy", "pos": "n.", "zh": "教廷的巴比伦之囚", "src": "ppt", "req": true, "root": "借《圣经》中犹太人被掳到巴比伦作比喻；captivity ← capere（抓）", "noSpell": true},
+      {"id": "u9_22", "unit": "9", "en": "Babylonian Captivity of the Papacy", "pos": "n.", "zh": "教廷的巴比伦之囚（教廷的阿维农之囚）", "src": "ppt", "req": true, "root": "借《圣经》中犹太人被掳到巴比伦作比喻；captivity ← capere（抓）", "aliases": ["Avignon Captivity of the Papacy", "the Avignon Captivity of the Papacy", "Avignon Captivity"]},
       {"id": "u9_23", "unit": "9", "en": "parish", "pos": "n.", "zh": "堂区（主教辖区的下一级单位）", "src": "ppt", "req": true, "root": "希腊语 paroikia：para（旁）+ oikos（家），“邻近居住”"},
       {"id": "u9_24", "unit": "9", "en": "Constance", "pos": "n.", "zh": "康斯坦斯", "src": "ppt", "req": true, "root": "德国城市 Konstanz，得名于罗马皇帝 Constantius", "noSpell": true},
       {"id": "u9_25", "unit": "9", "en": "disenchantment", "pos": "n.", "zh": "失望，幻灭", "src": "ppt", "req": true, "root": "dis-（解除）+ en-（使）+ chant（念咒）+ -ment：解除魔法 → 幻灭"},
-      {"id": "u9_26", "unit": "9", "en": "Basilica of Saint Peter", "pos": "n.", "zh": "圣彼得大教堂", "src": "ppt", "req": true, "root": "希腊语 basilikē“王的大厅”← basileus（国王）", "noSpell": true},
-      {"id": "u9_27", "unit": "9", "en": "Lutheranism", "pos": "n.", "zh": "路德宗，信义宗", "src": "ppt", "req": true, "root": "Martin Luther + -an + -ism", "noSpell": true},
-      {"id": "u9_28", "unit": "9", "en": "Calvinism", "pos": "n.", "zh": "加尔文宗，长老宗，归正宗", "src": "ppt", "req": true, "root": "John Calvin（加尔文）+ -ism", "noSpell": true},
-      {"id": "u9_29", "unit": "9", "en": "Anabaptism", "pos": "n.", "zh": "再洗礼派", "src": "ppt", "req": true, "root": "希腊语 ana-（再）+ baptizein（浸洗）", "noSpell": true},
+      {"id": "u9_26", "unit": "9", "en": "Basilica of Saint Peter", "pos": "n.", "zh": "圣彼得大教堂", "src": "ppt", "req": true, "root": "希腊语 basilikē“王的大厅”← basileus（国王）"},
+      {"id": "u9_27", "unit": "9", "en": "Lutheranism", "pos": "n.", "zh": "路德宗，信义宗", "src": "ppt", "req": true, "root": "Martin Luther + -an + -ism"},
+      {"id": "u9_28", "unit": "9", "en": "Calvinism", "pos": "n.", "zh": "加尔文宗，长老宗，归正宗", "src": "ppt", "req": true, "root": "John Calvin（加尔文）+ -ism", "aliases": ["Presbyterianism"]},
+      {"id": "u9_29", "unit": "9", "en": "Anabaptism", "pos": "n.", "zh": "再洗礼派", "src": "ppt", "req": true, "root": "希腊语 ana-（再）+ baptizein（浸洗）"},
       {"id": "u9_30", "unit": "9", "en": "rationality", "pos": "n.", "zh": "理性", "src": "ppt", "req": true, "root": "拉丁语 ratio（计算、理性）+ -al + -ity", "noSpell": true},
       {"id": "u9_31", "unit": "9", "en": "caricature", "pos": "v./n.", "zh": "把……画成漫画，嘲讽；漫画", "src": "ppt", "req": true, "root": "意大利语 caricare（装载、夸大），和 charge 同源", "noSpell": true},
       {"id": "u9_32", "unit": "9", "en": "propagate", "pos": "v.", "zh": "传播，繁殖", "src": "ppt", "req": true, "root": "拉丁语 propagare“插条繁殖”：pro-（向前）+ pag-（固定）"},
@@ -1018,10 +1019,20 @@
       {"id": "u9_37", "unit": "9", "en": "Circumference", "pos": "n.", "zh": "圆周长", "src": "ppt", "req": true, "root": "circum-（周围）+ ferre（携带）：绕一圈", "noSpell": true},
       {"id": "u9_38", "unit": "9", "en": "autopsy", "pos": "n.", "zh": "验尸，解剖", "src": "ppt", "req": true, "root": "希腊语 auto-（自己）+ opsis（看）：亲眼查看"},
       {"id": "u9_39", "unit": "9", "en": "dissection", "pos": "n.", "zh": "解剖", "src": "ppt", "req": true, "root": "拉丁语 dis-（分开）+ secare（切），和 section 同源"},
-      {"id": "u9x_dauphin", "unit": "9", "en": "dauphin", "pos": "n.", "zh": "法国皇太子", "src": "textbook", "root": "法语“海豚”，原是 Dauphiné 领主的称号，后指法国王储"},
-      {"id": "u9x_investiture", "unit": "9", "en": "investiture", "pos": "n.", "zh": "授职礼，加冕仪式", "src": "textbook", "root": "拉丁语 investire“给人穿上袍服”：in- + vestis（衣服）"},
-      {"id": "u9x_unconsecrated", "unit": "9", "en": "unconsecrated", "pos": "adj.", "zh": "未受祝圣的，不神圣的", "src": "textbook", "root": "un-（未）+ con- + sacer（神圣）+ -ated"},
-      {"id": "u9x_principality", "unit": "9", "en": "principality", "pos": "n.", "zh": "公国", "src": "textbook", "root": "拉丁语 princeps（首领）← primus（第一）+ capere（取）"}
+      {"id": "u9n_01", "unit": "9", "en": "Messiah", "pos": "n.", "zh": "救世主", "src": "textbook", "req": true, "root": "希伯来语 mashiach“受膏者”，希腊语译作 Christ", "aliases": ["Savior", "Saviour"]},
+      {"id": "u9n_02", "unit": "9", "en": "Mass", "pos": "n.", "zh": "弥撒", "src": "textbook", "req": true, "root": "拉丁语 missa：弥撒结束时的“Ite, missa est”（去吧，散会）"},
+      {"id": "u9n_03", "unit": "9", "en": "Redemption", "pos": "n.", "zh": "救赎", "src": "textbook", "req": true, "root": "re-（回）+ emere（买）+ -tion：买回，赎回", "aliases": ["salvation"]},
+      {"id": "u9n_04", "unit": "9", "en": "blasphemy", "pos": "n.", "zh": "亵渎神明", "src": "textbook", "req": true, "root": "希腊语 blasphemia“恶言”"},
+      {"id": "u9n_05", "unit": "9", "en": "Majesty", "pos": "n.", "zh": "陛下", "src": "textbook", "req": true, "root": "拉丁语 maiestas“伟大”← maior（更大的）", "aliases": ["Your Majesty", "His Majesty", "Her Majesty"]},
+      {"id": "u9n_06", "unit": "9", "en": "Eucharist", "pos": "n.", "zh": "圣餐", "src": "textbook", "req": true, "root": "希腊语 eu-（好）+ kharis（恩惠）：感恩", "aliases": ["the Eucharist", "Communion", "Holy Communion"]},
+      {"id": "u9n_07", "unit": "9", "en": "Satan", "pos": "n.", "zh": "撒旦", "src": "textbook", "req": true, "root": "希伯来语 satan“敌对者”"},
+      {"id": "u9n_08", "unit": "9", "en": "excommunication", "pos": "n.", "zh": "绝罚", "src": "textbook", "req": true, "root": "ex-（出）+ communis（共同的）+ -ation：逐出共同体"},
+      {"id": "u9n_09", "unit": "9", "en": "confession", "pos": "n.", "zh": "告解礼", "src": "textbook", "req": true, "root": "con-（完全）+ fateri（承认）+ -ion：把罪完全承认", "aliases": ["penance"]},
+      {"id": "u9n_10", "unit": "9", "en": "apostate", "pos": "n.", "zh": "背教者", "src": "textbook", "req": true, "root": "希腊语 apo-（离开）+ histanai（站立）：站到另一边"},
+      {"id": "u9x_dauphin", "unit": "9", "en": "dauphin", "pos": "n.", "zh": "法国皇太子", "src": "textbook", "req": true, "noSpell": true, "root": "法语“海豚”，原是 Dauphiné 领主的称号，后指法国王储"},
+      {"id": "u9x_investiture", "unit": "9", "en": "investiture", "pos": "n.", "zh": "授职礼，加冕仪式", "src": "textbook", "req": true, "noSpell": true, "root": "拉丁语 investire“给人穿上袍服”：in- + vestis（衣服）"},
+      {"id": "u9x_unconsecrated", "unit": "9", "en": "unconsecrated", "pos": "adj.", "zh": "未受祝圣的，不神圣的", "src": "textbook", "req": true, "noSpell": true, "root": "un-（未）+ con- + sacer（神圣）+ -ated"},
+      {"id": "u9x_principality", "unit": "9", "en": "principality", "pos": "n.", "zh": "公国", "src": "textbook", "req": true, "noSpell": true, "root": "拉丁语 princeps（首领）← primus（第一）+ capere（取）"}
     ];
 
     /* =========================================================================
@@ -1920,11 +1931,28 @@
       if (sCount) sCount.textContent = String(sessionStats.total);
       if (sCorrect) sCorrect.textContent = String(sessionStats.firstTryCorrect);
       if (sAcc) sAcc.textContent = acc + `%`;
-      if (nextLbl) {
-        nextLbl.textContent = `再练一轮 (Enter)`;
-      }
-
       modal.classList.remove(`is-hidden`);
+      const mLbl = document.getElementById(`btn-modal-mistakes-label`);
+      if (mLbl) mLbl.textContent = appState.activeUnit === `mistakes` ? `回到第 9 单元` : `去错题本（${Object.keys(appState.mistakes).length}）`;
+      setModalChoice(`again`);
+    }
+
+    let modalChoice = `again`;
+    function setModalChoice(c) {
+      modalChoice = c;
+      const again = document.getElementById(`btn-modal-next-unit`);
+      const mis = document.getElementById(`btn-modal-mistakes`);
+      const on = `ring-2 ring-offset-2 ring-[var(--secondary)]`.split(` `);
+      [again, mis].forEach(function (b) { if (b) b.classList.remove.apply(b.classList, on); });
+      const cur = c === `again` ? again : mis;
+      if (cur) { cur.classList.add.apply(cur.classList, on); cur.focus(); }
+    }
+
+    function modalGoMistakes() {
+      const modal = document.getElementById(`unit-complete-modal`);
+      if (modal) modal.classList.add(`is-hidden`);
+      if (appState.activeUnit === `mistakes`) selectScope(`9`);
+      else startMistakePractice();
     }
 
     function closeCompleteModalAndRestart() {
@@ -2291,9 +2319,12 @@
       const modal = document.getElementById(`unit-complete-modal`);
       const modalOpen = modal && !modal.classList.contains(`is-hidden`);
       if (modalOpen) {
-        if (e.key === `Enter`) {
+        if (e.key === `Tab`) {
           e.preventDefault();
-          proceedToNextUnit();
+          setModalChoice(modalChoice === `again` ? `mistakes` : `again`);
+        } else if (e.key === `Enter`) {
+          e.preventDefault();
+          if (modalChoice === `mistakes`) modalGoMistakes(); else closeCompleteModalAndRestart();
         } else if (e.key === `Escape`) {
           closeCompleteModalAndRestart();
         }
