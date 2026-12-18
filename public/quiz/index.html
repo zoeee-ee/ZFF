@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历史学专业英语 · 课后习题练习</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#dedbd2;--accent:#1f4e5f;--accent-ink:#fff;--ok:#1d7a46;--ok-bg:#e3f3ea;--err:#b3261e;--err-bg:#fbe9e7;--blank:#e8e4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#161715;--card:#202220;--ink:#eceae3;--mute:#a09e95;--line:#383a36;--accent:#7fc3d6;--accent-ink:#0f2a33;--ok:#6fcf97;--ok-bg:#1b2e23;--err:#f2928b;--err-bg:#33201e;--blank:#3a3b35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0}
+button,select{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.sel,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select{border:1px solid var(--line);background:var(--card);padding:8px 10px;border-radius:8px;min-height:40px;max-width:100%}
+label.chk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.prog>i{display:block;height:100%;background:var(--accent);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;margin-top:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--blank);color:var(--mute);margin-right:6px}
+.stem{font-size:19px;line-height:1.7;margin:12px 0 18px}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--accent);margin:0 2px}
+.filled{background:var(--ok-bg);color:var(--ok);font-weight:700;padding:0 6px;border-radius:4px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);padding:12px 14px;border-radius:10px;cursor:pointer;line-height:1.45;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{display:inline-block;min-width:22px;color:var(--mute);font-weight:700}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+.opt.wrong{background:var(--err-bg);border-color:var(--err)}
+.opt:disabled{cursor:default;color:inherit}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok-bg)}.fb.no{background:var(--err-bg)}
+.fb b.t{display:block;margin-bottom:4px}
+.fb .ok-t{color:var(--ok)}.fb .no-t{color:var(--err)}
+.next{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:13px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:440px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 10px;font-size:18px}
+dialog input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fbbox{margin:10px 0;padding:10px;border-radius:8px;background:var(--blank);font-size:13px;color:var(--mute)}
+.fbbox.err{background:var(--err-bg);color:var(--err)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:420px;width:100%}
+.modal h2{margin:0 0 6px}
+.big{font-size:34px;font-weight:700;color:var(--accent);margin:6px 0}
+@media (max-width:480px){.stem{font-size:17px}.card{padding:18px 14px}.tfrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>课后习题练习</h1>
+      <p class="sub">选择题 150 + 判断题 150 · 选项乱序 · 答完看知识点</p>
+    </div>
+    <button class="btn" id="btn-sync" type="button"><span class="badge"><span class="dot" id="dot"></span><span id="sync-text">本地保存</span></span></button>
+  </header>
+
+  <div class="controls">
+    <select id="sel-scope" aria-label="范围"></select>
+    <select id="sel-kind" aria-label="题型">
+      <option value="all">选择 + 判断</option>
+      <option value="mc">只练选择题</option>
+      <option value="tf">只练判断题</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="chk-shuffle"> 打乱题目顺序</label>
+    <button class="btn" id="btn-restart" type="button">重新开始本组</button>
+  </div>
+
+  <div class="meta"><span id="m-pos"></span><span id="m-stat"></span></div>
+  <div class="prog"><i id="bar"></i></div>
+
+  <div id="area"></div>
+  <p class="hint" style="margin-top:14px">快捷键：选择题按 1–4（或 A–D）；判断题按 1 或 T = 对，2 或 F = 错；Enter 下一题。</p>
+</div>
+
+<dialog id="dlg">
+  <h2>云同步</h2>
+  <p class="hint" style="margin-top:0">填一个只有你知道的用户 ID（和背单词网页可以填同一个，数据是分开存的）。多台设备填同一个 ID，进度就互通。</p>
+  <input type="text" id="uid" placeholder="例如：zoe-history-xxxx" autocomplete="off">
+  <div class="fbbox" id="sync-box">还没开启同步，目前只保存在这台设备上。</div>
+  <div class="row">
+    <button class="btn primary" id="btn-save-sync" type="button">保存并同步</button>
+    <button class="btn" id="btn-export" type="button">导出进度</button>
+    <button class="btn" id="btn-reset" type="button">清空全部进度</button>
+    <button class="btn" id="btn-close" type="button">关闭</button>
+  </div>
+</dialog>
+
+<div class="modal" id="done-modal" hidden>
+  <div class="box" role="dialog" aria-modal="true">
+    <h2 id="dm-title">本轮完成</h2>
+    <div class="big" id="dm-pct">0%</div>
+    <p id="dm-sum" style="margin:0 0 14px;color:var(--mute)"></p>
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="dm-mis" type="button"></button>
+      <button class="btn primary" id="dm-again" type="button">再练一轮</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Enter 确认 · Tab 切换选项</p>
+  </div>
+</div>
+
+<script>
+const BANK = [{"unit": 1, "mc": [{"n": 1, "stem": "As a discipline, ________ is a field of research which uses a narrative to examine and analyse the sequence of events, and it sometimes attempts to investigate objectively the patterns of cause and effect that determine events.", "opts": {"A": "archaeology", "B": "chronology", "C": "history", "D": "methodology"}, "ans": "C"}, {"n": 2, "stem": "Among scholars, ________ are considered to have formed the foundations for the modern western study of history.", "opts": {"A": "Herodotus and Sima Qian", "B": "Herodotus and Thucydides", "C": "Herodotus and Hobsbawm", "D": "Thucydides and Hobsbawm"}, "ans": "B"}, {"n": 3, "stem": "The study of history has sometimes been classified as part of ________ and other times as part of the social sciences.", "opts": {"A": "human being", "B": "anthropology", "C": "discipline", "D": "the humanities"}, "ans": "D"}, {"n": 4, "stem": "________ can refer to what has been produced: a specific body of historical writing.", "opts": {"A": "Historiography", "B": "History", "C": "Anthropology", "D": "Biography"}, "ans": "A"}, {"n": 5, "stem": "________ is a branch of philosophy concerning the eventual significance, if any, of human history.", "opts": {"A": "History of philosophy", "B": "Philosophy of historiography", "C": "Philosophy of history", "D": "History of historical writings"}, "ans": "C"}, {"n": 6, "stem": "The question of the nature of a sound historical method is raised in the philosophy of history as a question of ________.", "opts": {"A": "anthropology", "B": "epistemology", "C": "chronology", "D": "methodology"}, "ans": "B"}, {"n": 7, "stem": "French historians associated with ________ introduced quantitative history, using raw data to track the lives of typical individuals.", "opts": {"A": "the Economic History School", "B": "the Great Man History School", "C": "the Historical Materialism School", "D": "the Annales School"}, "ans": "D"}, {"n": 8, "stem": "________ was a Marxist historian.", "opts": {"A": "Eric Hobsbawm", "B": "Roland Mousnier", "C": "François Furet", "D": "Fernand Braudel"}, "ans": "A"}, {"n": 9, "stem": "________ is a period named from an influential or talismanic individual.", "opts": {"A": "“The Gilded Age”", "B": "“The Dark Age”", "C": "“The Victorian Era”", "D": "“The Romantic period”"}, "ans": "C"}, {"n": 10, "stem": "In historiography, “the long 19th century” means ________.", "opts": {"A": "a period between 1801 and 1900", "B": "a period between 1800 and 1899", "C": "a period between 1800 and 1900", "D": "a period between 1789 and 1914"}, "ans": "D"}], "tf": [{"n": 1, "text": "History can mean the period of time after writing was invented.", "ans": true}, {"n": 2, "text": "The area called Big History is in favor of specialization.", "ans": false}, {"n": 3, "text": "Archaeology could “fill the gaps” within textual sources.", "ans": true}, {"n": 4, "text": "Historiography is the study of the history and methodology of the discipline of history.", "ans": true}, {"n": 5, "text": "Thucydides has generally been acclaimed as the “father of history”.", "ans": false}, {"n": 6, "text": "Compared with Herodotus’ The Histories, there is a well-developed historical method in Thucydides’ work, The History of the Peloponnesian War.", "ans": true}, {"n": 7, "text": "The groundwork for professional historiography in West Asia was established by the Han Dynasty court historian known as Sima Qian (145 – 90 BC).", "ans": false}, {"n": 8, "text": "In his 1994 book, The Killing of History, Keith Windschuttle challenged the validity and need for the study of history on the basis that all history is based on the personal interpretation of sources.", "ans": false}, {"n": 9, "text": "Most historical periods are constructed in advance not only by ordinary people but also by historians.", "ans": false}, {"n": 10, "text": "“The short twentieth century” used by Eric Hobsbawm means that the twentieth century had gone away too quickly.", "ans": false}]}, {"unit": 2, "mc": [{"n": 1, "stem": "The term prehistory was coined by a(an) ________ archaeologist.", "opts": {"A": "American", "B": "French", "C": "English", "D": "Chinese"}, "ans": "B"}, {"n": 2, "stem": "The prehistory is divided into three periods: ________.", "opts": {"A": "the Stone Age, the Paleolithic Age, and the Iron Age", "B": "the Stone Age, the Mesolithic Age, and the Iron Age", "C": "the Stone Age, the Neolithic Age, and the Iron Age", "D": "the Stone Age, the Bronze Age, and the Iron Age"}, "ans": "D"}, {"n": 3, "stem": "A prehistorian is a person who ________.", "opts": {"A": "studies prehistory", "B": "lives in prehistory", "C": "pays attention to history in advance", "D": "does not like the written history"}, "ans": "A"}, {"n": 4, "stem": "“Paleolithic” means “________ Stone Age”, and begins with the first use of stone tools.", "opts": {"A": "New", "B": "Old", "C": "Middle", "D": "Little"}, "ans": "B"}, {"n": 5, "stem": "Early Homo sapiens originated some 200,000 years ago, ushering in the ________ Paleolithic.", "opts": {"A": "Lower", "B": "Upper", "C": "Higher", "D": "Middle"}, "ans": "D"}, {"n": 6, "stem": "The “________” was the period in the development of human technology between the Paleolithic and Neolithic periods of the Stone Age.", "opts": {"A": "Mesolithic", "B": "Chalcolithic", "C": "Copper Age", "D": "Old Stone Age"}, "ans": "A"}, {"n": 7, "stem": "The animal domestication took place in ________.", "opts": {"A": "the Paleolithic period", "B": "the Mesolithic period", "C": "the Neolithic period", "D": "the Upper Paleolithic period"}, "ans": "C"}, {"n": 8, "stem": "Stonehenge in England is generally believed to have been erected by ________ peoples.", "opts": {"A": "modern", "B": "Paleolithic", "C": "Mesolithic", "D": "Neolithic"}, "ans": "D"}, {"n": 9, "stem": "The cradles of early civilizations were river valleys, such as the Euphrates and Tigris valleys in ________, and the Nile valley in Egypt.", "opts": {"A": "Mesopotamia", "B": "the Indian subcontinent", "C": "China", "D": "Greece"}, "ans": "A"}, {"n": 10, "stem": "The early period of the Iron Age is characterized by the widespread use of ________.", "opts": {"A": "copper", "B": "tin", "C": "iron", "D": "stone"}, "ans": "C"}], "tf": [{"n": 1, "text": "There are no written records from human prehistory. Therefore, dating of prehistoric materials is particularly crucial to the enterprise.", "ans": true}, {"n": 2, "text": "Human prehistory differs from history only in terms of its chronology.", "ans": false}, {"n": 3, "text": "The early part of the Paleolithic is called the Upper Paleolithic.", "ans": false}, {"n": 4, "text": "The Cro-Magnons lived in the Lower Paleolithic.", "ans": false}, {"n": 5, "text": "The Mesolithic is characterized in most areas by microliths and microburins.", "ans": true}, {"n": 6, "text": "The Neolithic period saw the development of early villages and agriculture.", "ans": true}, {"n": 7, "text": "Agriculture appeared in Mesoamerica about 2700 BP.", "ans": false}, {"n": 8, "text": "The Copper Age was the earliest period of which we have direct written accounts.", "ans": true}, {"n": 9, "text": "The term “Iron Age” has no real chronological value.", "ans": false}, {"n": 10, "text": "Even now the term “primitive culture” is still used widely by many Western authors, such as anthropologists and historians to describe the indigenous cultures.", "ans": false}]}, {"unit": 3, "mc": [{"n": 1, "stem": "According to the text, the marks of advance into civilized living include the development of writing, the use of ________, improved transportation, effective government, and the growth of towns and cities.", "opts": {"A": "microliths", "B": "flint", "C": "metals", "D": "stone"}, "ans": "C"}, {"n": 2, "stem": "The first civilizations in the world formed ________.", "opts": {"A": "along river valleys", "B": "in scenic mountains", "C": "in great rivers", "D": "in Mesoamerica"}, "ans": "A"}, {"n": 3, "stem": "The Upper Egypt and the Lower Egypt were first united in about ________.", "opts": {"A": "AD 3100", "B": "3100 BC", "C": "AD 3000", "D": "3000 BC"}, "ans": "B"}, {"n": 4, "stem": "The ancient Egyptian Civilization appeared in ________.", "opts": {"A": "the Paleolithic Age", "B": "the Mesolithic Age", "C": "the Neolithic Age", "D": "the Bronze Age"}, "ans": "D"}, {"n": 5, "stem": "The writing developed by the ancient Egyptians was ________.", "opts": {"A": "cuneiform", "B": "hieroglyphics", "C": "carapace-bone-script（甲骨文）", "D": "inscriptions on bronze（金文）"}, "ans": "B"}, {"n": 6, "stem": "Mesopotamia means “________”.", "opts": {"A": "land between the rivers", "B": "basin between the mountains", "C": "land between two great walls", "D": "land between the seas"}, "ans": "A"}, {"n": 7, "stem": "Zoroastrianism was a religion of the ________.", "opts": {"A": "Egyptians", "B": "Persians", "C": "Babylonians", "D": "Sumerians"}, "ans": "B"}, {"n": 8, "stem": "Harappa and Mohenjo-daro are situated in ________.", "opts": {"A": "Pakistan", "B": "India", "C": "Iraq", "D": "Iran"}, "ans": "A"}, {"n": 9, "stem": "Nebuchadnezzar was a(an) ________ king.", "opts": {"A": "Assyrian", "B": "Egyptian", "C": "Chaldean", "D": "Babylonian"}, "ans": "C"}, {"n": 10, "stem": "The Code of Hammurabi is a ________ law code.", "opts": {"A": "Roman", "B": "Persian", "C": "Chaldean", "D": "Babylonian"}, "ans": "D"}], "tf": [{"n": 1, "text": "Between before 3000 and 2000 BC early civilizations formed along the Nile, the Tigris and Euphrates, the Amazon（亚马逊河）, the Indus, and the Yellow River.", "ans": false}, {"n": 2, "text": "The Nubian Civilization was an important part of the ancient Egyptian Civilization.", "ans": false}, {"n": 3, "text": "The Great Pyramid and the Great Sphinx were constructed during the period of the Old Kingdom.", "ans": true}, {"n": 4, "text": "The Rosetta stone was found in Mesopotamia.", "ans": false}, {"n": 5, "text": "It was the Hittites who introduced the Age of Iron.", "ans": true}, {"n": 6, "text": "The Epic of Gilgamesh is one of the Babylonian literary works.", "ans": true}, {"n": 7, "text": "At its peak, the Indus Civilization may have had a population of well over four million.", "ans": true}, {"n": 8, "text": "Cremation is a practice dominant in Hinduism till today.", "ans": true}, {"n": 9, "text": "The Xia Dynasty built on the base established by its predecessor, the Shang Dynasty.", "ans": false}, {"n": 10, "text": "There are 282 articles in the Code of Hammurabi.", "ans": true}]}, {"unit": 4, "mc": [{"n": 1, "stem": "The principle subjects of study of Classics are ________.", "opts": {"A": "Ancient Greece and Ancient Egypt", "B": "Ancient Egypt and Ancient Mesopotamia", "C": "Ancient Greece and Ancient Rome", "D": "Ancient Rome and Ancient China"}, "ans": "C"}, {"n": 2, "stem": "The word ________ has almost the same meaning of the word “Classic”.", "opts": {"A": "cannon", "B": "canon", "C": "class", "D": "standard"}, "ans": "B"}, {"n": 3, "stem": "The ________ were Classical Orders developed by Ancient Greeks.", "opts": {"A": "Corinthian order, Doric order, and Ionic order", "B": "Corinthian order, Etruscan order, and Ionic order", "C": "Corinthian order, Doric order, and Tuscan order", "D": "Corinthian order, Egyptian order, and Ionic order"}, "ans": "A"}, {"n": 4, "stem": "Pericles lived in the ________ period of ancient Greece.", "opts": {"A": "Archaic", "B": "Classical", "C": "Hellenistic", "D": "Roman"}, "ans": "B"}, {"n": 5, "stem": "________ are said to be the works of Homer.", "opts": {"A": "The History and the Odyssey", "B": "The Iliad and the History", "C": "The History of the Peloponnesian War and the Iliad", "D": "The Iliad and the Odyssey"}, "ans": "D"}, {"n": 6, "stem": "________ are Greek gods or goddesses.", "opts": {"A": "Zeus, Poseidon, Athena, and Jupiter", "B": "Zeus, Mars, Athena, and Hera", "C": "Zeus, Poseidon, Athena, and Hera", "D": "Zeus, Poseidon, Neptune, and Hera"}, "ans": "C"}, {"n": 7, "stem": "According to the founding myth of Rome, the city was founded in ________.", "opts": {"A": "753 BC", "B": "753", "C": "509 BC", "D": "509"}, "ans": "A"}, {"n": 8, "stem": "The First Triumvirate was formed by ________.", "opts": {"A": "Octavian, Antony and Lepidus", "B": "Octavian, Antony and Crassus", "C": "Caesar, Pompey, and Lepidus", "D": "Caesar, Pompey, and Crassus"}, "ans": "D"}, {"n": 9, "stem": "Concrete was invented in ________.", "opts": {"A": "the 1st century BC", "B": "the late 3rd century BC", "C": "about 50 BC", "D": "the 1st century AD"}, "ans": "B"}, {"n": 10, "stem": "According to the Law of the Twelve Tables, if a child is born with a deformity he shall be ________.", "opts": {"A": "put to death", "B": "raised by his parents anyway", "C": "sent to a foreign country", "D": "sent to live with animals"}, "ans": "A"}], "tf": [{"n": 1, "text": "The study of classics now encompasses the entire ancient Mediterranean world.", "ans": true}, {"n": 2, "text": "The Aegean civilization that flourished at Mycenae and Troy and, later, on Crete, was based on sea trade.", "ans": false}, {"n": 3, "text": "The two most important Greek city-states were Athens and Sparta.", "ans": true}, {"n": 4, "text": "Socrates, Plato, Aristotle and Cicero were Greek philosophers.", "ans": false}, {"n": 5, "text": "In ancient Greece different cities often worshipped the same deities.", "ans": true}, {"n": 6, "text": "In the Roman Republic the most important magistrates were the two consuls.", "ans": true}, {"n": 7, "text": "The Punic Wars were fought between Rome and Carthage.", "ans": true}, {"n": 8, "text": "Cleopatra of Egypt was Octavian’s lover.", "ans": false}, {"n": 9, "text": "Byzantium was renamed as Constantinople by Diocletian.", "ans": false}, {"n": 10, "text": "The Edict of Milan was signed by Constantine I in 313.", "ans": true}]}, {"unit": 5, "mc": [{"n": 1, "stem": "According to the traditional definition, ________ was the dominant form of political organization in medieval Europe.", "opts": {"A": "monarchy", "B": "feudalism", "C": "vassalage", "D": "manorialism"}, "ans": "B"}, {"n": 2, "stem": "The term “feudal” was invented by ________ scholars to describe a political system of several hundred years earlier.", "opts": {"A": "14th- and 15th-century", "B": "15th- and 16th-century", "C": "16th- and 17th-century", "D": "17th- and 18th-century"}, "ans": "C"}, {"n": 3, "stem": "The Book of Fiefs was a compilation of legal texts concerning the proper disposition of fiefs, which appeared in Lombardy, northern Italy, in the ________ century.", "opts": {"A": "11th", "B": "12th", "C": "13th", "D": "14th"}, "ans": "B"}, {"n": 4, "stem": "The ________ legal scholars Jacques Cujas and François Hotman used the term feudum to indicate an arrangement involving a fief.", "opts": {"A": "French", "B": "Italian", "C": "English", "D": "German"}, "ans": "A"}, {"n": 5, "stem": "It was ________ who first expressed the idea of feudal arrangements as a hierarchical system.", "opts": {"A": "Thomas Smith", "B": "François Hotman", "C": "Thomas Craig", "D": "Jacques Cujas"}, "ans": "C"}, {"n": 6, "stem": "In 1887 ________ said in a lecture on English constitutional history that “we do not hear of a feudal system until feudalism ceased to exist”.", "opts": {"A": "Karl Marx", "B": "Henry Spelman", "C": "F. Maitland", "D": "Elizabeth Brown"}, "ans": "C"}, {"n": 7, "stem": "In her work, ________, Susan Reynolds maintained that neither of the terms “fiefs” and “vassals” was used in the way those 16th-century French lawyers thought they were.", "opts": {"A": "Book of Fief", "B": "Fiefs and Vassals", "C": "Communist Manifesto", "D": "The Ancient Constitution and the Feudal Law"}, "ans": "B"}, {"n": 8, "stem": "According to the opinion of ________, feudal arrangements were characteristic of medieval society as a whole.", "opts": {"A": "Jacques Cujas", "B": "Elizabeth Brown", "C": "Henry Spelman", "D": "Susan Reynolds"}, "ans": "C"}, {"n": 9, "stem": "“The Tyranny of a Construct: Feudalism and Historians of Medieval Europe” published in ________ in 1974 was written by Elizabeth Brown.", "opts": {"A": "American Historical Review", "B": "English Historical Review", "C": "French Historical Review", "D": "Chinese Historical Review"}, "ans": "A"}, {"n": 10, "stem": "________ once said that the Middle Ages was “a thousand years without a bath”.", "opts": {"A": "Thomas Smith", "B": "Jules Michelet", "C": "Henry Spelman", "D": "Susan Reynolds"}, "ans": "B"}], "tf": [{"n": 1, "text": "The traditional definition of feudalism is an extremely simplified one.", "ans": true}, {"n": 2, "text": "Before the 16th century Thomas Craig and Thomas Smith used “feudum” in their classifications of Scottish lands and their tenure.", "ans": false}, {"n": 3, "text": "Henry Spelman was an English antiquarian in the 17th century.", "ans": true}, {"n": 4, "text": "In her work, Fiefs and Vassals: The Medieval Evidence Reinterpreted, Elizabeth Brown took on the very core of the premise of feudalism.", "ans": false}, {"n": 5, "text": "Karl Marx suggested that the term “feudalism” should be expunged from history textbooks and lectures on medieval history entirely.", "ans": false}, {"n": 6, "text": "The traditional explanation for feudalism almost disappeared in most history textbooks of the 20th century.", "ans": false}, {"n": 7, "text": "In Karl Marx’s Book of Fiefs, “feudalism” was the oppressive, agrarian-based economic system that preceded the inequitable, industrialized, capitalist economy.", "ans": false}, {"n": 8, "text": "Susan Reynolds separated the medieval discussion over the feudalism construct from the use of the word “feudalism” in Marxist economic history.", "ans": true}, {"n": 9, "text": "The traditional feudalism model was popular because it complexed medieval society.", "ans": false}, {"n": 10, "text": "Susan Reynolds’ Fiefs and Vassals: The Medieval Evidence Reinterpreted was published in the U. S. in 1974.", "ans": false}]}, {"unit": 6, "mc": [{"n": 1, "stem": "The term “middle times” first appeared in the ________ century.", "opts": {"A": "14th", "B": "15th", "C": "16th", "D": "17th"}, "ans": "B"}, {"n": 2, "stem": "In ________ the term referring to the “Middle Ages” is of singular form.", "opts": {"A": "English, French, and German", "B": "French, German, and Spanish", "C": "English, German, and Spanish", "D": "French, English, and Spanish"}, "ans": "B"}, {"n": 3, "stem": "In the Middle Ages historians often divided history into periods such as the “________ Ages” or the “________ Empires”.", "opts": {"A": "Six; Six", "B": "Four; Four", "C": "Six; Four", "D": "Four; Six"}, "ans": "C"}, {"n": 4, "stem": "The tripartite periodization of the universal history became standard after ________ published his Universal History Divided into an Ancient, Medieval, and New Period.", "opts": {"A": "Cellarius", "B": "Bruni", "C": "Biondo", "D": "Petrarch"}, "ans": "A"}, {"n": 5, "stem": "A shift from prehistory to the Middle Ages occurred in ________ during the 13th century.", "opts": {"A": "France and Italy", "B": "Britain and Spain", "C": "Germany and Russia", "D": "Estonia and Latvia"}, "ans": "D"}, {"n": 6, "stem": "English historians often use ________ to mark the end of the Middle Ages.", "opts": {"A": "the Battle of Bosworth Field", "B": "the invention of the moveable type printing press", "C": "the fall of Muslim Spain", "D": "Christopher Columbus’s voyage to America"}, "ans": "A"}, {"n": 7, "stem": "________ has been seen as “the revival of the life and thought of the Middle Ages”, reaching beyond rational and Classicist models to elevate medievalism and elements of art and narrative perceived to be authentically medieval.", "opts": {"A": "Classicism", "B": "Vandalism", "C": "Romanticism", "D": "Stoicism"}, "ans": "C"}, {"n": 8, "stem": "________ are located in Britain.", "opts": {"A": "Cathedral of Birmingham", "B": "Carcassonne", "C": "Sainte Chapelle", "D": "Cathedral of Chartres"}, "ans": "A"}, {"n": 9, "stem": "Quattrocento means the ________ century.", "opts": {"A": "13th", "B": "14th", "C": "15th", "D": "16th"}, "ans": "C"}, {"n": 10, "stem": "The term “Neo-medievalism” was first popularized by Italian scholar Umberto Eco in his ________.", "opts": {"A": "The Seventh Seal", "B": "The 13th Warrior", "C": "Robin Hood Prince of Thieves", "D": "Dreaming in the Middle Ages"}, "ans": "D"}], "tf": [{"n": 1, "text": "Traditionally the Middle Ages was a historical period of the Western Europe from the 5th to the 15th century.", "ans": true}, {"n": 2, "text": "Petrarch was the first humanist who referred to pre-Christian times as ancient and to the Christian period as new.", "ans": true}, {"n": 3, "text": "In the history of Scandinavia, the Middle Ages began in the 5th century.", "ans": false}, {"n": 4, "text": "The term “the High Middle Ages” means that most people were quite tall in that period.", "ans": false}, {"n": 5, "text": "Erasmus was a humanist who remained loyal to the Catholic Church and Church doctrine.", "ans": true}, {"n": 6, "text": "Most Protestant historians dated the beginnings of the modern era from the beginnings of the Reformation.", "ans": true}, {"n": 7, "text": "The term “Romanticism” was derived from the medieval genre chivalric romance.", "ans": true}, {"n": 8, "text": "The Nazarenes were a group of early 19th-century Romantic painters who were from the Middle East.", "ans": false}, {"n": 9, "text": "The Eglinton Tournament of 1839 in Scotland was an attempt to revive the medieval grandeur of the monarchy and aristocracy.", "ans": true}, {"n": 10, "text": "Joshua Reynolds was an influential member of the Pre-Raphaelite Brotherhood.", "ans": false}]}, {"unit": 7, "mc": [{"n": 1, "stem": "In the last period the western Roman Empire was raided by ________.", "opts": {"A": "the Avars, Mongols, Bulgars, and Magyars", "B": "the Avars, Huns, Bulgars, and Vikings", "C": "the Avars, Huns, Muslims, and Magyars", "D": "the Avars, Huns, Bulgars, and Magyars"}, "ans": "D"}, {"n": 2, "stem": "The term “Vandalism” was coined in the ________ century.", "opts": {"A": "4th", "B": "5th", "C": "17th", "D": "18th"}, "ans": "D"}, {"n": 3, "stem": "The Eastern Roman Empire was conventionally called ________.", "opts": {"A": "the Byzantium Empire", "B": "the Byzantine Empire", "C": "the Roman Empire", "D": "the Holy Roman Empire"}, "ans": "B"}, {"n": 4, "stem": "It is said that the Benedictine Rule was established by ________.", "opts": {"A": "Saint Benedict", "B": "Saint Denis", "C": "Saint Peter", "D": "Saint Paul"}, "ans": "A"}, {"n": 5, "stem": "The Merovingian Dynasty was established by ________.", "opts": {"A": "the Visigoths", "B": "the Vandals", "C": "the Salian Franks（撒利安法兰克人，滨海法兰克人）", "D": "the Ripuarian Franks（里普阿尔法兰克人，滨河法兰克人）"}, "ans": "C"}, {"n": 6, "stem": "Charlemagne was crowned as “the emperor of the Romans” in ________.", "opts": {"A": "732", "B": "753", "C": "800", "D": "962"}, "ans": "C"}, {"n": 7, "stem": "The center of “Carolingian Renaissance” was ________.", "opts": {"A": "Aachen", "B": "London", "C": "Paris", "D": "Cologne"}, "ans": "A"}, {"n": 8, "stem": "The first monarch of the West Francia was ________.", "opts": {"A": "Louis the Pious", "B": "Louis the German", "C": "Charles the Bald", "D": "Lothair"}, "ans": "C"}, {"n": 9, "stem": "The architectural style called Romanesque appeared in ________.", "opts": {"A": "the Roman Republic", "B": "the Early Middle Ages", "C": "the Roman Empire", "D": "the period of Romanticism"}, "ans": "B"}, {"n": 10, "stem": "________ is sometimes regarded as the founder of Western monasticism.", "opts": {"A": "Clovis", "B": "Charlemagne", "C": "The Benedictines", "D": "Benedict"}, "ans": "D"}], "tf": [{"n": 1, "text": "The “barbarian invasions” is also known as the “migration of the peoples”.", "ans": true}, {"n": 2, "text": "The last emperor of the west Roman Empire abdicated in 410.", "ans": false}, {"n": 3, "text": "Arianism is the theological teaching attributed to Arius, and it was regarded as a heresy by Catholicism.", "ans": true}, {"n": 4, "text": "The shape of European monasticism was determined by traditions and ideas that originated in the deserts of Egypt and Syria.", "ans": true}, {"n": 5, "text": "It was said that Quinotaur was Clovis’ father.", "ans": false}, {"n": 6, "text": "Charlemagne means Charles the Great.", "ans": true}, {"n": 7, "text": "According to the Treaty of Verdun (843), a kingdom of West Francia was created for Charles the Bald in the Low Countries and Burgundy.", "ans": false}, {"n": 8, "text": "The (Holy) Roman Empire was created by Charlemagne in 962.", "ans": false}, {"n": 9, "text": "In the Early Middle Ages Roman and Byzantine forms were absorbed into Christian art, although the central impulse remained Celtic and Germanic.", "ans": false}, {"n": 10, "text": "The Order of Saint Benedict was founded in the sixth century.", "ans": false}]}, {"unit": 8, "mc": [{"n": 1, "stem": "The High Middle Ages refers to the period between the ________ century and the end of the ________ century.", "opts": {"A": "5th; 13th", "B": "5th; 15th", "C": "11th; 13th", "D": "11th; 15th"}, "ans": "C"}, {"n": 2, "stem": "There might be as many as ________ inhabitants in Paris by the end of the High Middle Ages.", "opts": {"A": "2,000", "B": "20,000", "C": "200,000", "D": "2,000,000"}, "ans": "C"}, {"n": 3, "stem": "The Hanseatic League was an organization comprising trading cities on the shores of the ________.", "opts": {"A": "Baltic", "B": "Mediterranean", "C": "North Sea", "D": "Atlantic"}, "ans": "A"}, {"n": 4, "stem": "The Papal Monarchy reached its apogee in the early 13th century under the pontificate of ________.", "opts": {"A": "Innocent I", "B": "Innocent II", "C": "Innocent III", "D": "Innocent IV"}, "ans": "C"}, {"n": 5, "stem": "Among the Crusader states, ________ was a principality.", "opts": {"A": "Antioch", "B": "Edessa", "C": "Jerusalem", "D": "Tripoli"}, "ans": "A"}, {"n": 6, "stem": "Jerusalem was captured by the Crusaders in ________.", "opts": {"A": "1095", "B": "1099", "C": "1195", "D": "1199"}, "ans": "B"}, {"n": 7, "stem": "In the High Middle Ages large cathedrals were built across Europe, first in the Romanesque, and later in the ________ style.", "opts": {"A": "Vandal", "B": "Frank", "C": "Visigothic", "D": "Gothic"}, "ans": "D"}, {"n": 8, "stem": "Spectacles were invented in the ________.", "opts": {"A": "Early Middle Ages", "B": "High Middle Ages", "C": "Late Middle Ages", "D": "Early Modern Period"}, "ans": "B"}, {"n": 9, "stem": "The “Walk to Canossa” (the “Way to Canossa”) took place in and around January ________.", "opts": {"A": "1049", "B": "1077", "C": "1085", "D": "1122"}, "ans": "B"}, {"n": 10, "stem": "There are ________ clauses of Magna Carta of 1215 remaining part of the law of England and Wales.", "opts": {"A": "three", "B": "thirteen", "C": "thirty", "D": "one third"}, "ans": "A"}], "tf": [{"n": 1, "text": "Trebuchet was a device used to provide water for cities.", "ans": false}, {"n": 2, "text": "Military orders such as the Knights Templar and the Knights Hospitaller were formed in the tenth century.", "ans": false}, {"n": 3, "text": "Venice, Genoa and Pisa were provinces of Italy during the High Middle Ages.", "ans": false}, {"n": 4, "text": "During the Early Middle Ages Islamic science and technology were more advanced than in Western Europe.", "ans": true}, {"n": 5, "text": "Spectacles made possible the dawn of the Age of Exploration.", "ans": true}, {"n": 6, "text": "The monastery of Cluny was founded in the 11th century.", "ans": false}, {"n": 7, "text": "The Investiture Controversy was resolved completely after the compromise of 1122 known as the Concordat of Worms.", "ans": false}, {"n": 8, "text": "The “Walk to Canossa” took place in and around January 1077.", "ans": true}, {"n": 9, "text": "Magna Carta first passed into law in 1215.", "ans": false}, {"n": 10, "text": "The 1297 version of Magna Carta still remains on the statute books of England and Wales.", "ans": true}]}, {"unit": 9, "mc": [{"n": 1, "stem": "There were ________ famines in Britain in the Late Middle Ages.", "opts": {"A": "75", "B": "95", "C": "170", "D": "1315"}, "ans": "B"}, {"n": 2, "stem": "The Black Death killed about ________ of the population in the mid-14th-century western Europe.", "opts": {"A": "a third", "B": "a fourth", "C": "a fifth", "D": "a sixth"}, "ans": "A"}, {"n": 3, "stem": "Aragon and Castile were two kingdoms which were united as ________ later.", "opts": {"A": "France", "B": "England", "C": "Spain", "D": "Portugal"}, "ans": "C"}, {"n": 4, "stem": "The conflict between Philip IV of France and Pope Boniface VIII began over Philip’s unauthorized taxation of clergy and ended with the violent death of ________.", "opts": {"A": "Philip IV", "B": "Philip IV and Boniface VIII", "C": "Boniface VIII and Clement V", "D": "Boniface VIII"}, "ans": "D"}, {"n": 5, "stem": "The parliamentary system in medieval France was called ________.", "opts": {"A": "the Parliament", "B": "the Estates General", "C": "the Diet", "D": "the Congress"}, "ans": "B"}, {"n": 6, "stem": "The Hundred Years’ War was a conflict between France and England lasting ________ years.", "opts": {"A": "100", "B": "116", "C": "161", "D": "611"}, "ans": "B"}, {"n": 7, "stem": "The Western Schism, which followed the Babylonian Captivity of the Papacy, lasted from ________ to ________.", "opts": {"A": "1305; 1378", "B": "1305; 1418", "C": "1378; 1418", "D": "1305; 1417"}, "ans": "C"}, {"n": 8, "stem": "In China Lutheranism was also called ________.", "opts": {"A": "长老宗", "B": "信义宗", "C": "归正宗", "D": "安立甘宗"}, "ans": "B"}, {"n": 9, "stem": "This is an artistic illustration of the spherical Earth. According to your knowledge, it may be of ________.", "opts": {"A": "the Roman Republic", "B": "the Roman Empire", "C": "the medieval Europe", "D": "the early modern Europe"}, "ans": "C"}, {"n": 10, "stem": "The main sin（罪过）imposed upon Jeanne d’Arc was that she was a ________.", "opts": {"A": "divineress", "B": "prevaricator", "C": "heretic", "D": "despiser"}, "ans": "C"}], "tf": [{"n": 1, "text": "During the time of the Western Schism, the Catholic Church was led by three popes at one time.", "ans": true}, {"n": 2, "text": "In the Late Middle Ages England and France became royalty-based nation-states.", "ans": true}, {"n": 3, "text": "Scotland was a part of England in the Late Middle Ages.", "ans": false}, {"n": 4, "text": "There were no standing armies in Western Europe before the Hundred Years’ War.", "ans": false}, {"n": 5, "text": "The Avignon Papacy was also called the Babylonian Captivity of the Papacy.", "ans": true}, {"n": 6, "text": "The Council of Constance was called by Martin V in 1417.", "ans": false}, {"n": 7, "text": "Martin Luther was a famous bishop who administered the Basilica of Saint Peter in Rome.", "ans": false}, {"n": 8, "text": "Calvinism was established after Calvin’s split with the Church in 1517.", "ans": false}, {"n": 9, "text": "There were many medieval caricatures which depicted the Middle Ages as a “time of ignorance and superstition”.", "ans": false}, {"n": 10, "text": "Lecturers in the medieval universities were commonly in favor of the idea that the Earth was a sphere.", "ans": true}]}, {"unit": 10, "mc": [{"n": 1, "stem": "________ witnessed the first circumnavigation of the earth.", "opts": {"A": "The High Middle Ages", "B": "The Late Middle Ages", "C": "The Early Modern period", "D": "The Late Modern period"}, "ans": "C"}, {"n": 2, "stem": "The first European movable type printing process was invented by Johannes Gutenberg in ________.", "opts": {"A": "1350", "B": "1450", "C": "1540", "D": "1045"}, "ans": "B"}, {"n": 3, "stem": "The Plantagenet Dynasty was succeeded by the ________ in 1485.", "opts": {"A": "Capetian Dynasty（卡佩王朝）", "B": "Merovingian Dynasty", "C": "Carolingian Dynasty", "D": "Tudor Dynasty"}, "ans": "D"}, {"n": 4, "stem": "Bohemia is a historical region which is a part of ________.", "opts": {"A": "Czech", "B": "France", "C": "Hungary", "D": "Italy"}, "ans": "A"}, {"n": 5, "stem": "The Renaissance was a cultural movement beginning in ________ in the Late Middle Ages and later spreading to the rest of Europe.", "opts": {"A": "Venice", "B": "Florence", "C": "Genoa", "D": "Rome"}, "ans": "B"}, {"n": 6, "stem": "Presbyterianism is also called ________.", "opts": {"A": "Lutheranism", "B": "Anglicanism", "C": "Anabaptism", "D": "Calvinism"}, "ans": "D"}, {"n": 7, "stem": "Thousands of ________ were killed by Catholics in the St. Bartholomew’s Day Massacre in 1572.", "opts": {"A": "Huguenots", "B": "Jews", "C": "Moors", "D": "Muslims"}, "ans": "A"}, {"n": 8, "stem": "The Papal Line of Demarcation was established by the pope ________ in 1493.", "opts": {"A": "Alexander I", "B": "Alexander II", "C": "Alexander III", "D": "Alexander IV"}, "ans": "D"}, {"n": 9, "stem": "According to the Ptolemaic theory, the ________ is at the center of the universe.", "opts": {"A": "earth", "B": "sun", "C": "moon", "D": "Mars"}, "ans": "A"}, {"n": 10, "stem": "________ is sometimes claimed to be one of the first works of modern philosophy, especially modern political philosophy.", "opts": {"A": "Edict of Nantes", "B": "The Prince", "C": "95 Theses", "D": "Divine Comedy（《神曲》）"}, "ans": "B"}], "tf": [{"n": 1, "text": "Both the first documented European voyage to the Americas and the end of the Reconquista took place in 1492.", "ans": true}, {"n": 2, "text": "The Council of Trent was called by Martin Luther in reaction to the “Protestant Rebellion”.", "ans": false}, {"n": 3, "text": "Leonardo da Vinci and Michelangelo coined the term “Renaissance man”.", "ans": false}, {"n": 4, "text": "The four most important traditions to emerge directly from the Reformation were Lutheranism, Calvinism, Anglicanism, and Anabaptism.", "ans": true}, {"n": 5, "text": "The religious privileges of Huguenots were extinguished through the Edict of Nantes in 1685.", "ans": false}, {"n": 6, "text": "The Spanish Inquisition was established in the 15th century, and it did not disappear until the 19th century.", "ans": true}, {"n": 7, "text": "With the encouragement of Prince John the Navigator（1394 — 1460）, Portuguese sea captains explored the coast of Africa in hopes of finding a southeastern route to India.", "ans": false}, {"n": 8, "text": "The Age of Discovery is known as the Commercial Revolution.", "ans": false}, {"n": 9, "text": "Kepler unified the discoveries of his predecessors by developing the law of universal gravitation.", "ans": false}, {"n": 10, "text": "According to Machiavelli, standing neutral was unwise.", "ans": true}]}, {"unit": 11, "mc": [{"n": 1, "stem": "According to the Grand Remonstrance, Parliament would control the choice of the king’s ministers ________.", "opts": {"A": "the king’s ministers", "B": "the king", "C": "the king’s wife", "D": "the king’s armed escort（卫队）"}, "ans": "A"}, {"n": 2, "stem": "In 1649 ________ abolished the monarchy and declared England a Commonwealth.", "opts": {"A": "the House of Lords", "B": "Charles I", "C": "Cromwell", "D": "the Rump Parliament"}, "ans": "D"}, {"n": 3, "stem": "The American War of Independence won political independence for ________ of Britain’s North American colonies, which formed the United States of America.", "opts": {"A": "3", "B": "13", "C": "23", "D": "33"}, "ans": "B"}, {"n": 4, "stem": "Rumors of an “aristocratic conspiracy” led to ________ in France in 1789.", "opts": {"A": "the Reign of Terror", "B": "a coups d’état", "C": "the Great Fear", "D": "the Great Surprise"}, "ans": "C"}, {"n": 5, "stem": "In 1789 the representatives of the Third Estate swore ________ not to disperse until France had a new constitution.", "opts": {"A": "the Football Ground Oath", "B": "the Basketball Court Oath", "C": "the Playground Oath", "D": "the Tennis Court Oath"}, "ans": "D"}, {"n": 6, "stem": "The end of the early modern period, which started around ________, is traditionally attributed to the onset of the French Revolution in 1789.", "opts": {"A": "1500", "B": "1600", "C": "1700", "D": "1800"}, "ans": "A"}, {"n": 7, "stem": "Sometimes the English Revolution in the mid seventeenth century is also called ________.", "opts": {"A": "the Hundred Years’ War", "B": "the Puritan Revolution", "C": "the War of Roses", "D": "the Religious Wars"}, "ans": "B"}, {"n": 8, "stem": "Charles I of England was put to death in ________.", "opts": {"A": "1640", "B": "1642", "C": "1649", "D": "1688"}, "ans": "C"}, {"n": 9, "stem": "Britain recognized the independence of the U. S. in ________.", "opts": {"A": "1776", "B": "1778", "C": "1781", "D": "1783"}, "ans": "D"}, {"n": 10, "stem": "The Declaration of the Rights of Man and of the Citizen proclaimed ________.", "opts": {"A": "liberty and equality of men and women", "B": "liberty, equality and fraternity of men", "C": "liberty and equality of men", "D": "liberty, equality and fraternity of men and women"}, "ans": "C"}], "tf": [{"n": 1, "text": "The term “Puritan Revolution” was coined by S. Gardiner in 1876.", "ans": true}, {"n": 2, "text": "The English Revolution began with the calling of the Short Parliament by King Charles I.", "ans": false}, {"n": 3, "text": "The Glorious Revolution of 1688 established modern parliamentary democracy in England.", "ans": true}, {"n": 4, "text": "Louis XVI of France was judged by the National Convention and executed for treason in 1793.", "ans": true}, {"n": 5, "text": "In 1799 the Directory was replaced by the Consulate under Napoleon Bonaparte.", "ans": true}, {"n": 6, "text": "Oliver Cromwell was one of the Cavaliers.", "ans": false}, {"n": 7, "text": "The French and Indian War was a war between France and India from 1754 to 1763.", "ans": false}, {"n": 8, "text": "The Estates-General of France was made up of clergy, nobility and the Third Estate.", "ans": true}, {"n": 9, "text": "The First Republic of France was established in 1795.", "ans": false}, {"n": 10, "text": "The First Empire of France was established by Napoleon Bonaparte in 1815.", "ans": false}]}, {"unit": 12, "mc": [{"n": 1, "stem": "The term “Industrial Revolution” is used to refer primarily to the period in British history ________.", "opts": {"A": "from 1550 to 1650", "B": "from 1650 to 1750", "C": "from 1750 to 1850", "D": "from 1850 to 1950"}, "ans": "C"}, {"n": 2, "stem": "The fly shuttle, the spinning jenny, the water frame and the spinning mule were invented by ________ respectively.", "opts": {"A": "John Kay, James Hargreaves, Richard Arkwright and Samuel Crompton", "B": "John Kay, Richard Arkwright, James Hargreaves and Samuel Crompton", "C": "John Kay, James Hargreaves, Samuel Crompton and Richard Arkwright", "D": "John Kay, Samuel Crompton, Richard Arkwright and James Hargreaves"}, "ans": "A"}, {"n": 3, "stem": "________ is the only country of East Asia that may be said to have had a real Industrial Revolution.", "opts": {"A": "China", "B": "Japan", "C": "South Korea", "D": "North Korea"}, "ans": "B"}, {"n": 4, "stem": "The Victorian era of the British history was preceded by the ________ era.", "opts": {"A": "Jacobean", "B": "Caroline", "C": "Restoration", "D": "Georgian"}, "ans": "D"}, {"n": 5, "stem": "“The Great Social Evil” in the British history referred to the problem of ________.", "opts": {"A": "poverty", "B": "child laborers", "C": "prostitution", "D": "superfluous women"}, "ans": "C"}, {"n": 6, "stem": "In 1815 Napoleon was exiled to ________, where he died.", "opts": {"A": "Elba", "B": "Trafalgar", "C": "St Helena", "D": "Waterloo"}, "ans": "C"}, {"n": 7, "stem": "The ________ French Republic lasted for about 70 years.", "opts": {"A": "First", "B": "Second", "C": "Third", "D": "Fourth"}, "ans": "C"}, {"n": 8, "stem": "The term “Manifest Destiny” was coined by ________.", "opts": {"A": "John O’Sullivan", "B": "Robert Winthrop", "C": "Abraham Lincoln", "D": "Mark Twain"}, "ans": "A"}, {"n": 9, "stem": "In the history of the US the Gilded Age encompasses the years from the ________ to ________ and the Progressive Era was a period of social activism and reform that flourished from the ________ to the ________.", "opts": {"A": "1670s; 1700; 1690s; 1720s", "B": "1870s; 1900; 1890s; 1920s", "C": "1770s; 1800; 1790s; 1820s", "D": "1970s; 2000; 1990s; 2010s"}, "ans": "B"}, {"n": 10, "stem": "According to the Homestead Act, the Homestead occupant had to be ________ years old or older", "opts": {"A": "5", "B": "65", "C": "20", "D": "21"}, "ans": "D"}], "tf": [{"n": 1, "text": "The Industrial Revolution took place between the 13th and 16th centuries.", "ans": false}, {"n": 2, "text": "The Black Country is an African nation-state, and the inhabitants in this country are mostly Blacks.", "ans": false}, {"n": 3, "text": "The Industrial Revolution in France developed steadily after 1830 and industrial Germany was created after 1850.", "ans": true}, {"n": 4, "text": "Queen Victoria’s reign lasted for 63 years and 216 days, the longest in the world history up to the present day.", "ans": false}, {"n": 5, "text": "The term “Pax Britannica”, modeled after Pax Romana, means “the British Peace”.", "ans": true}, {"n": 6, "text": "The term “fallen woman” is a euphemism（委婉语）used to describe any women who had sexual intercourse out of wedlock.", "ans": true}, {"n": 7, "text": "The First French Republic was replaced by the First French Empire in 1804.", "ans": true}, {"n": 8, "text": "During the first decades the Third French Republic was controlled by the Opportunists, the Royalists and the Radicals successively.", "ans": false}, {"n": 9, "text": "Generally speaking, the concept of Manifest Destiny was not used after the mid-19th century.", "ans": true}, {"n": 10, "text": "The Jim Crow laws were a series of laws concerning animal protection, especially protection of crows.", "ans": false}]}, {"unit": 13, "mc": [{"n": 1, "stem": "The term nationalism was coined by Johann Herder, a German philosopher, theologian, poet, and literary critic, during the late ________.", "opts": {"A": "1570s", "B": "1670s", "C": "1770s", "D": "1870s"}, "ans": "C"}, {"n": 2, "stem": "________ is a form of authoritarian nationalism which stresses absolute loyalty and obedience to the state.", "opts": {"A": "Absolutism", "B": "Fascism", "C": "Feudalism", "D": "Capitalism"}, "ans": "B"}, {"n": 3, "stem": "The term ________ is similar to “chauvinism” in meaning.", "opts": {"A": "jingoism", "B": "nationalism", "C": "liberalism", "D": "socialism"}, "ans": "A"}, {"n": 4, "stem": "In the Western world, the most comprehensive current ideological alternative to nationalism is ________.", "opts": {"A": "internationalism", "B": "anarchism", "C": "Marxism", "D": "cosmopolitanism"}, "ans": "D"}, {"n": 5, "stem": "The concept “survival of the fittest” was coined by ________.", "opts": {"A": "Charles Darwin", "B": "Herbert Spencer", "C": "Karl Marx", "D": "William Sumner"}, "ans": "B"}, {"n": 6, "stem": "At the height of Jim Crow Laws in the US, ________ was used to justify racism.", "opts": {"A": "laissez-faire theory", "B": "individualism", "C": "Darwin’s theory", "D": "internationalism"}, "ans": "C"}, {"n": 7, "stem": "Marxism is also known as ________ socialism.", "opts": {"A": "utopian", "B": "scientific", "C": "Christian", "D": "guild"}, "ans": "B"}, {"n": 8, "stem": "The central ideas of Marxist economic theories are ________.", "opts": {"A": "dialectical materialism and historical materialism", "B": "laissez-faire theory and mercantilism", "C": "historical materialism and dialectical idealism", "D": "the labor theory of value and the idea of surplus value"}, "ans": "D"}, {"n": 9, "stem": "The Communist League was created in ________ in 1847.", "opts": {"A": "London", "B": "Paris", "C": "Rome", "D": "Berlin"}, "ans": "A"}, {"n": 10, "stem": "The inference “The history of all hitherto existing society is the history of class struggles” appeared firstly in ________.", "opts": {"A": "On Capital", "B": "The German Ideology（《德意志意识形态》）", "C": "The Communist Manifesto", "D": "The Poverty of Philosophy（《哲学的贫困》）"}, "ans": "C"}], "tf": [{"n": 1, "text": "It is often believed that a nation consists of an ethnic or cultural community, and a state is a political entity with a high degree of sovereignty.", "ans": true}, {"n": 2, "text": "Liberal nationalism is a belief that a nation is an organic unit, with a social hierarchy, co-operation between the different social classes and common political goals.", "ans": false}, {"n": 3, "text": "Encyclopaedia Britannica identifies the genesis of the nationalism movement with the English Revolution and the Enlightenment.", "ans": false}, {"n": 4, "text": "Bertrand Russell was a pacifist who criticized nationalism of diminishing individual’s capacity to judge his or her fatherland’s foreign policy.", "ans": true}, {"n": 5, "text": "Charles Darwin believed that his theory of evolution could be applied to human society without any doubt.", "ans": false}, {"n": 6, "text": "The belief that Darwin’s theory justified social control was not always a merciful one.", "ans": true}, {"n": 7, "text": "Since World War I, the individualistic use of Social Darwinism has been deployed only as an epithet.", "ans": false}, {"n": 8, "text": "Marxism is an economic and political philosophy named for Max Weber.", "ans": false}, {"n": 9, "text": "Many elements of the Marxist system were drawn from earlier economic and historical thought. Therefore, Marxist analysis was not original.", "ans": false}, {"n": 10, "text": "The Communist Manifesto presents a prediction of communism’s potential future forms.", "ans": false}]}, {"unit": 14, "mc": [{"n": 1, "stem": "World War I was predominantly called the World War or the Great War from its occurrence until ________.", "opts": {"A": "the September 18th Incident in 1931（九一八事变）", "B": "the breaking out of World War II in 1939", "C": "the Lugou Bridge Incident in 1937（卢沟桥事变）", "D": "the beginning of the Cold War roughly in 1946"}, "ans": "B"}, {"n": 2, "stem": "The term “the Triple Entente” refers to the alliance among ________ which was formed in 1907.", "opts": {"A": "Germany, Austria-Hungary and Italy", "B": "Germany, Japan and Italy", "C": "Britain, France and the United States", "D": "Britain, France and Russia"}, "ans": "D"}, {"n": 3, "stem": "Archduke Franz Ferdinand, who was assassinated on 28 June 1914, had been the heir to the throne of ________.", "opts": {"A": "Austria-Hungary", "B": "the United Kingdom", "C": "Spain", "D": "Portugal"}, "ans": "A"}, {"n": 4, "stem": "At its greatest extent from 1934 to 1935, the League of Nations had ________ members.", "opts": {"A": "58", "B": "98", "C": "158", "D": "198"}, "ans": "A"}, {"n": 5, "stem": "________ once said that “The League is very well when sparrows shout, but no good at all when eagles fall out.”", "opts": {"A": "Hitler", "B": "Chamberlain（张伯伦）", "C": "Mussolini", "D": "Roosevelt（罗斯福）"}, "ans": "C"}, {"n": 6, "stem": "The Great Depression took place firstly in ________, starting with the fall in stock prices that began in 1929.", "opts": {"A": "France", "B": "the U. S.", "C": "the U. K.", "D": "Germany"}, "ans": "B"}, {"n": 7, "stem": "Primary sector industries such as ________, mining and logging suffered the most from the Great Depression.", "opts": {"A": "finance", "B": "banking", "C": "cash cropping", "D": "insurance"}, "ans": "C"}, {"n": 8, "stem": "The deadliest and the most widespread conflict in the human history was ________.", "opts": {"A": "World War I", "B": "World War II", "C": "the Hundred Years’ War", "D": "the Cold War"}, "ans": "B"}, {"n": 9, "stem": "________ was one member of the Axis bloc during World War II.", "opts": {"A": "The U. K.", "B": "The U. S.", "C": "China", "D": "Japan"}, "ans": "D"}, {"n": 10, "stem": "According to the Treaty of Versailles, ________ should bear the responsibility for causing the Great War.", "opts": {"A": "Germany", "B": "Spain", "C": "France", "D": "the U. K."}, "ans": "A"}], "tf": [{"n": 1, "text": "The Triple Alliance was a military alliance between Germany, Japan and Italy that lasted from 1882 until the start of World War I in 1914.", "ans": false}, {"n": 2, "text": "More than 9 million soldiers were killed in the First World War.", "ans": true}, {"n": 3, "text": "Russia left the Great War after the October Revolution of 1918.", "ans": false}, {"n": 4, "text": "Ethiopia was once called Abyssinia, and the Second Italo-Abyssinian War was fought from 1935 to 1936.", "ans": true}, {"n": 5, "text": "The League of Nations, which was formed in 1919, was the precursor to the United Nations.", "ans": true}, {"n": 6, "text": "During the Great Depression unemployment in the U. S. rose to 50%.", "ans": false}, {"n": 7, "text": "The opposing military alliances in the Second World War were the Allies and the Axis.", "ans": true}, {"n": 8, "text": "The Second World War resulted in 50 million to over 70 million fatalities.", "ans": true}, {"n": 9, "text": "The War in Europe ended with the German unconditional surrender on 8 May 1945, which marked the end of World War II.", "ans": false}, {"n": 10, "text": "According to Article 231 of the Treaty of Versailles Germany should bear all the responsibility for causing all the loss and damage to which the Allied and Associated Governments and their nationals have been subjected.", "ans": false}]}, {"unit": 15, "mc": [{"n": 1, "stem": "The United Nations was founded in 1945 after World War II to replace ________.", "opts": {"A": "the General Assembly", "B": "the League of Nations", "C": "the Security Council", "D": "the Trusteeship Council"}, "ans": "B"}, {"n": 2, "stem": "The United Nations Headquarters resides in international territory in ________.", "opts": {"A": "Geneva", "B": "Nairobi", "C": "Vienna", "D": "New York"}, "ans": "D"}, {"n": 3, "stem": "________ are two of the six official languages used in the United Nations.", "opts": {"A": "Chinese and English", "B": "Russian and German", "C": "Spanish and Japanese", "D": "Arabic and Portuguese"}, "ans": "A"}, {"n": 4, "stem": "The Warsaw Pact was founded in 1955, and its leader was ________.", "opts": {"A": "Romania", "B": "The United States", "C": "The Soviet Union", "D": "Germany"}, "ans": "C"}, {"n": 5, "stem": "Historians often use ________ to mark the starting date of the Cold War.", "opts": {"A": "the enforcement of the Marshall Plan", "B": "the announcement of the Truman Doctrine", "C": "the beginning of the Berlin Blockade", "D": "the end of the Cuban Missile Crisis"}, "ans": "B"}, {"n": 6, "stem": "The Cold War ended after the Soviet Union collapsed in ________, leaving the United States as the dominant military power.", "opts": {"A": "1989", "B": "1990", "C": "1991", "D": "1992"}, "ans": "C"}, {"n": 7, "stem": "The Information Age is generally said to have begun in the latter half of the ________ century.", "opts": {"A": "17th", "B": "18th", "C": "19th", "D": "20th"}, "ans": "D"}, {"n": 8, "stem": "Pax Americana, meaning ________, is an appellation applied to the historical concept of relative peace in the Western hemisphere and, later, the Western world, resulting from the preponderance of power enjoyed by the United States starting around the turn of the 20th century.", "opts": {"A": "“American Pace”", "B": "“American Peace”", "C": "“American Pack”", "D": "“American Page”"}, "ans": "B"}, {"n": 9, "stem": "North Atlantic Treaty Organization（NATO）is a ________ agreement of Atlantic powers.", "opts": {"A": "collective security", "B": "trade", "C": "industrial", "D": "agricultural"}, "ans": "A"}, {"n": 10, "stem": "________ is not a full signatory to the Charter of the United Nations.", "opts": {"A": "The United States", "B": "The Russian Federation", "C": "The Vatican City", "D": "the United Kingdom"}, "ans": "C"}], "tf": [{"n": 1, "text": "There are about 230 member states in the United Nations in 2012.", "ans": false}, {"n": 2, "text": "The Security Council of the United Nations is a deliberative assembly.", "ans": false}, {"n": 3, "text": "The International Court of Justice of the United Nations is at The Hague, Belgium.", "ans": false}, {"n": 4, "text": "A proxy war is a war that results when opposing powers use third parties as substitutes for fighting each other directly.", "ans": true}, {"n": 5, "text": "The aim of the Marshall Plan was to effectuate a more rapid post-War recovery of Eastern Europe.", "ans": false}, {"n": 6, "text": "“Able Archer 83” was a NATO exercise starting that spanned Western Europe in 1983.", "ans": true}, {"n": 7, "text": "The Information Age is also commonly known as the Age of the Computer.", "ans": true}, {"n": 8, "text": "In a period after 1945, the United States held 80 percent of the world’s gold reserves.", "ans": true}, {"n": 9, "text": "The ability of the United States to act as “the world’s policeman” could not be constrained at all by its own citizens’ aversion to foreign wars.", "ans": false}, {"n": 10, "text": "The Charter of the United Nations was signed in San Francisco, United States, by the 51 original member countries on 26 June 1945.", "ans": false}]}];
+const FIX = {"1.2": "Big History 反对过度专门化，主张打通学科、从宇宙大尺度看历史。", "1.5": "被誉为“历史之父”的是希罗多德（Herodotus）；修昔底德被称为“科学历史之父”。", "1.7": "司马迁奠定的是东亚（中国）专业史学的基础，不是西亚。", "1.8": "Windschuttle 的 The Killing of History 是为历史学辩护，批评那种认为“一切历史都只是个人解读”的观点。", "1.9": "历史分期多数是事后由历史学家回溯建构的，而不是当时的人事先划定的。", "1.10": "Hobsbawm 的“短二十世纪”指 1914—1991 年（一战到苏联解体），不足一百年，并不是说世纪过得太快。", "2.2": "史前史与历史的区别不只是年代，还在于获取过去信息的方式（没有文字记载，主要靠考古）。", "2.3": "旧石器时代早期叫 Lower Paleolithic（旧石器早期），Upper Paleolithic 是晚期。", "2.4": "克罗马农人生活在 Upper Paleolithic（旧石器时代晚期）。", "2.7": "（把握不大，以课文数字为准）中美洲农业出现的年代比 2700 BP 早得多。", "2.9": "“铁器时代”是有年代意义的，只是各地开始的时间不同。", "2.10": "带有贬义的 “primitive culture” 如今西方学者已很少使用，多改用 indigenous 等词。", "3.1": "沿河早期文明是尼罗河、两河、印度河、黄河，不包括亚马逊河。", "3.2": "努比亚文明是埃及南边的另一个文明，和埃及互有影响，但不是埃及文明的一部分。", "3.4": "罗塞塔石碑发现于埃及，不是美索不达米亚。", "3.9": "先后顺序反了：夏朝在前，商朝继承夏朝。", "4.2": "爱琴文明先兴盛于克里特（米诺斯），后来才是迈锡尼。", "4.4": "西塞罗（Cicero）是罗马人，不是希腊哲学家。", "4.8": "克娄巴特拉是恺撒和安东尼的情人，奥古斯都（屋大维）是安东尼和她的敌人。", "4.9": "拜占庭改名君士坦丁堡是君士坦丁大帝所为，不是戴克里先。", "5.2": "Thomas Craig 和 Thomas Smith 是在 16 世纪（而非此前）使用 feudum 来分类苏格兰土地。", "5.4": "Fiefs and Vassals 的作者是 Susan Reynolds；Elizabeth Brown 的代表作是 The Tyranny of a Construct。", "5.5": "主张把 feudalism 一词从教科书和讲课中彻底删除的是 Elizabeth Brown，不是马克思。", "5.6": "传统的封建制解释在 20 世纪多数教科书里依然存在，并没有消失。", "5.7": "书名不对：Book of Fiefs 不是马克思的著作；马克思把封建制看作先于资本主义的压迫性农业经济体系。", "5.9": "传统封建制模型流行，是因为它简化了中世纪社会，而不是使之复杂化。", "5.10": "Fiefs and Vassals 出版于 1994 年，不是 1974 年。", "6.3": "（把握中等）斯堪的纳维亚的中世纪一般从约 8 世纪（维京时代）算起，5 世纪是西欧中世纪的起点。", "6.4": "“High Middle Ages” 的 high 指“盛期”（约 11—13 世纪），不是人的身高。", "6.8": "拿撒勒派（Nazarenes）是 19 世纪初的德国浪漫派画家，不是来自中东。", "6.10": "约书亚·雷诺兹是 18 世纪皇家学院首任院长，不是拉斐尔前派兄弟会成员（拉斐尔前派在 19 世纪中叶）。", "7.2": "西罗马末代皇帝是在 476 年退位（被废）的，不是 410 年。", "7.5": "Quinotaur（海怪）传说是 Merovech 的父亲，不是克洛维的父亲。", "7.7": "凡尔登条约中，秃头查理得到的是西法兰克（今法国一带）；低地国家和勃艮第属于洛泰尔的中法兰克。", "7.8": "神圣罗马帝国是 962 年奥托一世建立的，查理曼是在 800 年加冕称帝。", "7.9": "（把握不大，以课文为准）此句主次与课文不符：课文强调的是各种风格如何融入基督教艺术。", "7.10": "（答案为错，把握不大）圣本笃约 529 年在卡西诺山建修道院，具体说法请对照课文。", "8.1": "Trebuchet（投石机）是攻城用来抛石头的器械，不是给城市供水的装置。", "8.2": "圣殿骑士团和医院骑士团等军事修会形成于 12 世纪（十字军时期），不是 10 世纪。", "8.3": "威尼斯、热那亚、比萨是中世纪盛期的独立城邦（海上共和国），不是意大利的省。", "8.6": "克吕尼修道院创建于 10 世纪（910 年），不是 11 世纪。", "8.7": "1122 年《沃姆斯协定》只是折中办法，叙任权之争并没有就此彻底解决。", "8.9": "（把握中等）《大宪章》1215 年由约翰王签署，随后被废止，1225 年再颁布后才成为正式法律。", "9.3": "晚期中世纪的苏格兰是独立王国，不是英格兰的一部分。", "9.4": "（把握不大）课文说法是百年战争期间才出现西欧的常备军，本句时间关系与课文不符。", "9.6": "康斯坦茨会议是由西吉斯蒙德皇帝召集（1414 年），马丁五世是 1417 年会上选出的教皇。", "9.7": "路德是修士和神学教授，不是主教，也没有管理圣彼得大教堂。", "9.8": "1517 年是路德发表《九十五条论纲》；加尔文宗是加尔文后来（1530 年代）与教会决裂后才建立的。", "9.9": "把中世纪描绘成“愚昧迷信时代”的是后来文艺复兴、启蒙时代的人，不是中世纪的漫画。", "10.2": "特兰特公会议是天主教会（教皇保罗三世）召集的，不是路德。", "10.3": "“文艺复兴人”不是达·芬奇和米开朗琪罗所创；他们是这种全才的典型代表。", "10.5": "《南特敕令》（1598）是给予胡格诺教徒权利，1685 年由《枫丹白露敕令》废除。", "10.7": "鼓励葡萄牙航海探索的是航海家亨利王子（Prince Henry the Navigator），不是 John。", "10.8": "大航海时代（Age of Discovery）促成了商业革命，二者不是同一个概念。", "10.9": "综合前人发现、提出万有引力定律的是牛顿，不是开普勒。", "11.2": "英国革命是以 1640 年召开长期国会（Long Parliament）为开端。", "11.6": "克伦威尔属于议会派（Roundheads，圆颅党），不是 Cavaliers（保王党）。", "11.7": "法印战争（1754—1763）是英国对法国及其印第安人盟友的战争，发生在北美，与印度无关。", "11.9": "法兰西第一共和国成立于 1792 年。", "11.10": "法兰西第一帝国是拿破仑 1804 年建立的，1815 年是它灭亡的年份。", "12.1": "工业革命发生在 18 世纪后期至 19 世纪，不是 13—16 世纪。", "12.2": "Black Country 是英格兰西米德兰兹的工业区（煤烟熏黑得名），不是非洲国家。", "12.4": "维多利亚女王在位 63 年 216 天，在当时是英国历史上最长，后来被伊丽莎白二世超过，不是“至今世界历史上最长”。", "12.8": "（把握中等）第三共和国前几十年先后由保王派、温和共和派（Opportunists）、激进派（Radicals）掌权，顺序要对照课文。", "12.10": "吉姆·克劳法是美国南方的种族隔离法律，与保护乌鸦无关。", "13.2": "“有机整体、等级、阶级合作”是保守民族主义的特点；自由民族主义强调民族自决、平等与个人权利。", "13.3": "（把握中等）《不列颠百科全书》认为民族主义起源于美国革命和法国革命。", "13.5": "达尔文本人对把进化论直接用于人类社会持保留态度，社会达尔文主义是斯宾塞等后人发展的。", "13.7": "（把握中等）二战之后，社会达尔文主义多半只作为一种贬义标签被使用。", "13.8": "马克思主义得名于卡尔·马克思，不是马克斯·韦伯。", "13.9": "马克思主义虽吸收了前人思想，但其分析仍有原创性，不能因此说它没有原创。", "13.10": "《共产党宣言》分析的是阶级斗争，并没有预言共产主义未来的具体形态。", "14.1": "三国同盟是德国、奥匈帝国、意大利，不包括日本。", "14.3": "十月革命发生在 1917 年，俄国 1918 年（签布列斯特和约）退出一战。", "14.6": "大萧条期间美国失业率最高约 25%，不是 50%。", "14.9": "1945 年 5 月 8 日是欧洲战事结束；二战的结束是 1945 年 9 月 2 日日本投降。", "14.10": "凡尔赛条约第 231 条（战争罪责条款）说的是德国及其盟国对损失和损害负责。", "15.1": "2012 年联合国约有 193 个会员国，不是 230 个。", "15.2": "联合国安理会是维护国际和平与安全的机构，“议事大会”指的是联合国大会（General Assembly）。", "15.3": "国际法院在荷兰海牙，不是比利时。", "15.5": "马歇尔计划是为了促进西欧（不是东欧）战后的恢复。", "15.9": "美国“世界警察”的能力会受到本国公民厌战情绪的制约（如越战后）。", "15.10": "1945 年 6 月 26 日签署《联合国宪章》的是 50 个创始会员国，波兰随后补签，共 51 个。"};
+const TITLES = {"1": "历史学基本概念", "2": "史前史与原始文化", "3": "大河流域文明", "4": "古典学与古典文明", "5": "充满争议的“封建制”", "6": "中世纪与中世纪主义", "7": "中世纪早期", "8": "中世纪盛期", "9": "中世纪晚期", "10": "现代早期的欧洲与西方（一）", "11": "现代早期的欧洲与西方（二）", "12": "现代晚期（一）", "13": "现代晚期（二）", "14": "现代晚期（三）", "15": "当代世界"};
+
+/* ---------- 题库 ---------- */
+const Q = [];
+BANK.forEach(function (u) {
+  u.mc.forEach(function (q) { Q.push({ id: 'u' + u.unit + 'm' + q.n, type: 'mc', unit: u.unit, n: q.n, stem: q.stem, opts: q.opts, ans: q.ans }); });
+  u.tf.forEach(function (q) { Q.push({ id: 'u' + u.unit + 't' + q.n, type: 'tf', unit: u.unit, n: q.n, text: q.text, ans: q.ans, fix: FIX[u.unit + '.' + q.n] || '' }); });
+});
+const QMAP = {}; Q.forEach(function (q) { QMAP[q.id] = q; });
+
+/* ---------- 状态 ---------- */
+const KEY = 'history_quiz_state';
+const DEFAULT = { scope: '1', kind: 'all', shuffleQ: false, done: {}, mistakes: {}, userId: '', dirty: false, baseVersion: '', syncedUserId: '', lastSyncedAt: null };
+let S = JSON.parse(JSON.stringify(DEFAULT));
+let changeCount = 0, syncTimer = null, syncChain = Promise.resolve();
+let sess = null; // {queue, i, total, correct, answered, retried:{}, resumedFrom}
+let cur = null;  // 当前题的显示状态 {q, opts, answered}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    Object.keys(DEFAULT).forEach(function (k) { if (o[k] !== undefined) S[k] = o[k]; });
+    ['done', 'mistakes'].forEach(function (k) {
+      const clean = {}; Object.keys(S[k] || {}).forEach(function (id) { if (QMAP[id]) clean[id] = S[k][id]; }); S[k] = clean;
+    });
+  } catch (e) {}
+}
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { setSync('浏览器禁止本地存储', 'err'); } }
+function changed() {
+  S.dirty = true; changeCount += 1; saveLocal();
+  if (syncTimer) clearTimeout(syncTimer);
+  if (S.userId) syncTimer = setTimeout(function () { syncNow(false); }, 3000);
+}
+
+/* ---------- 工具 ---------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function canShuffle(q) { return !/\b(both|all of the above|none of|above|neither)\b|\b[A-D]\s*(and|&|,|or)\s*[A-D]\b|\b[A-D]\)/i.test(Object.values(q.opts).join(' ')); }
+
+/* ---------- 题目队列 ---------- */
+function poolFor(scope, kind) {
+  let p;
+  if (scope === 'mistakes') p = Object.keys(S.mistakes).map(function (id) { return QMAP[id]; }).filter(Boolean);
+  else if (scope === 'all') p = Q.slice();
+  else p = Q.filter(function (q) { return String(q.unit) === String(scope); });
+  if (kind !== 'all') p = p.filter(function (q) { return q.type === kind; });
+  return p;
+}
+function buildSession() {
+  let pool = poolFor(S.scope, S.kind);
+  if (S.shuffleQ) pool = shuffle(pool);
+  let resume = 0;
+  if (S.scope !== 'mistakes') {
+    const fin = pool.filter(function (q) { return S.done[q.id]; });
+    const rest = pool.filter(function (q) { return !S.done[q.id]; });
+    if (rest.length) { pool = fin.concat(rest); resume = fin.length; }
+    else { pool.forEach(function (q) { delete S.done[q.id]; }); saveLocal(); }
+  }
+  sess = { queue: pool, i: resume, base: pool.length, resumedFrom: resume, correct: 0, answered: 0, retried: {} };
+  render();
+}
+
+/* ---------- 渲染 ---------- */
+function scopeLabel(q) { return 'Unit ' + q.unit + ' · ' + (TITLES[q.unit] || ''); }
+function fillScopeSelect() {
+  const sel = $('sel-scope'); let h = '';
+  for (let u = 1; u <= 15; u++) h += '<option value="' + u + '">Unit ' + u + ' · ' + esc(TITLES[u]) + '</option>';
+  h += '<option value="all">全部单元</option><option value="mistakes">错题本</option>';
+  sel.innerHTML = h;
+}
+function syncControls() {
+  $('sel-scope').value = S.scope; $('sel-kind').value = S.kind; $('chk-shuffle').checked = S.shuffleQ;
+  const n = Object.keys(S.mistakes).length;
+  $('sel-scope').querySelector('option[value="mistakes"]').textContent = '错题本（' + n + '）';
+}
+function render() {
+  syncControls();
+  const area = $('area');
+  const total = sess.queue.length;
+  if (!total) {
+    $('bar').style.width = '0'; $('m-pos').textContent = ''; $('m-stat').textContent = '';
+    area.innerHTML = '<div class="card empty">' + (S.scope === 'mistakes' ? '错题本是空的，继续保持！' : '这个范围里没有题目。') + '</div>';
+    return;
+  }
+  const q = sess.queue[sess.i];
+  $('m-pos').textContent = '第 ' + (sess.i + 1) + ' 题 / 共 ' + total + ' 题';
+  $('m-stat').textContent = sess.answered ? '本轮一次答对 ' + sess.correct + ' / ' + sess.answered : '';
+  $('bar').style.width = Math.round(sess.i / total * 100) + '%';
+  const tag = '<span class="tag">' + (q.type === 'mc' ? '选择题 ' : '判断题 ') + q.n + '</span><span class="tag">' + esc(scopeLabel(q)) + '</span>' + (S.mistakes[q.id] ? '<span class="tag">错题 · 连对 ' + (S.mistakes[q.id].streak || 0) + '/3</span>' : '');
+  cur = { q: q, answered: false };
+  if (q.type === 'mc') {
+    const letters = Object.keys(q.opts);
+    let order = letters.map(function (k) { return { k: k, t: q.opts[k] }; });
+    if (canShuffle(q)) order = shuffle(order);
+    cur.opts = order;
+    const stem = esc(q.stem).replace('________', '<span class="blank">&nbsp;</span>');
+    area.innerHTML = '<div class="card">' + tag + '<div class="stem" id="stem">' + stem + '</div><div class="opts" id="opts">' +
+      order.map(function (o, i) { return '<button type="button" class="opt" data-i="' + i + '"><span class="k">' + (i + 1) + '</span> ' + esc(o.t) + '</button>'; }).join('') +
+      '</div><div id="fb"></div><div class="next" id="next"></div></div>';
+    area.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerMC(parseInt(b.dataset.i, 10)); }); });
+  } else {
+    area.innerHTML = '<div class="card">' + tag + '<div class="stem">' + esc(q.text) + '</div><div class="tfrow" id="opts">' +
+      '<button type="button" class="opt" data-v="1"><span class="k">1</span> √ 对（True）</button>' +
+      '<button type="button" class="opt" data-v="0"><span class="k">2</span> × 错（False）</button>' +
+      '</div><div id="fb"></div><div class="next" id="next"></div></div>';
+    area.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerTF(b.dataset.v === '1'); }); });
+  }
+}
+
+/* ---------- 作答 ---------- */
+function afterAnswer(q, right) {
+  cur.answered = true;
+  const first = !sess.retried[q.id];
+  if (first) { sess.answered += 1; if (right) sess.correct += 1; }
+  S.done[q.id] = 1;
+  const m = S.mistakes[q.id];
+  if (right) {
+    if (m) { m.streak = (m.streak || 0) + 1; if (m.streak >= 3) delete S.mistakes[q.id]; }
+  } else {
+    S.mistakes[q.id] = { streak: 0, wrong: ((m && m.wrong) || 0) + 1 };
+    if (first) { sess.retried[q.id] = 1; sess.queue.push(q); }
+  }
+  changed();
+  const left = $('m-stat'); left.textContent = '本轮一次答对 ' + sess.correct + ' / ' + sess.answered;
+  const n = Object.keys(S.mistakes).length; $('sel-scope').querySelector('option[value="mistakes"]').textContent = '错题本（' + n + '）';
+  const last = sess.i + 1 >= sess.queue.length;
+  $('next').innerHTML = '<span class="hint">' + (right && m && S.mistakes[q.id] ? '错题连对 ' + S.mistakes[q.id].streak + '/3' : (right && m ? '连对 3 次，已移出错题本' : '')) + '</span><button class="btn primary" id="btn-next" type="button">' + (last ? '完成本轮' : '下一题') + '（Enter）</button>';
+  $('btn-next').addEventListener('click', next);
+  $('btn-next').focus();
+}
+function answerMC(i) {
+  if (cur.answered) return;
+  const q = cur.q, pick = cur.opts[i], right = pick.k === q.ans;
+  const buttons = document.querySelectorAll('#opts .opt');
+  buttons.forEach(function (b, idx) { b.disabled = true; if (cur.opts[idx].k === q.ans) b.classList.add('right'); else if (idx === i) b.classList.add('wrong'); });
+  const ansText = q.opts[q.ans];
+  const sentence = esc(q.stem).replace('________', '<span class="filled">' + esc(ansText) + '</span>');
+  $('stem').innerHTML = sentence;
+  $('fb').innerHTML = '<div class="fb ' + (right ? 'ok' : 'no') + '"><b class="t ' + (right ? 'ok-t' : 'no-t') + '">' + (right ? '回答正确' : '答错了 · 正确答案：' + esc(ansText)) + '</b>要记住的完整说法：' + sentence + '</div>';
+  afterAnswer(q, right);
+}
+function answerTF(v) {
+  if (cur.answered) return;
+  const q = cur.q, right = v === q.ans;
+  const buttons = document.querySelectorAll('#opts .opt');
+  buttons.forEach(function (b) { b.disabled = true; const bv = b.dataset.v === '1'; if (bv === q.ans) b.classList.add('right'); else if (bv === v) b.classList.add('wrong'); });
+  let body = q.ans ? '这句话是<b>对的</b>，是课本里的说法，记住它。' : '这句话是<b>错的</b>。' + (q.fix ? '<br>改正：' + esc(q.fix) : '');
+  $('fb').innerHTML = '<div class="fb ' + (right ? 'ok' : 'no') + '"><b class="t ' + (right ? 'ok-t' : 'no-t') + '">' + (right ? '回答正确' : '答错了 · 正确答案：' + (q.ans ? '对' : '错')) + '</b>' + body + '</div>';
+  afterAnswer(q, right);
+}
+function next() {
+  if (!cur || !cur.answered) return;
+  sess.i += 1;
+  if (sess.i >= sess.queue.length) { openDone(); return; }
+  render();
+}
+
+/* ---------- 完成弹窗 ---------- */
+let dmChoice = 'again';
+function setDm(c) {
+  dmChoice = c;
+  $('dm-again').classList.toggle('sel', c === 'again'); $('dm-mis').classList.toggle('sel', c === 'mistakes');
+  (c === 'again' ? $('dm-again') : $('dm-mis')).focus();
+}
+function openDone() {
+  const pct = sess.answered ? Math.round(sess.correct / sess.answered * 100) : 100;
+  $('dm-pct').textContent = pct + '%';
+  $('dm-sum').textContent = '本轮 ' + sess.answered + ' 题，一次答对 ' + sess.correct + ' 题。';
+  const inMis = S.scope === 'mistakes';
+  $('dm-mis').textContent = inMis ? '回到题库' : '去错题本（' + Object.keys(S.mistakes).length + '）';
+  $('done-modal').hidden = false; $('bar').style.width = '100%'; setDm('again');
+}
+function closeDone() { $('done-modal').hidden = true; }
+function doAgain() { closeDone(); buildSession(); }
+function doMistakes() {
+  closeDone();
+  S.scope = S.scope === 'mistakes' ? '1' : 'mistakes'; saveLocal(); buildSession();
+}
+
+/* ---------- 云同步 ---------- */
+function setSync(text, tone) {
+  $('sync-text').textContent = text;
+  $('dot').style.background = tone === 'ok' ? 'var(--ok)' : tone === 'err' ? 'var(--err)' : tone === 'busy' ? 'var(--accent)' : 'var(--mute)';
+}
+function setBox(msg, isErr) { const b = $('sync-box'); b.textContent = msg; b.className = 'fbbox' + (isErr ? ' err' : ''); }
+function pushState() { return { scope: S.scope, kind: S.kind, shuffleQ: S.shuffleQ, done: S.done, mistakes: S.mistakes }; }
+function adopt(remote) {
+  const cleanMap = function (o) { const r = {}; Object.keys(o || {}).forEach(function (id) { if (QMAP[id]) r[id] = o[id]; }); return r; };
+  const local = { done: S.done, mistakes: S.mistakes, dirty: S.dirty };
+  let done = cleanMap(remote.done), mis = cleanMap(remote.mistakes);
+  if (local.dirty) { Object.assign(done, local.done); Object.assign(mis, local.mistakes); Object.keys(done).forEach(function () {}); }
+  S.done = done; S.mistakes = mis;
+  ['scope', 'kind', 'shuffleQ'].forEach(function (k) { if (!local.dirty && remote[k] !== undefined) S[k] = remote[k]; });
+}
+function syncNow(manual) { syncChain = syncChain.then(function () { return doSync(manual); }); return syncChain; }
+async function doSync(manual) {
+  const uid = (S.userId || '').trim();
+  if (!uid) { setSync('本地保存', 'idle'); if (manual) setBox('请先填写用户 ID。', true); return false; }
+  const endpoint = '/api/progress?userId=' + encodeURIComponent('quiz_' + uid);
+  setSync('正在同步…', 'busy');
+  try {
+    if (S.syncedUserId !== uid) { S.baseVersion = ''; S.syncedUserId = uid; }
+    const res = await fetch(endpoint, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    let adopted = false;
+    if (data && data.state && String(data.updatedAt) > S.baseVersion) {
+      adopt(data.state); S.baseVersion = String(data.updatedAt); adopted = true;
+    }
+    if (S.dirty || !data) {
+      const sentAt = changeCount, updatedAt = new Date().toISOString();
+      const post = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() }) });
+      if (!post.ok) throw new Error('HTTP ' + post.status);
+      S.baseVersion = updatedAt; if (sentAt === changeCount) S.dirty = false;
+    }
+    S.lastSyncedAt = new Date().toISOString(); saveLocal();
+    if (adopted && !(cur && cur.answered === false && false)) { buildSession(); }
+    setSync('已同步至云端', 'ok'); setBox('同步成功（' + new Date().toLocaleTimeString() + '）。', false);
+    return true;
+  } catch (err) {
+    saveLocal(); setSync('同步失败，已存本地', 'err'); setBox('同步失败（' + (err.message || '网络受限') + '），进度保存在本机，下次自动补传。', true);
+    return false;
+  }
+}
+
+/* ---------- 事件 ---------- */
+$('sel-scope').addEventListener('change', function () { S.scope = this.value; saveLocal(); buildSession(); changed(); });
+$('sel-kind').addEventListener('change', function () { S.kind = this.value; saveLocal(); buildSession(); changed(); });
+$('chk-shuffle').addEventListener('change', function () { S.shuffleQ = this.checked; saveLocal(); buildSession(); changed(); });
+$('btn-restart').addEventListener('click', function () {
+  if (S.scope !== 'mistakes') poolFor(S.scope, S.kind).forEach(function (q) { delete S.done[q.id]; });
+  changed(); buildSession();
+});
+$('btn-sync').addEventListener('click', function () { $('uid').value = S.userId || ''; $('dlg').showModal(); });
+$('btn-close').addEventListener('click', function () { $('dlg').close(); });
+$('btn-save-sync').addEventListener('click', function () { S.userId = $('uid').value.trim(); S.dirty = S.dirty || false; saveLocal(); syncNow(true); });
+$('btn-export').addEventListener('click', function () {
+  const blob = new Blob([JSON.stringify(pushState(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'history_quiz_progress.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+let armed = false;
+$('btn-reset').addEventListener('click', function () {
+  const b = this;
+  if (!armed) { armed = true; b.textContent = '再点一次确认清空'; setTimeout(function () { armed = false; b.textContent = '清空全部进度'; }, 3500); return; }
+  armed = false; b.textContent = '清空全部进度'; S.done = {}; S.mistakes = {}; changed(); buildSession(); setBox('已清空。', false);
+});
+$('dm-again').addEventListener('click', doAgain);
+$('dm-mis').addEventListener('click', doMistakes);
+document.addEventListener('visibilitychange', function () { if (S.userId) syncNow(false); });
+
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!$('done-modal').hidden) {
+    if (e.key === 'Tab') { e.preventDefault(); setDm(dmChoice === 'again' ? 'mistakes' : 'again'); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (dmChoice === 'mistakes') doMistakes(); else doAgain(); }
+    else if (e.key === 'Escape') { doAgain(); }
+    return;
+  }
+  const dlg = $('dlg'); if (dlg.open) return;
+  const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+  if (!cur) return;
+  const k = e.key.toLowerCase();
+  if (e.key === 'Enter' || e.key === ' ') { if (cur.answered) { e.preventDefault(); next(); } return; }
+  if (cur.answered) return;
+  if (cur.q.type === 'mc') {
+    let i = -1;
+    if (k >= '1' && k <= '4') i = parseInt(k, 10) - 1; else if (k >= 'a' && k <= 'd') i = k.charCodeAt(0) - 97;
+    if (i >= 0 && i < cur.opts.length) { e.preventDefault(); answerMC(i); }
+  } else {
+    if (k === '1' || k === 't') { e.preventDefault(); answerTF(true); }
+    else if (k === '2' || k === 'f') { e.preventDefault(); answerTF(false); }
+  }
+});
+
+/* ---------- 启动 ---------- */
+load(); fillScopeSelect(); buildSession();
+if (S.userId) syncNow(false); else setSync('本地保存', 'idle');
+</script>
+</body>
+</html>
