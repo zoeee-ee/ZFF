@@ -79,6 +79,7 @@ dialog input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid va
       <option value="tf">只练判断题</option>
     </select>
     <label class="chk"><input type="checkbox" id="chk-shuffle"> 打乱题目顺序</label>
+    <label class="chk"><input type="checkbox" id="chk-why" checked> 判断题显示“错在哪”</label>
     <button class="btn" id="btn-restart" type="button">重新开始本组</button>
   </div>
 
@@ -130,7 +131,7 @@ const QMAP = {}; Q.forEach(function (q) { QMAP[q.id] = q; });
 
 /* ---------- 状态 ---------- */
 const KEY = 'history_quiz_state';
-const DEFAULT = { scope: '1', kind: 'all', shuffleQ: false, done: {}, mistakes: {}, userId: '', dirty: false, baseVersion: '', syncedUserId: '', lastSyncedAt: null };
+const DEFAULT = { scope: '1', kind: 'all', shuffleQ: false, showWhy: true, done: {}, mistakes: {}, userId: '', dirty: false, baseVersion: '', syncedUserId: '', lastSyncedAt: null };
 let S = JSON.parse(JSON.stringify(DEFAULT));
 let changeCount = 0, syncTimer = null, syncChain = Promise.resolve();
 let sess = null; // {queue, i, total, correct, answered, retried:{}, resumedFrom}
@@ -192,7 +193,7 @@ function fillScopeSelect() {
   sel.innerHTML = h;
 }
 function syncControls() {
-  $('sel-scope').value = S.scope; $('sel-kind').value = S.kind; $('chk-shuffle').checked = S.shuffleQ;
+  $('sel-scope').value = S.scope; $('sel-kind').value = S.kind; $('chk-shuffle').checked = S.shuffleQ; $('chk-why').checked = S.showWhy;
   const n = Object.keys(S.mistakes).length;
   $('sel-scope').querySelector('option[value="mistakes"]').textContent = '错题本（' + n + '）';
 }
@@ -267,7 +268,7 @@ function answerTF(v) {
   const q = cur.q, right = v === q.ans;
   const buttons = document.querySelectorAll('#opts .opt');
   buttons.forEach(function (b) { b.disabled = true; const bv = b.dataset.v === '1'; if (bv === q.ans) b.classList.add('right'); else if (bv === v) b.classList.add('wrong'); });
-  let body = q.ans ? '这句话是<b>对的</b>，是课本里的说法，记住它。' : '这句话是<b>错的</b>。' + (q.fix ? '<br>改正：' + esc(q.fix) : '');
+  let body = q.ans ? '这句话是<b>对的</b>，是课本里的说法，记住它。' : '这句话是<b>错的</b>。' + (q.fix && S.showWhy ? '<br>错在哪：' + esc(q.fix) : '');
   $('fb').innerHTML = '<div class="fb ' + (right ? 'ok' : 'no') + '"><b class="t ' + (right ? 'ok-t' : 'no-t') + '">' + (right ? '回答正确' : '答错了 · 正确答案：' + (q.ans ? '对' : '错')) + '</b>' + body + '</div>';
   afterAnswer(q, right);
 }
@@ -350,6 +351,7 @@ async function doSync(manual) {
 $('sel-scope').addEventListener('change', function () { S.scope = this.value; saveLocal(); buildSession(); changed(); });
 $('sel-kind').addEventListener('change', function () { S.kind = this.value; saveLocal(); buildSession(); changed(); });
 $('chk-shuffle').addEventListener('change', function () { S.shuffleQ = this.checked; saveLocal(); buildSession(); changed(); });
+$('chk-why').addEventListener('change', function () { S.showWhy = this.checked; saveLocal(); });
 $('btn-restart').addEventListener('click', function () {
   if (S.scope !== 'mistakes') poolFor(S.scope, S.kind).forEach(function (q) { delete S.done[q.id]; });
   changed(); buildSession();
