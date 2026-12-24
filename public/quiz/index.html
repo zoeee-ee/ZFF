@@ -133,7 +133,7 @@ const QMAP = {}; Q.forEach(function (q) { QMAP[q.id] = q; });
 const KEY = 'history_quiz_state';
 const DEFAULT = { scope: '1', kind: 'all', shuffleQ: false, showWhy: true, done: {}, mistakes: {}, userId: '', dirty: false, baseVersion: '', syncedUserId: '', lastSyncedAt: null };
 let S = JSON.parse(JSON.stringify(DEFAULT));
-let changeCount = 0, syncTimer = null, syncChain = Promise.resolve();
+let changeCount = 0, syncTimer = null, syncChain = Promise.resolve(), syncPendingSince = 0; // KV 省写：12s 防抖 + 最长 60s
 let sess = null; // {queue, i, total, correct, answered, retried:{}, resumedFrom}
 let cur = null;  // 当前题的显示状态 {q, opts, answered}
 
@@ -152,7 +152,11 @@ function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } cat
 function changed() {
   S.dirty = true; changeCount += 1; saveLocal();
   if (syncTimer) clearTimeout(syncTimer);
-  if (S.userId) syncTimer = setTimeout(function () { syncNow(false); }, 3000);
+  if (S.userId) {
+    if (!syncPendingSince) syncPendingSince = Date.now();
+    const waitMs = Math.max(0, Math.min(12000, syncPendingSince + 60000 - Date.now()));
+    syncTimer = setTimeout(function () { syncNow(false); }, waitMs);
+  }
 }
 
 /* ---------- 工具 ---------- */
@@ -322,6 +326,8 @@ async function doSync(manual) {
   if (!uid) { setSync('本地保存', 'idle'); if (manual) setBox('请先填写用户 ID。', true); return false; }
   const endpoint = '/api/progress?userId=' + encodeURIComponent('quiz_' + uid);
   setSync('正在同步…', 'busy');
+  if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+  syncPendingSince = 0;
   try {
     if (S.syncedUserId !== uid) { S.baseVersion = ''; S.syncedUserId = uid; }
     const res = await fetch(endpoint, { cache: 'no-store' });
@@ -333,7 +339,8 @@ async function doSync(manual) {
     }
     if (S.dirty || !data) {
       const sentAt = changeCount, updatedAt = new Date().toISOString();
-      const post = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() }) });
+      const payload = JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() });
+      const post = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: payload.length < 60000 });
       if (!post.ok) throw new Error('HTTP ' + post.status);
       S.baseVersion = updatedAt; if (sentAt === changeCount) S.dirty = false;
     }
@@ -371,7 +378,25 @@ $('btn-reset').addEventListener('click', function () {
 });
 $('dm-again').addEventListener('click', doAgain);
 $('dm-mis').addEventListener('click', doMistakes);
-document.addEventListener('visibilitychange', function () { if (S.userId) syncNow(false); });
+// 切后台/关页前补同步：有未上传进度就直接 keepalive 上传，不等防抖
+function flushSyncOnLeave() {
+  try {
+    const uid = (S.userId || '').trim();
+    if (!uid || !S.dirty) return;
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    syncPendingSince = 0;
+    const updatedAt = new Date().toISOString();
+    const payload = JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() });
+    S.dirty = false; S.baseVersion = updatedAt; S.syncedUserId = uid; saveLocal();
+    fetch('/api/progress?userId=' + encodeURIComponent('quiz_' + uid),
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: payload.length < 60000 }).catch(function () {});
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', function () {
+  if (!S.userId) return;
+  if (document.hidden) flushSyncOnLeave(); else syncNow(false);
+});
+window.addEventListener('pagehide', flushSyncOnLeave);
 
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;

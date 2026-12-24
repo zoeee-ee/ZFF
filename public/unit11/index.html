@@ -1075,6 +1075,7 @@
     let currentChoices = [];
     let activeDrawerTab = `units`;
     let syncTimer = null;
+    let syncPendingSince = 0; // KV 省写：12s 防抖 + 最长 60s 必同步
 
     const WORD_MAP = new Map();
     RAW_VOCAB.forEach(item => WORD_MAP.set(item.id, item));
@@ -1259,6 +1260,8 @@
         return false;
       }
       setSyncStatus(`正在同步…`, `busy`);
+      if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+      syncPendingSince = 0;
       try {
         if (appState.syncedUserId !== userId) {
           appState.baseVersion = ``;
@@ -1293,10 +1296,12 @@
           const updatedAt = new Date().toISOString();
           const state = Object.assign({}, appState);
           delete state.syncConfig;
+          const payload = JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state });
           const post = await fetch(endpoint, {
             method: `POST`,
             headers: { 'Content-Type': `application/json` },
-            body: JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state })
+            body: payload,
+            keepalive: payload.length < 60000
           });
           if (!post.ok) throw new Error(`HTTP ` + post.status);
           appState.baseVersion = updatedAt;
@@ -1329,7 +1334,9 @@
       changeCount += 1;
       saveLocalState();
       if (syncTimer) clearTimeout(syncTimer);
-      syncTimer = setTimeout(function () { syncProgress(false); }, 3000);
+      if (!syncPendingSince) syncPendingSince = Date.now();
+      var waitMs = Math.max(0, Math.min(12000, syncPendingSince + 60000 - Date.now()));
+      syncTimer = setTimeout(function () { syncProgress(false); }, waitMs);
     }
 
     function saveSyncConfigAndPull() {
@@ -2407,7 +2414,29 @@
 
     document.addEventListener(`DOMContentLoaded`, initApp);
     // 切到后台时立即上传；切回来时拉取其他设备的进度
-    document.addEventListener(`visibilitychange`, function () { syncProgress(false); });
+    // 切后台/关页前补同步：有未上传进度就直接 keepalive 上传，不等防抖
+    function flushSyncOnLeave() {
+      try {
+        if (!appState.dirty) return;
+        var userId = (appState.syncConfig.userId || ``).trim();
+        var endpoint = buildSyncEndpoint((appState.syncConfig.apiUrl || ``).trim(), userId);
+        if (!userId || !endpoint) return;
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+        syncPendingSince = 0;
+        var updatedAt = new Date().toISOString();
+        var state = Object.assign({}, appState);
+        delete state.syncConfig;
+        state.dirty = false; state.baseVersion = updatedAt; state.syncedUserId = userId;
+        var payload = JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state });
+        appState.dirty = false; appState.baseVersion = updatedAt; appState.syncedUserId = userId;
+        saveLocalState();
+        fetch(endpoint, { method: `POST`, headers: { 'Content-Type': `application/json` }, body: payload, keepalive: payload.length < 60000 }).catch(function () {});
+      } catch (err) {}
+    }
+    document.addEventListener(`visibilitychange`, function () {
+      if (document.hidden) flushSyncOnLeave(); else syncProgress(false);
+    });
+    window.addEventListener(`pagehide`, flushSyncOnLeave);
   </script>
 </body>
 </html>

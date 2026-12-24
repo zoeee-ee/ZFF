@@ -105,12 +105,13 @@ const TERMS = [["Christianity","基督教","宗教"],["Catholicism (Roman Cathol
 const TITLES = {"3":"大河流域文明","4":"古典学与古典文明","7":"中世纪早期","8":"中世纪盛期","10":"现代早期的欧洲与西方（一）","13":"现代晚期（二）","15":"当代世界"};
 const KEY='history_translation_state';
 const DEFAULT={unit:'all',mode:'en2zh',filter:'all',idx:0,curId:'',ratings:{},drafts:{},terms:{order:null,idx:0,mode:'type',known:{},right:0,wrong:0,autoSpeak:true},userId:'',dirty:false,baseVersion:'',syncedUserId:''};
-let S=JSON.parse(JSON.stringify(DEFAULT));let syncTimer=null;
+let S=JSON.parse(JSON.stringify(DEFAULT));let syncTimer=null,syncPendingSince=0,syncChain=Promise.resolve(),syncGen=0;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.keys(DEFAULT).forEach(function(k){if(o[k]!==undefined)S[k]=o[k]})}catch(e){}}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function changed(){S.dirty=true;saveLocal();if(S.userId){clearTimeout(syncTimer);syncTimer=setTimeout(function(){syncNow(false)},2500)}}
+// KV 省写：12s 防抖 + 最长 60s 必同步；defer=true 只存本地（名称刷题整轮结束/切后台再同步）
+function changed(defer){S.dirty=true;syncGen++;saveLocal();if(defer||!S.userId)return;if(!syncPendingSince)syncPendingSince=Date.now();clearTimeout(syncTimer);syncTimer=setTimeout(function(){syncNow(false)},Math.max(0,Math.min(12000,syncPendingSince+60000-Date.now())))}
 function queue(){return PASSAGES.filter(function(p){
  if(S.unit!=='all'&&String(p.unit)!==S.unit)return false;
  const r=S.ratings[p.id+'_'+S.mode];
@@ -165,7 +166,8 @@ function render(){
 function move(d){const q=queue();if(!q.length)return;
  S.idx=(S.idx+d+q.length)%q.length;S.curId=q[S.idx].id;changed();render();window.scrollTo({top:0,behavior:'smooth'})}
 function setSync(t){$('sync-text').textContent=t}
-async function syncNow(manual){
+function syncNow(manual){syncChain=syncChain.then(function(){return doSyncNow(manual)});return syncChain}
+async function doSyncNow(manual){clearTimeout(syncTimer);syncTimer=null;syncPendingSince=0;
  const uid=(S.userId||'').trim();if(!uid){setSync('本地保存');return}
  const endpoint='/api/progress?userId='+encodeURIComponent('translation_'+uid);
  try{
@@ -174,11 +176,12 @@ async function syncNow(manual){
   if(remote&&remote.state&&remote.updatedAt&&remote.updatedAt>(S.baseVersion||'')&&!S.dirty){
     Object.assign(S,remote.state);S.userId=uid;S.baseVersion=remote.updatedAt;saveLocal();initControls();render();renderTerms();
   }else if(S.dirty||manual){
-    const updatedAt=new Date().toISOString();
+    const updatedAt=new Date().toISOString();const sentGen=syncGen;
     const state={unit:S.unit,mode:S.mode,filter:S.filter,idx:S.idx,curId:S.curId,ratings:S.ratings,drafts:S.drafts,terms:S.terms};
-    const post=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:uid,updatedAt:updatedAt,state:state})});
+    const payload=JSON.stringify({userId:uid,updatedAt:updatedAt,state:state});
+    const post=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000});
     if(!post.ok)throw new Error('post');
-    S.baseVersion=updatedAt;S.dirty=false;saveLocal();
+    S.baseVersion=updatedAt;if(sentGen===syncGen)S.dirty=false;saveLocal();
   }
   S.syncedUserId=uid;setSync('已云同步');
  }catch(e){setSync('同步失败·本地保存')}
@@ -195,7 +198,18 @@ $('btn-shuffle').addEventListener('click',function(){const q=queue();if(!q.lengt
 $('btn-sync').addEventListener('click',function(){$('uid').value=S.userId||'';$('dlg').showModal()});
 $('btn-close').addEventListener('click',function(){$('dlg').close()});
 $('btn-save-sync').addEventListener('click',function(){S.userId=$('uid').value.trim();S.dirty=true;saveLocal();$('dlg').close();syncNow(true)});
-document.addEventListener('visibilitychange',function(){if(document.hidden&&S.userId)syncNow(false)});
+// 切后台/关页前补同步：有未上传进度就直接 keepalive 上传，不等防抖
+function flushSyncOnLeave(){try{
+ const uid=(S.userId||'').trim();if(!uid||!S.dirty)return;
+ clearTimeout(syncTimer);syncTimer=null;syncPendingSince=0;
+ const updatedAt=new Date().toISOString();
+ const state={unit:S.unit,mode:S.mode,filter:S.filter,idx:S.idx,curId:S.curId,ratings:S.ratings,drafts:S.drafts,terms:S.terms};
+ const payload=JSON.stringify({userId:uid,updatedAt:updatedAt,state:state});
+ S.dirty=false;S.baseVersion=updatedAt;S.syncedUserId=uid;saveLocal();
+ fetch('/api/progress?userId='+encodeURIComponent('translation_'+uid),{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000}).catch(function(){});
+}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)flushSyncOnLeave()});
+window.addEventListener('pagehide',flushSyncOnLeave);
 
 /* Web Speech TTS — same mechanism as zff vocabulary page (0.95x, en-US, local voice first) */
 let cachedEnglishVoice=null;
@@ -253,9 +267,9 @@ function renderTerms(){
     $('term-again').addEventListener('click',function(){
       const rest=order.filter(function(i){return !S.terms.known[i]});
       S.terms.order=rest.length?rest:TERMS.map(function(_,i){return i});
-      S.terms.idx=0;changed();renderTerms();});
+      S.terms.idx=0;changed(true);renderTerms();});
     $('term-all').addEventListener('click',function(){
-      S.terms.order=TERMS.map(function(_,i){return i});S.terms.idx=0;changed();renderTerms();});
+      S.terms.order=TERMS.map(function(_,i){return i});S.terms.idx=0;changed(true);renderTerms();});
     return;
   }
   const ti=order[S.terms.idx], t=TERMS[ti];
@@ -287,11 +301,11 @@ function renderTerms(){
     $('term-fb').innerHTML='<div class="term-fb '+(ok?'ok':'no')+'">'
       +(ok?'✓ 对啦！':'✗ 正确答案：<b>'+esc(t[1])+'</b>，记一下，之后还会回炉。')
       +' <span class="hint">'+esc(t[0])+' = '+esc(t[1])+'</span></div>';
-    $('term-next').hidden=false; termStat(); changed();
+    $('term-next').hidden=false; termStat(); changed(true);
     if(S.terms.autoSpeak!==false)speakWord(t[0]);
     $('term-next').focus();
   }
-  function next(){S.terms.idx++;changed();renderTerms()}
+  function next(){S.terms.idx++;if(S.terms.idx>=termOrder().length){changed();flushSyncOnLeave()}else changed(true);renderTerms()}
   $('term-next').addEventListener('click',next);
   if(S.terms.mode==='type'){
     const inp=$('term-in'); inp.focus();
@@ -314,13 +328,13 @@ function renderTerms(){
   }
 }
 document.querySelectorAll('.tmode').forEach(function(b){
-  b.addEventListener('click',function(){S.terms.mode=b.dataset.m;changed();renderTerms()})});
-$('term-auto-speak').addEventListener('change',function(){S.terms.autoSpeak=this.checked;changed();
+  b.addEventListener('click',function(){S.terms.mode=b.dataset.m;changed(true);renderTerms()})});
+$('term-auto-speak').addEventListener('change',function(){S.terms.autoSpeak=this.checked;changed(true);
   if(this.checked){const o=termOrder();if(S.terms.idx<o.length)speakWord(TERMS[o[S.terms.idx]][0])}});
 $('term-shuffle').addEventListener('click',function(){
   const o=termOrder().slice();
   for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=o[i];o[i]=o[j];o[j]=tmp}
-  S.terms.order=o;S.terms.idx=0;termSpokenKey='';changed();renderTerms()});
+  S.terms.order=o;S.terms.idx=0;termSpokenKey='';changed(true);renderTerms()});
 
 $('terms').innerHTML='<table><tr><th>English</th><th>中文</th><th>类别</th></tr>'+TERMS.map(function(t){return '<tr><td>'+esc(t[0])+'</td><td>'+esc(t[1])+'</td><td>'+esc(t[2])+'</td></tr>'}).join('')+'</table>';
 load();if(!S.terms)S.terms=JSON.parse(JSON.stringify(DEFAULT.terms));initControls();render();renderTerms();if(S.userId)syncNow(false);
