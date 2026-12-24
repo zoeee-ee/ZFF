@@ -46,6 +46,12 @@ dialog::backdrop{background:rgba(30,18,8,.5)}dialog h2{margin:0 0 10px;font-size
 dialog input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .terms{margin-top:26px}.terms h2{font-size:20px;font-family:Georgia,"Songti SC",serif;color:var(--accent);margin:0 0 2px}
 .term-en{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.25;margin:14px 0 4px;color:var(--ink)}
+.term-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.term-head .term-en{margin:14px 0 4px}
+.speak-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--accent);padding:7px 13px;border-radius:999px;cursor:pointer;min-height:38px;font-size:14px;transition:.15s}
+.speak-btn:hover{border-color:var(--accent2);transform:translateY(-1px)}
+.speak-btn:active{transform:scale(.96)}
+.auto-speak{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;cursor:pointer}
+.auto-speak input{accent-color:var(--accent)}
 .term-cat{color:var(--accent2);font-size:13px;letter-spacing:.12em}
 .term-input{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
 .opt{display:block;width:100%;text-align:left;margin-top:8px;border-radius:12px;padding:11px 14px}
@@ -76,11 +82,12 @@ dialog input[type=text]{width:100%;padding:10px;border:1px solid var(--line);bor
 <div id="area"></div>
 <p class="hint">先自己写满再看参考译文（Ctrl+Enter 显示参考）。关键词命中只作参考，阅卷看整体通顺，别留白。</p>
 <section class="terms card"><h2>宗教与民族名称 · 英译中刷题</h2>
-<p class="hint">老师强调要记住的名称。看英文写中文（回车判定），或切换四选一；答错会回炉。</p>
+<p class="hint">老师强调要记住的名称。看英文写中文（回车判定），或切换四选一；答错会回炉。英文旁喇叭可重听发音（浏览器朗读，与单词页一样 0.95×）。</p>
 <div class="row" style="margin-top:8px">
 <button class="btn tmode sel" data-m="type" type="button">✍️ 输入中文</button>
 <button class="btn tmode" data-m="choice" type="button">☑️ 四选一</button>
 <button class="btn" id="term-shuffle" type="button">打乱顺序</button>
+<label class="auto-speak"><input type="checkbox" id="term-auto-speak" checked> 出题自动朗读 0.95×</label>
 <span class="hint" id="term-stat"></span></div>
 <div class="prog"><i id="term-bar"></i></div>
 <div id="term-area"></div>
@@ -97,7 +104,7 @@ const PASSAGES = [{"en": "Geography for the Nile River valley civilizations were
 const TERMS = [["Christianity","基督教","宗教"],["Catholicism (Roman Catholicism)","天主教","基督教分支"],["Protestantism","新教","基督教分支"],["Eastern Orthodoxy","东正教","基督教分支"],["Islam","伊斯兰教","宗教"],["Judaism","犹太教","宗教"],["Buddhism","佛教","宗教"],["Hinduism","印度教","宗教"],["Zoroastrianism","琐罗亚斯德教（拜火教）","宗教"],["Taoism (Daoism)","道教","宗教"],["Muslims","穆斯林","宗教群体"],["Jews","犹太人","民族/宗教群体"],["Hebrews","希伯来人","古典民族"],["Israelites","以色列人","古典民族"],["Egyptians","埃及人","古典民族"],["Persians","波斯人","古典民族"],["Greeks","希腊人","古典民族"],["Romans","罗马人","古典民族"],["Celts","凯尔特人","古典民族"],["Germans (Germanic peoples)","日耳曼人","民族大迁徙"],["Goths","哥特人","民族大迁徙"],["Visigoths","西哥特人","民族大迁徙"],["Ostrogoths","东哥特人","民族大迁徙"],["Vandals","汪达尔人","民族大迁徙"],["Franks","法兰克人","民族大迁徙"],["Anglo-Saxons","盎格鲁-撒克逊人","民族大迁徙"],["Huns","匈人","民族大迁徙"],["Slavs","斯拉夫人","民族"],["Vikings (Norsemen)","维京人（诺斯人）","民族"],["Normans","诺曼人","民族"],["Arabs","阿拉伯人","民族"],["Turks","突厥人/土耳其人","民族"],["Mongols","蒙古人","民族"]];
 const TITLES = {"3":"大河流域文明","4":"古典学与古典文明","7":"中世纪早期","8":"中世纪盛期","10":"现代早期的欧洲与西方（一）","13":"现代晚期（二）","15":"当代世界"};
 const KEY='history_translation_state';
-const DEFAULT={unit:'all',mode:'en2zh',filter:'all',idx:0,curId:'',ratings:{},drafts:{},terms:{order:null,idx:0,mode:'type',known:{},right:0,wrong:0},userId:'',dirty:false,baseVersion:'',syncedUserId:''};
+const DEFAULT={unit:'all',mode:'en2zh',filter:'all',idx:0,curId:'',ratings:{},drafts:{},terms:{order:null,idx:0,mode:'type',known:{},right:0,wrong:0,autoSpeak:true},userId:'',dirty:false,baseVersion:'',syncedUserId:''};
 let S=JSON.parse(JSON.stringify(DEFAULT));let syncTimer=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -190,6 +197,30 @@ $('btn-close').addEventListener('click',function(){$('dlg').close()});
 $('btn-save-sync').addEventListener('click',function(){S.userId=$('uid').value.trim();S.dirty=true;saveLocal();$('dlg').close();syncNow(true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&S.userId)syncNow(false)});
 
+/* Web Speech TTS — same mechanism as zff vocabulary page (0.95x, en-US, local voice first) */
+let cachedEnglishVoice=null;
+let activeUtterance=null;
+function loadEnglishVoice(){
+  if(!('speechSynthesis' in window))return;
+  const voices=window.speechSynthesis.getVoices();
+  const english=voices.filter(function(v){return v.lang.toLowerCase().indexOf('en')===0});
+  const local=english.filter(function(v){return v.localService});
+  const list=local.length?local:english;
+  cachedEnglishVoice=list.find(function(v){return v.lang==='en-US'})||list[0]||null;
+}
+if('speechSynthesis' in window){loadEnglishVoice();window.speechSynthesis.onvoiceschanged=loadEnglishVoice}
+function speakWord(text){
+  if(!text||!('speechSynthesis' in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    activeUtterance=new SpeechSynthesisUtterance(text);
+    activeUtterance.lang='en-US';
+    activeUtterance.rate=0.95;
+    if(cachedEnglishVoice)activeUtterance.voice=cachedEnglishVoice;
+    setTimeout(function(){window.speechSynthesis.speak(activeUtterance)},0);
+  }catch(err){}
+}
+let termSpokenKey='';
 function termNorm(s){return String(s||'').replace(/[\s　·・,，。;；:：'"“”‘’]/g,'').toLowerCase()}
 function termAnswers(zh){
   const parts=[zh];
@@ -212,6 +243,7 @@ let termAnswered=false;
 function renderTerms(){
   const order=termOrder();
   document.querySelectorAll('.tmode').forEach(function(b){b.classList.toggle('sel',b.dataset.m===S.terms.mode)});
+  const asChk=$('term-auto-speak'); if(asChk)asChk.checked=S.terms.autoSpeak!==false;
   termStat();
   if(S.terms.idx>=order.length){
     const known=Object.keys(S.terms.known).filter(function(k){return S.terms.known[k]}).length;
@@ -229,7 +261,8 @@ function renderTerms(){
   const ti=order[S.terms.idx], t=TERMS[ti];
   termAnswered=false;
   let body='<p class="term-cat">'+esc(t[2])+' · 第 '+(S.terms.idx+1)+' / '+order.length+' 个</p>'
-    +'<p class="term-en">'+esc(t[0])+'</p>';
+    +'<div class="term-head"><p class="term-en">'+esc(t[0])+'</p>'
+    +'<button class="speak-btn" id="term-speak" type="button" title="重听发音 0.95×" aria-label="播放发音">🔊 朗读 0.95×</button></div>';
   if(S.terms.mode==='type'){
     body+='<div class="row"><input class="term-input" id="term-in" type="text" placeholder="写出中文名称，回车判定…" autocomplete="off">'
       +'<button class="btn primary" id="term-check" type="button">判定</button>'
@@ -244,6 +277,9 @@ function renderTerms(){
   body+='<div id="term-fb"></div>'
     +'<div class="row"><button class="btn primary" id="term-next" type="button" hidden>下一个 →（回车）</button></div>';
   $('term-area').innerHTML=body;
+  $('term-speak').addEventListener('click',function(){speakWord(t[0])});
+  const speakKey=S.terms.idx+':'+ti+':'+order.length;
+  if(S.terms.autoSpeak!==false&&termSpokenKey!==speakKey){termSpokenKey=speakKey;speakWord(t[0])}
   function judge(ok){
     if(termAnswered)return; termAnswered=true;
     if(ok){S.terms.right++;S.terms.known[ti]=true}
@@ -252,6 +288,7 @@ function renderTerms(){
       +(ok?'✓ 对啦！':'✗ 正确答案：<b>'+esc(t[1])+'</b>，记一下，之后还会回炉。')
       +' <span class="hint">'+esc(t[0])+' = '+esc(t[1])+'</span></div>';
     $('term-next').hidden=false; termStat(); changed();
+    if(S.terms.autoSpeak!==false)speakWord(t[0]);
     $('term-next').focus();
   }
   function next(){S.terms.idx++;changed();renderTerms()}
@@ -278,10 +315,12 @@ function renderTerms(){
 }
 document.querySelectorAll('.tmode').forEach(function(b){
   b.addEventListener('click',function(){S.terms.mode=b.dataset.m;changed();renderTerms()})});
+$('term-auto-speak').addEventListener('change',function(){S.terms.autoSpeak=this.checked;changed();
+  if(this.checked){const o=termOrder();if(S.terms.idx<o.length)speakWord(TERMS[o[S.terms.idx]][0])}});
 $('term-shuffle').addEventListener('click',function(){
   const o=termOrder().slice();
   for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=o[i];o[i]=o[j];o[j]=tmp}
-  S.terms.order=o;S.terms.idx=0;changed();renderTerms()});
+  S.terms.order=o;S.terms.idx=0;termSpokenKey='';changed();renderTerms()});
 
 $('terms').innerHTML='<table><tr><th>English</th><th>中文</th><th>类别</th></tr>'+TERMS.map(function(t){return '<tr><td>'+esc(t[0])+'</td><td>'+esc(t[1])+'</td><td>'+esc(t[2])+'</td></tr>'}).join('')+'</table>';
 load();if(!S.terms)S.terms=JSON.parse(JSON.stringify(DEFAULT.terms));initControls();render();renderTerms();if(S.userId)syncNow(false);
