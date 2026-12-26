@@ -167,19 +167,30 @@ function move(d){const q=queue();if(!q.length)return;
  S.idx=(S.idx+d+q.length)%q.length;S.curId=q[S.idx].id;changed();render();window.scrollTo({top:0,behavior:'smooth'})}
 function setSync(t){$('sync-text').textContent=t}
 function syncNow(manual){syncChain=syncChain.then(function(){return doSyncNow(manual)});return syncChain}
+
+    // 网络偶发断开时自动重试，避免一次 Failed to fetch 就报同步失败
+    async function fetchWithRetry(url, opts) {
+      let lastErr;
+      for (let i = 0; i < 3; i++) {
+        try { return await fetch(url, opts); }
+        catch (err) { lastErr = err; if (i < 2) await new Promise(r => setTimeout(r, i === 0 ? 800 : 2000)); }
+      }
+      throw lastErr;
+    }
+
 async function doSyncNow(manual){clearTimeout(syncTimer);syncTimer=null;syncPendingSince=0;
  const uid=(S.userId||'').trim();if(!uid){setSync('本地保存');return}
  const endpoint='/api/progress?userId='+encodeURIComponent('translation_'+uid);
  try{
   setSync('同步中…');
-  const res=await fetch(endpoint,{cache:'no-store'});const remote=await res.json();
+  const res=await fetchWithRetry(endpoint,{cache:'no-store'});const remote=await res.json();
   if(remote&&remote.state&&remote.updatedAt&&remote.updatedAt>(S.baseVersion||'')&&!S.dirty){
     Object.assign(S,remote.state);S.userId=uid;S.baseVersion=remote.updatedAt;saveLocal();initControls();render();renderTerms();
   }else if(S.dirty||manual){
     const updatedAt=new Date().toISOString();const sentGen=syncGen;
     const state={unit:S.unit,mode:S.mode,filter:S.filter,idx:S.idx,curId:S.curId,ratings:S.ratings,drafts:S.drafts,terms:S.terms};
     const payload=JSON.stringify({userId:uid,updatedAt:updatedAt,state:state});
-    const post=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000});
+    const post=await fetchWithRetry(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000});
     if(!post.ok)throw new Error('post');
     S.baseVersion=updatedAt;if(sentGen===syncGen)S.dirty=false;saveLocal();
   }

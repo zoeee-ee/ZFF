@@ -1263,6 +1263,17 @@
     }
 
     // 同步：先看云端有没有别的设备的新进度，再决定是否上传
+
+    // 网络偶发断开时自动重试，避免一次 Failed to fetch 就报同步失败
+    async function fetchWithRetry(url, opts) {
+      let lastErr;
+      for (let i = 0; i < 3; i++) {
+        try { return await fetch(url, opts); }
+        catch (err) { lastErr = err; if (i < 2) await new Promise(r => setTimeout(r, i === 0 ? 800 : 2000)); }
+      }
+      throw lastErr;
+    }
+
     function syncProgress(isManual) {
       syncChain = syncChain.then(function () { return doSync(isManual); });
       return syncChain;
@@ -1289,7 +1300,7 @@
           appState.baseVersion = ``;
           appState.syncedUserId = userId;
         }
-        const res = await fetch(endpoint, { cache: `no-store` });
+        const res = await fetchWithRetry(endpoint, { cache: `no-store` });
         if (!res.ok) throw new Error(`HTTP ` + res.status);
         const data = await res.json();
         let adopted = false;
@@ -1319,7 +1330,7 @@
           const state = Object.assign({}, appState);
           delete state.syncConfig;
           const payload = JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state });
-          const post = await fetch(endpoint, {
+          const post = await fetchWithRetry(endpoint, {
             method: `POST`,
             headers: { 'Content-Type': `application/json` },
             body: payload,

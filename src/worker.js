@@ -5,14 +5,15 @@ export default {
     if (url.pathname !== '/api/progress') {
       return new Response('Not Found', { status: 404 });
     }
-
+    // 跨域预检：从别的域名/本地打开页面时也能同步，避免 Failed to fetch
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders() });
+    }
     const userId = url.searchParams.get('userId');
     if (!userId) return json({ error: '缺少 userId' }, 400);
     const key = `vocab_progress_${userId}`;
-
     try {
       if (request.method === 'GET') {
-        // 没有记录时返回 null，避免空数据覆盖本地进度
         return json((await env.MY_KV.get(key, 'json')) ?? null);
       }
       if (request.method === 'POST') {
@@ -27,10 +28,17 @@ export default {
     }
   },
 };
-
+function corsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+  };
+}
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsHeaders() },
   });
 }
