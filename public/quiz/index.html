@@ -87,7 +87,7 @@ dialog input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid va
   <div class="prog"><i id="bar"></i></div>
 
   <div id="area"></div>
-  <p class="hint" style="margin-top:14px">快捷键：选择题按 1–4（或 A–D）；判断题按 1 或 T = 对，2 或 F = 错；Enter 下一题。</p>
+  <p class="hint" style="margin-top:14px">快捷键：选择题按 1–4（或 A–D）；判断题按 1 或 T = 对，2 或 F = 错；左键 上一题；Enter 下一题。</p>
 </div>
 
 <dialog id="dlg">
@@ -244,6 +244,9 @@ function addPrev() {
   $('next').insertAdjacentHTML('afterbegin', '<button class="btn" id="btn-prev" type="button">上一题</button>');
   $('btn-prev').addEventListener('click', function () { sess.i -= 1; render(); });
 }
+document.addEventListener('keydown', function(e){
+  if(e.key==='ArrowLeft' && sess.i>0){ sess.i-=1; render(); }
+});
 /* 之前做过、本次没有作答记录的题：只显示正确答案，不再计分 */
 function showOld(q) {
   cur.answered = true;
