@@ -173,7 +173,7 @@ function syncNow(manual){syncChain=syncChain.then(function(){return doSyncNow(ma
       let lastErr;
       for (let i = 0; i < 3; i++) {
         try { return await fetch(url, opts); }
-        catch (err) { lastErr = err; if (i < 2) await new Promise(r => setTimeout(r, i === 0 ? 800 : 2000)); }
+        catch (err) { lastErr = err; if (opts && opts.keepalive) opts = Object.assign({}, opts, { keepalive: false }); if (i < 2) await new Promise(r => setTimeout(r, i === 0 ? 800 : 2000)); }
       }
       throw lastErr;
     }
@@ -190,7 +190,7 @@ async function doSyncNow(manual){clearTimeout(syncTimer);syncTimer=null;syncPend
     const updatedAt=new Date().toISOString();const sentGen=syncGen;
     const state={unit:S.unit,mode:S.mode,filter:S.filter,idx:S.idx,curId:S.curId,ratings:S.ratings,drafts:S.drafts,terms:S.terms};
     const payload=JSON.stringify({userId:uid,updatedAt:updatedAt,state:state});
-    const post=await fetchWithRetry(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000});
+    const post=await fetchWithRetry(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:new Blob([payload]).size<60000});
     if(!post.ok)throw new Error('post');
     S.baseVersion=updatedAt;if(sentGen===syncGen)S.dirty=false;saveLocal();
   }
@@ -217,7 +217,7 @@ function flushSyncOnLeave(){try{
  const state={unit:S.unit,mode:S.mode,filter:S.filter,idx:S.idx,curId:S.curId,ratings:S.ratings,drafts:S.drafts,terms:S.terms};
  const payload=JSON.stringify({userId:uid,updatedAt:updatedAt,state:state});
  S.dirty=false;S.baseVersion=updatedAt;S.syncedUserId=uid;saveLocal();
- fetch('/api/progress?userId='+encodeURIComponent('translation_'+uid),{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000}).catch(function(){});
+ fetch('/api/progress?userId='+encodeURIComponent('translation_'+uid),{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:new Blob([payload]).size<60000}).catch(function(){});
 }catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flushSyncOnLeave()});
 window.addEventListener('pagehide',flushSyncOnLeave);
