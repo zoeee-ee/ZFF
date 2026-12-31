@@ -455,6 +455,24 @@
       }
     }
   </style>
+<script>
+/* 全站共享用户ID：输一次，各子页面自动记得（2026-12-31） */
+(function(){
+  var KEY='history_sync_user_id';
+  var STATE_KEYS=['history_vocab_state','history_quiz_state','history_translation_state','history_vocab_u8_state','history_vocab_u9_state','history_vocab_u10_state','history_vocab_u11_state','history_vocab_u12_state','history_vocab_u13_state','history_vocab_u14_state','history_vocab_u15_state'];
+  function idOf(s){ if(!s||typeof s!=='object')return ''; if(s.userId)return String(s.userId).trim(); if(s.syncConfig&&s.syncConfig.userId)return String(s.syncConfig.userId).trim(); return ''; }
+  function readState(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  try{
+    var uid=(localStorage.getItem(KEY)||'').trim();
+    if(!uid){ for(var i=0;i<STATE_KEYS.length;i++){ uid=idOf(readState(STATE_KEYS[i])); if(uid)break; } if(uid)localStorage.setItem(KEY,uid); }
+    if(uid){ for(var j=0;j<STATE_KEYS.length;j++){ var s=readState(STATE_KEYS[j]); if(s&&typeof s==='object'&&idOf(s)!==uid){ if('syncConfig' in s){ s.syncConfig=s.syncConfig||{}; s.syncConfig.userId=uid; } else { s.userId=uid; } localStorage.setItem(STATE_KEYS[j],JSON.stringify(s)); } } }
+  }catch(e){}
+  try{
+    var orig=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){ orig(k,v); try{ if(STATE_KEYS.indexOf(k)>=0){ var id=idOf(JSON.parse(v)); if(id&&id!==(localStorage.getItem(KEY)||''))orig(KEY,id); } }catch(e){} };
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
   <div class="app-container max-w-[1160px] mx-auto px-6 py-6 md:py-8">
@@ -1312,7 +1330,7 @@
             method: `POST`,
             headers: { 'Content-Type': `application/json` },
             body: payload,
-            keepalive: payload.length < 60000
+            keepalive: new Blob([payload]).size < 60000
           });
           if (!post.ok) throw new Error(`HTTP ` + post.status);
           appState.baseVersion = updatedAt;
@@ -2441,7 +2459,7 @@
         var payload = JSON.stringify({ userId: userId, updatedAt: updatedAt, state: state });
         appState.dirty = false; appState.baseVersion = updatedAt; appState.syncedUserId = userId;
         saveLocalState();
-        fetch(endpoint, { method: `POST`, headers: { 'Content-Type': `application/json` }, body: payload, keepalive: payload.length < 60000 }).catch(function () {});
+        fetch(endpoint, { method: `POST`, headers: { 'Content-Type': `application/json` }, body: payload, keepalive: new Blob([payload]).size < 60000 }).catch(function () {});
       } catch (err) {}
     }
     document.addEventListener(`visibilitychange`, function () {

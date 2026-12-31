@@ -60,6 +60,24 @@ dialog input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid va
 .big{font-size:34px;font-weight:700;color:var(--accent);margin:6px 0}
 @media (max-width:480px){.stem{font-size:17px}.card{padding:18px 14px}.tfrow{grid-template-columns:1fr}}
 </style>
+<script>
+/* 全站共享用户ID：输一次，各子页面自动记得（2026-12-31） */
+(function(){
+  var KEY='history_sync_user_id';
+  var STATE_KEYS=['history_vocab_state','history_quiz_state','history_translation_state','history_vocab_u8_state','history_vocab_u9_state','history_vocab_u10_state','history_vocab_u11_state','history_vocab_u12_state','history_vocab_u13_state','history_vocab_u14_state','history_vocab_u15_state'];
+  function idOf(s){ if(!s||typeof s!=='object')return ''; if(s.userId)return String(s.userId).trim(); if(s.syncConfig&&s.syncConfig.userId)return String(s.syncConfig.userId).trim(); return ''; }
+  function readState(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  try{
+    var uid=(localStorage.getItem(KEY)||'').trim();
+    if(!uid){ for(var i=0;i<STATE_KEYS.length;i++){ uid=idOf(readState(STATE_KEYS[i])); if(uid)break; } if(uid)localStorage.setItem(KEY,uid); }
+    if(uid){ for(var j=0;j<STATE_KEYS.length;j++){ var s=readState(STATE_KEYS[j]); if(s&&typeof s==='object'&&idOf(s)!==uid){ if('syncConfig' in s){ s.syncConfig=s.syncConfig||{}; s.syncConfig.userId=uid; } else { s.userId=uid; } localStorage.setItem(STATE_KEYS[j],JSON.stringify(s)); } } }
+  }catch(e){}
+  try{
+    var orig=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){ orig(k,v); try{ if(STATE_KEYS.indexOf(k)>=0){ var id=idOf(JSON.parse(v)); if(id&&id!==(localStorage.getItem(KEY)||''))orig(KEY,id); } }catch(e){} };
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -87,7 +105,7 @@ dialog input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid va
   <div class="prog"><i id="bar"></i></div>
 
   <div id="area"></div>
-  <p class="hint" style="margin-top:14px">快捷键：选择题按 1–4（或 A–D）；判断题按 1 或 T = 对，2 或 F = 错；左键 上一题；Enter 下一题。</p>
+  <p class="hint" style="margin-top:14px">快捷键：选择题按 1–4（或 A–D）；判断题按 1 或 T = 对，2 或 F = 错；Enter 下一题。</p>
 </div>
 
 <dialog id="dlg">
@@ -184,7 +202,7 @@ function buildSession() {
     if (rest.length) { pool = fin.concat(rest); resume = fin.length; }
     else { pool.forEach(function (q) { delete S.done[q.id]; }); saveLocal(); }
   }
-  sess = { queue: pool, i: resume, base: pool.length, resumedFrom: resume, correct: 0, answered: 0, retried: {}, log: [] };
+  sess = { queue: pool, i: resume, base: pool.length, resumedFrom: resume, correct: 0, answered: 0, retried: {} };
   render();
 }
 
@@ -216,12 +234,10 @@ function render() {
   $('bar').style.width = Math.round(sess.i / total * 100) + '%';
   const tag = '<span class="tag">' + (q.type === 'mc' ? '选择题 ' : '判断题 ') + q.n + '</span><span class="tag">' + esc(scopeLabel(q)) + '</span>' + (S.mistakes[q.id] ? '<span class="tag">错题 · 连对 ' + (S.mistakes[q.id].streak || 0) + '/3</span>' : '');
   cur = { q: q, answered: false };
-  const log = sess.log[sess.i] || (sess.log[sess.i] = {});
   if (q.type === 'mc') {
     const letters = Object.keys(q.opts);
     let order = letters.map(function (k) { return { k: k, t: q.opts[k] }; });
-    if (log.opts) order = log.opts; else if (canShuffle(q)) order = shuffle(order);
-    log.opts = order;
+    if (canShuffle(q)) order = shuffle(order);
     cur.opts = order;
     const stem = esc(q.stem).replace('________', '<span class="blank">&nbsp;</span>');
     area.innerHTML = '<div class="card">' + tag + '<div class="stem" id="stem">' + stem + '</div><div class="opts" id="opts">' +
@@ -235,60 +251,32 @@ function render() {
       '</div><div id="fb"></div><div class="next" id="next"></div></div>';
     area.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerTF(b.dataset.v === '1'); }); });
   }
-  if (log.pick !== undefined) { if (q.type === 'mc') answerMC(log.pick); else answerTF(log.pick); }
-  else if (sess.i < sess.resumedFrom) showOld(q);
-  else addPrev();
-}
-function addPrev() {
-  if (sess.i <= 0) return;
-  $('next').insertAdjacentHTML('afterbegin', '<button class="btn" id="btn-prev" type="button">上一题</button>');
-  $('btn-prev').addEventListener('click', function () { sess.i -= 1; render(); });
-}
-document.addEventListener('keydown', function(e){
-  if(e.key==='ArrowLeft' && sess.i>0){ sess.i-=1; render(); }
-});
-/* 之前做过、本次没有作答记录的题：只显示正确答案，不再计分 */
-function showOld(q) {
-  cur.answered = true;
-  document.querySelectorAll('#opts .opt').forEach(function (b, idx) { b.disabled = true; if (q.type === 'mc' ? cur.opts[idx].k === q.ans : (b.dataset.v === '1') === q.ans) b.classList.add('right'); });
-  if (q.type === 'mc') $('stem').innerHTML = esc(q.stem).replace('________', '<span class="filled">' + esc(q.opts[q.ans]) + '</span>');
-  $('next').innerHTML = '<span class="hint">之前做过的题，这里只显示正确答案</span><button class="btn primary" id="btn-next" type="button">下一题（Enter）</button>';
-  $('btn-next').addEventListener('click', next);
-  addPrev();
-  $('btn-next').focus();
 }
 
 /* ---------- 作答 ---------- */
 function afterAnswer(q, right) {
   cur.answered = true;
-  const log = sess.log[sess.i];
-  const scored = log.hint !== undefined;
+  const first = !sess.retried[q.id];
+  if (first) { sess.answered += 1; if (right) sess.correct += 1; }
+  S.done[q.id] = 1;
   const m = S.mistakes[q.id];
-  if (!scored) {
-    const first = !sess.retried[q.id];
-    if (first) { sess.answered += 1; if (right) sess.correct += 1; }
-    S.done[q.id] = 1;
-    if (right) {
-      if (m) { m.streak = (m.streak || 0) + 1; if (m.streak >= 3) delete S.mistakes[q.id]; }
-    } else {
-      S.mistakes[q.id] = { streak: 0, wrong: ((m && m.wrong) || 0) + 1 };
-      if (first) { sess.retried[q.id] = 1; sess.queue.push(q); }
-    }
-    changed();
+  if (right) {
+    if (m) { m.streak = (m.streak || 0) + 1; if (m.streak >= 3) delete S.mistakes[q.id]; }
+  } else {
+    S.mistakes[q.id] = { streak: 0, wrong: ((m && m.wrong) || 0) + 1 };
+    if (first) { sess.retried[q.id] = 1; sess.queue.push(q); }
   }
+  changed();
   const left = $('m-stat'); left.textContent = '本轮一次答对 ' + sess.correct + ' / ' + sess.answered;
   const n = Object.keys(S.mistakes).length; $('sel-scope').querySelector('option[value="mistakes"]').textContent = '错题本（' + n + '）';
   const last = sess.i + 1 >= sess.queue.length;
-  if (!scored) log.hint = right && m && S.mistakes[q.id] ? '错题连对 ' + S.mistakes[q.id].streak + '/3' : (right && m ? '连对 3 次，已移出错题本' : '');
-  $('next').innerHTML = '<span class="hint">' + log.hint + '</span><button class="btn primary" id="btn-next" type="button">' + (last ? '完成本轮' : '下一题') + '（Enter）</button>';
+  $('next').innerHTML = '<span class="hint">' + (right && m && S.mistakes[q.id] ? '错题连对 ' + S.mistakes[q.id].streak + '/3' : (right && m ? '连对 3 次，已移出错题本' : '')) + '</span><button class="btn primary" id="btn-next" type="button">' + (last ? '完成本轮' : '下一题') + '（Enter）</button>';
   $('btn-next').addEventListener('click', next);
-  addPrev();
   $('btn-next').focus();
 }
 function answerMC(i) {
   if (cur.answered) return;
   const q = cur.q, pick = cur.opts[i], right = pick.k === q.ans;
-  sess.log[sess.i].pick = i;
   const buttons = document.querySelectorAll('#opts .opt');
   buttons.forEach(function (b, idx) { b.disabled = true; if (cur.opts[idx].k === q.ans) b.classList.add('right'); else if (idx === i) b.classList.add('wrong'); });
   const ansText = q.opts[q.ans];
@@ -300,7 +288,6 @@ function answerMC(i) {
 function answerTF(v) {
   if (cur.answered) return;
   const q = cur.q, right = v === q.ans;
-  sess.log[sess.i].pick = v;
   const buttons = document.querySelectorAll('#opts .opt');
   buttons.forEach(function (b) { b.disabled = true; const bv = b.dataset.v === '1'; if (bv === q.ans) b.classList.add('right'); else if (bv === v) b.classList.add('wrong'); });
   let body = q.ans ? '这句话是<b>对的</b>，是课本里的说法，记住它。' : '这句话是<b>错的</b>。' + (q.fix && S.showWhy ? '<br>错在哪：' + esc(q.fix) : '');
@@ -382,7 +369,7 @@ async function doSync(manual) {
     if (S.dirty || !data) {
       const sentAt = changeCount, updatedAt = new Date().toISOString();
       const payload = JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() });
-      const post = await fetchWithRetry(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: payload.length < 60000 });
+      const post = await fetchWithRetry(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: new Blob([payload]).size < 60000 });
       if (!post.ok) throw new Error('HTTP ' + post.status);
       S.baseVersion = updatedAt; if (sentAt === changeCount) S.dirty = false;
     }
@@ -431,7 +418,7 @@ function flushSyncOnLeave() {
     const payload = JSON.stringify({ userId: uid, updatedAt: updatedAt, state: pushState() });
     S.dirty = false; S.baseVersion = updatedAt; S.syncedUserId = uid; saveLocal();
     fetch('/api/progress?userId=' + encodeURIComponent('quiz_' + uid),
-      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: payload.length < 60000 }).catch(function () {});
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: new Blob([payload]).size < 60000 }).catch(function () {});
   } catch (e) {}
 }
 document.addEventListener('visibilitychange', function () {

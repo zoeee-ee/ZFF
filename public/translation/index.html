@@ -64,6 +64,24 @@ dialog input[type=text]{width:100%;padding:10px;border:1px solid var(--line);bor
 .terms td,.terms th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 @media(max-width:480px){.passage{font-size:17px}.card{padding:18px 14px}h1{font-size:25px}.term-en{font-size:25px}}
 </style>
+<script>
+/* 全站共享用户ID：输一次，各子页面自动记得（2026-12-31） */
+(function(){
+  var KEY='history_sync_user_id';
+  var STATE_KEYS=['history_vocab_state','history_quiz_state','history_translation_state','history_vocab_u8_state','history_vocab_u9_state','history_vocab_u10_state','history_vocab_u11_state','history_vocab_u12_state','history_vocab_u13_state','history_vocab_u14_state','history_vocab_u15_state'];
+  function idOf(s){ if(!s||typeof s!=='object')return ''; if(s.userId)return String(s.userId).trim(); if(s.syncConfig&&s.syncConfig.userId)return String(s.syncConfig.userId).trim(); return ''; }
+  function readState(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  try{
+    var uid=(localStorage.getItem(KEY)||'').trim();
+    if(!uid){ for(var i=0;i<STATE_KEYS.length;i++){ uid=idOf(readState(STATE_KEYS[i])); if(uid)break; } if(uid)localStorage.setItem(KEY,uid); }
+    if(uid){ for(var j=0;j<STATE_KEYS.length;j++){ var s=readState(STATE_KEYS[j]); if(s&&typeof s==='object'&&idOf(s)!==uid){ if('syncConfig' in s){ s.syncConfig=s.syncConfig||{}; s.syncConfig.userId=uid; } else { s.userId=uid; } localStorage.setItem(STATE_KEYS[j],JSON.stringify(s)); } } }
+  }catch(e){}
+  try{
+    var orig=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){ orig(k,v); try{ if(STATE_KEYS.indexOf(k)>=0){ var id=idOf(JSON.parse(v)); if(id&&id!==(localStorage.getItem(KEY)||''))orig(KEY,id); } }catch(e){} };
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
