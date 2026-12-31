@@ -65,20 +65,39 @@ dialog input[type=text]{width:100%;padding:10px;border:1px solid var(--line);bor
 @media(max-width:480px){.passage{font-size:17px}.card{padding:18px 14px}h1{font-size:25px}.term-en{font-size:25px}}
 </style>
 <script>
-/* 全站共享用户ID：输一次，各子页面自动记得（2026-12-31） */
+/* 全站共享用户ID v2：输一次，各子页面自动记得（2026-12-31）
+   v1 bug: (1) 给 localStorage 实例赋 setItem 会被当作存一条名为 setItem 的数据，钩子从未生效，统一键没写进去；
+          (2) 只补已存在的状态，全新浏览器没打开过的页面状态不存在，补不上。 */
 (function(){
   var KEY='history_sync_user_id';
   var STATE_KEYS=['history_vocab_state','history_quiz_state','history_translation_state','history_vocab_u8_state','history_vocab_u9_state','history_vocab_u10_state','history_vocab_u11_state','history_vocab_u12_state','history_vocab_u13_state','history_vocab_u14_state','history_vocab_u15_state'];
   function idOf(s){ if(!s||typeof s!=='object')return ''; if(s.userId)return String(s.userId).trim(); if(s.syncConfig&&s.syncConfig.userId)return String(s.syncConfig.userId).trim(); return ''; }
   function readState(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function isVocab(k){ return k.indexOf('history_vocab')===0; }
+  function applyId(k,uid){
+    var s=readState(k);
+    if(!s||typeof s!=='object') s={};
+    if(idOf(s)===uid && localStorage.getItem(k)) return;
+    if(isVocab(k)||'syncConfig' in s){ s.syncConfig=s.syncConfig||{}; s.syncConfig.userId=uid; if(!s.syncConfig.apiUrl)s.syncConfig.apiUrl='/api/progress'; }
+    else s.userId=uid;
+    try{ localStorage.setItem(k,JSON.stringify(s)); }catch(e){}
+  }
   try{
     var uid=(localStorage.getItem(KEY)||'').trim();
     if(!uid){ for(var i=0;i<STATE_KEYS.length;i++){ uid=idOf(readState(STATE_KEYS[i])); if(uid)break; } if(uid)localStorage.setItem(KEY,uid); }
-    if(uid){ for(var j=0;j<STATE_KEYS.length;j++){ var s=readState(STATE_KEYS[j]); if(s&&typeof s==='object'&&idOf(s)!==uid){ if('syncConfig' in s){ s.syncConfig=s.syncConfig||{}; s.syncConfig.userId=uid; } else { s.userId=uid; } localStorage.setItem(STATE_KEYS[j],JSON.stringify(s)); } } }
+    if(uid){ for(var j=0;j<STATE_KEYS.length;j++) applyId(STATE_KEYS[j],uid); }
   }catch(e){}
   try{
-    var orig=localStorage.setItem.bind(localStorage);
-    localStorage.setItem=function(k,v){ orig(k,v); try{ if(STATE_KEYS.indexOf(k)>=0){ var id=idOf(JSON.parse(v)); if(id&&id!==(localStorage.getItem(KEY)||''))orig(KEY,id); } }catch(e){} };
+    var orig=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      orig.call(this,k,v);
+      try{
+        if(this===localStorage && STATE_KEYS.indexOf(k)>=0){
+          var id=idOf(JSON.parse(v));
+          if(id && id!==((localStorage.getItem(KEY)||'').trim())) orig.call(localStorage,KEY,id);
+        }
+      }catch(e){}
+    };
   }catch(e){}
 })();
 </script>
